@@ -1,0 +1,81 @@
+# Integración continua del curso.
+#
+# Dos trabajos:
+#   documentacion  plantilla de los módulos, paridad Python/C++, cabeceras,
+#                  ausencia de pip/pixi/conda y enlaces relativos. Solo usa la
+#                  biblioteca estándar de Python: tarda segundos.
+#   compilacion    en la imagen oficial ros:rolling (Ubuntu 26.04), ejecuta
+#                  tools/ci.sh: código de terceros, rosdep, comprobaciones de
+#                  actualidad, colcon build sin avisos y colcon test.
+#
+# Además de en cada push y pull request, se ejecuta cada lunes: Rolling cambia
+# continuamente (APIs que pasan a obsoletas, paquetes nuevos o retirados,
+# versiones nuevas de ros2_control) y las ramas de fase3.repos avanzan, así que
+# el curso puede quedarse atrás sin que nadie toque el repositorio. Por eso, a
+# propósito, se usa la etiqueta móvil ros:rolling y no un digest fijo.
+#
+# Documentación: https://docs.github.com/en/actions
+#                https://hub.docker.com/_/ros
+
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 4 * * 1'   # lunes a las 04:00 UTC
+  workflow_dispatch:       # botón «Run workflow» en la pestaña Actions
+
+# Si llega otro push a la misma rama, se cancela la ejecución anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Plantilla, diagramas, paridad Python/C++ y cabeceras
+        run: python3 tools/verificar_curso.py
+
+      - name: Enlaces relativos y anclas
+        run: python3 tools/check_links.py
+
+  compilacion:
+    runs-on: ubuntu-latest
+    # Nav2, slam_toolbox y EasyNav se compilan desde el código: con los 4 núcleos
+    # de un runner estándar es lo que más tarda.
+    timeout-minutes: 240
+    steps:
+      # Las dependencias (Gazebo, MoveIt, PCL...) y la compilación de Nav2 no
+      # caben en el espacio libre por defecto del runner: se borran SDK que el
+      # curso no usa.
+      - name: Liberar espacio en disco
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache /usr/local/share/boost /usr/local/.ghcup
+          sudo docker image prune --all --force > /dev/null
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - name: Dependencias, compilación y tests (tools/ci.sh en ros:rolling)
+        run: |
+          docker pull ros:rolling
+          # 2 paquetes a la vez y 3 procesos de compilación por paquete: con más,
+          # la compilación de Nav2 puede agotar los 16 GB de memoria del runner.
+          docker run --rm -v "$PWD":/curso -w /curso \
+            -e COLCON_WORKERS=2 -e MAKEFLAGS=-j3 \
+            ros:rolling bash tools/ci.sh
+
+      - name: Guardar los registros de colcon si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: colcon-log
+          path: ros2_ws/log/
+          retention-days: 14

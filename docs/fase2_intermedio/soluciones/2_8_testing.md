@@ -320,6 +320,8 @@ Decisiones y respuestas a las preguntas:
 - **Alternativa**: las acciones mantenidas por ROS Tooling, [`setup-ros`](https://github.com/ros-tooling/setup-ros) y [`action-ros-ci`](https://github.com/ros-tooling/action-ros-ci), hacen estos pasos (y la caché) con pocas líneas.
 - **Ojo**: instalar las dependencias de todos los paquetes del curso incluye Gazebo (por `curso_robot_gazebo`), que pesa mucho. Si solo quieres probar algunos paquetes, limita `rosdep install` a sus carpetas.
 
+> **El CI del propio curso.** El repositorio tiene su CI en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), que lleva esta propuesta más lejos: clona los stacks de la fase 3, resuelve todo con rosdep, falla si un paquete del curso compila con avisos (APIs obsoletas) y se ejecuta también cada lunes para detectar los cambios de Rolling. Los pasos están en [`tools/ci.sh`](../../../tools/ci.sh), que puedes ejecutar en tu equipo con Docker.
+
 Documentación: [GitHub Actions](https://docs.github.com/en/actions), [imagen `ros` en Docker Hub](https://hub.docker.com/_/ros), [tests desde la línea de órdenes](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/CLI.html).
 
 ## Para saber más

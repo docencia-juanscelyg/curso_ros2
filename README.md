@@ -254,8 +254,9 @@ curso_ros2/
 │       ├── ...
 │       └── soluciones/        ← soluciones de los ejercicios (_py y _cpp)
 ├── tools/                     ← utilidades: fusionar compile_commands, comprobar enlaces,
-│   │                             verificar el curso (verificar_curso.py), listar capturas
+│   │                             verificar el curso (verificar_curso.py), listar capturas, CI (ci.sh)
 │   └── capturas/              ←   regenerar las capturas de pantalla (run_caps.sh)
+├── .github/workflows/ci.yml   ← CI: documentación, rosdep, compilación sin avisos y tests (cada push y cada lunes)
 └── .vscode/                   ← extensiones, ajustes, tareas y depuración
 ```
 
