@@ -6,15 +6,71 @@ Este curso te lleva desde la instalación de ROS 2 hasta la navegación autónom
 
 ## Contenido
 
+- [Índice general](#índice-general)
 - [Requisitos previos](#requisitos-previos)
 - [Cómo usar este curso](#cómo-usar-este-curso)
 - [Recorrido del curso](#recorrido-del-curso)
 - [Calendario orientativo](#calendario-orientativo)
 - [Leyenda de colores de los diagramas](#leyenda-de-colores-de-los-diagramas)
-- [Índice general](#índice-general)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Convenciones](#convenciones)
 - [Para saber más](#para-saber-más)
+
+## Índice general
+
+### [0 · Preparación del entorno](docs/00_preparacion/README.md)
+
+- [Instalación de Rolling, rosdep, VS Code y primera prueba](docs/00_preparacion/README.md) · [Soluciones](docs/00_preparacion/soluciones_m0.md)
+
+### [Fase 1 · Básico](docs/fase1_basico/README.md)
+
+| Módulo | Tema |
+|---|---|
+| [1.1 Entorno y workspace](docs/fase1_basico/1_1_entorno_workspace.md) | Workspace, colcon, underlay/overlay |
+| [1.2 Nodos y grafo](docs/fase1_basico/1_2_nodos_grafo.md) | Nodos, descubrimiento, `rqt_graph` |
+| [1.3 Topics](docs/fase1_basico/1_3_topics.md) | Publicar y suscribirse |
+| [1.4 Interfaces](docs/fase1_basico/1_4_interfaces.md) | `.msg`, `.srv`, `.action` propios |
+| [1.5 Servicios](docs/fase1_basico/1_5_servicios.md) | Petición/respuesta |
+| [1.6 Acciones](docs/fase1_basico/1_6_acciones.md) | Objetivo, feedback, resultado, cancelación |
+| [1.7 Parámetros y launch](docs/fase1_basico/1_7_parametros_launch.md) | YAML, launch, remapping, namespaces |
+| [1.8 Herramientas](docs/fase1_basico/1_8_herramientas.md) | CLI, rqt, RViz, rosbag2 |
+| [P1 Proyecto: tortuga patrullera](docs/fase1_basico/proyecto_fase1.md) | Integración de la fase 1 |
+
+### [Fase 2 · Intermedio](docs/fase2_intermedio/README.md)
+
+| Módulo | Tema |
+|---|---|
+| [2.1 TF2](docs/fase2_intermedio/2_1_tf2.md) | Transformaciones estáticas y dinámicas |
+| [2.2 URDF y xacro](docs/fase2_intermedio/2_2_urdf_xacro.md) | Descripción del robot |
+| [2.3 Gazebo](docs/fase2_intermedio/2_3_gazebo.md) | Simulación y `ros_gz_bridge` |
+| [2.4 QoS y DDS](docs/fase2_intermedio/2_4_qos_dds.md) | Fiabilidad, durabilidad, historial |
+| [2.5 Executors](docs/fase2_intermedio/2_5_executors.md) | Executors y callback groups |
+| [2.6 Lifecycle](docs/fase2_intermedio/2_6_lifecycle.md) | Nodos gestionados |
+| [2.7 Componentes](docs/fase2_intermedio/2_7_componentes.md) | Composición e intra-process |
+| [2.8 Testing](docs/fase2_intermedio/2_8_testing.md) | pytest, gtest, launch_testing |
+| [P2 Proyecto: robot diferencial simulado](docs/fase2_intermedio/proyecto_fase2.md) | Integración de la fase 2 |
+
+### [Fase 3 · Avanzado](docs/fase3_avanzado/README.md)
+
+| Módulo | Tema |
+|---|---|
+| [3.1 SLAM y localización](docs/fase3_avanzado/3_1_slam_localizacion.md) | slam_toolbox, AMCL |
+| [3.2 Nav2](docs/fase3_avanzado/3_2_nav2.md) | Planificadores, controladores, costmaps, BT |
+| [3.3 EasyNav: arquitectura](docs/fase3_avanzado/3_3_easynav_arquitectura.md) | Estado de navegación compartido |
+| [3.4 EasyNav: plugins y mapas](docs/fase3_avanzado/3_4_easynav_plugins_mapas.md) | pluginlib, costmap, NavMap |
+| [3.5 Comparativa Nav2 vs EasyNav](docs/fase3_avanzado/3_5_comparativa_nav2_easynav.md) | Métricas en el mismo escenario |
+| [3.6 ros2_control](docs/fase3_avanzado/3_6_ros2_control.md) | Hardware interfaces, controller manager |
+| [3.7 Percepción](docs/fase3_avanzado/3_7_percepcion.md) | cv_bridge, image_transport, PCL |
+| [3.8 MoveIt 2 (opcional)](docs/fase3_avanzado/3_8_moveit2.md) | Planificación de brazos |
+| [3.9 Distribuido y micro-ROS](docs/fase3_avanzado/3_9_distribuido_microros.md) | Domain IDs, Zenoh, micro-ROS |
+| [3.10 Rendimiento y reproducibilidad](docs/fase3_avanzado/3_10_rendimiento_reproducibilidad.md) | ros2_tracing, Docker, CI |
+| [P3 Proyecto final](docs/fase3_avanzado/proyecto_final.md) | Navegación autónoma reproducible |
+
+### Material de referencia
+
+- [Glosario](docs/glosario.md)
+- [Chuleta de comandos (`ros2`, `colcon`, `rosdep`)](docs/chuleta_comandos.md)
+- [Capturas pendientes](docs/capturas_pendientes.md)
 
 ## Requisitos previos
 
@@ -170,62 +226,6 @@ flowchart LR
 ```
 
 Formas: rectángulo = nodo · rectángulo redondeado `( )` = proyecto o hito · estadio `([ ])` = topic · hexágono `{{ }}` = servicio · subrutina `[[ ]]` = acción · cilindro `[( )]` = datos, configuración o hardware · bandera `>` = frame de TF.
-
-## Índice general
-
-### [0 · Preparación del entorno](docs/00_preparacion/README.md)
-
-- [Instalación de Rolling, rosdep, VS Code y primera prueba](docs/00_preparacion/README.md) · [Soluciones](docs/00_preparacion/soluciones_m0.md)
-
-### [Fase 1 · Básico](docs/fase1_basico/README.md)
-
-| Módulo | Tema |
-|---|---|
-| [1.1 Entorno y workspace](docs/fase1_basico/1_1_entorno_workspace.md) | Workspace, colcon, underlay/overlay |
-| [1.2 Nodos y grafo](docs/fase1_basico/1_2_nodos_grafo.md) | Nodos, descubrimiento, `rqt_graph` |
-| [1.3 Topics](docs/fase1_basico/1_3_topics.md) | Publicar y suscribirse |
-| [1.4 Interfaces](docs/fase1_basico/1_4_interfaces.md) | `.msg`, `.srv`, `.action` propios |
-| [1.5 Servicios](docs/fase1_basico/1_5_servicios.md) | Petición/respuesta |
-| [1.6 Acciones](docs/fase1_basico/1_6_acciones.md) | Objetivo, feedback, resultado, cancelación |
-| [1.7 Parámetros y launch](docs/fase1_basico/1_7_parametros_launch.md) | YAML, launch, remapping, namespaces |
-| [1.8 Herramientas](docs/fase1_basico/1_8_herramientas.md) | CLI, rqt, RViz, rosbag2 |
-| [P1 Proyecto: tortuga patrullera](docs/fase1_basico/proyecto_fase1.md) | Integración de la fase 1 |
-
-### [Fase 2 · Intermedio](docs/fase2_intermedio/README.md)
-
-| Módulo | Tema |
-|---|---|
-| [2.1 TF2](docs/fase2_intermedio/2_1_tf2.md) | Transformaciones estáticas y dinámicas |
-| [2.2 URDF y xacro](docs/fase2_intermedio/2_2_urdf_xacro.md) | Descripción del robot |
-| [2.3 Gazebo](docs/fase2_intermedio/2_3_gazebo.md) | Simulación y `ros_gz_bridge` |
-| [2.4 QoS y DDS](docs/fase2_intermedio/2_4_qos_dds.md) | Fiabilidad, durabilidad, historial |
-| [2.5 Executors](docs/fase2_intermedio/2_5_executors.md) | Executors y callback groups |
-| [2.6 Lifecycle](docs/fase2_intermedio/2_6_lifecycle.md) | Nodos gestionados |
-| [2.7 Componentes](docs/fase2_intermedio/2_7_componentes.md) | Composición e intra-process |
-| [2.8 Testing](docs/fase2_intermedio/2_8_testing.md) | pytest, gtest, launch_testing |
-| [P2 Proyecto: robot diferencial simulado](docs/fase2_intermedio/proyecto_fase2.md) | Integración de la fase 2 |
-
-### [Fase 3 · Avanzado](docs/fase3_avanzado/README.md)
-
-| Módulo | Tema |
-|---|---|
-| [3.1 SLAM y localización](docs/fase3_avanzado/3_1_slam_localizacion.md) | slam_toolbox, AMCL |
-| [3.2 Nav2](docs/fase3_avanzado/3_2_nav2.md) | Planificadores, controladores, costmaps, BT |
-| [3.3 EasyNav: arquitectura](docs/fase3_avanzado/3_3_easynav_arquitectura.md) | Estado de navegación compartido |
-| [3.4 EasyNav: plugins y mapas](docs/fase3_avanzado/3_4_easynav_plugins_mapas.md) | pluginlib, costmap, NavMap |
-| [3.5 Comparativa Nav2 vs EasyNav](docs/fase3_avanzado/3_5_comparativa_nav2_easynav.md) | Métricas en el mismo escenario |
-| [3.6 ros2_control](docs/fase3_avanzado/3_6_ros2_control.md) | Hardware interfaces, controller manager |
-| [3.7 Percepción](docs/fase3_avanzado/3_7_percepcion.md) | cv_bridge, image_transport, PCL |
-| [3.8 MoveIt 2 (opcional)](docs/fase3_avanzado/3_8_moveit2.md) | Planificación de brazos |
-| [3.9 Distribuido y micro-ROS](docs/fase3_avanzado/3_9_distribuido_microros.md) | Domain IDs, Zenoh, micro-ROS |
-| [3.10 Rendimiento y reproducibilidad](docs/fase3_avanzado/3_10_rendimiento_reproducibilidad.md) | ros2_tracing, Docker, CI |
-| [P3 Proyecto final](docs/fase3_avanzado/proyecto_final.md) | Navegación autónoma reproducible |
-
-### Material de referencia
-
-- [Glosario](docs/glosario.md)
-- [Chuleta de comandos (`ros2`, `colcon`, `rosdep`)](docs/chuleta_comandos.md)
-- [Capturas pendientes](docs/capturas_pendientes.md)
 
 ## Estructura del repositorio
 
