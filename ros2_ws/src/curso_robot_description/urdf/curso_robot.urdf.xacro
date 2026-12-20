@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!--
+  curso_robot.urdf.xacro: robot diferencial del curso.
+
+  Qué describe: un chasis con dos ruedas motrices (izquierda y derecha), dos
+  ruedas locas, un lidar 2D, una cámara frontal y una IMU.
+  Árbol de frames (REP 105):
+    base_footprint -> base_link -> {left,right}_wheel_link, {front,rear}_caster_link,
+                                   laser_link, camera_link -> camera_optical_link, imu_link
+  Argumentos:
+    use_gazebo (false): añade sensores simulados y sistemas de Gazebo.
+    use_ros2_control (false): con Gazebo, mueve las ruedas con ros2_control
+      (gz_ros2_control + diff_drive_controller) en vez del sistema DiffDrive
+      de Gazebo (módulo 3.6). Los topics ROS no cambian: /cmd_vel, /odom, /tf.
+    use_depth_camera (false): añade una cámara RGB-D (módulo 3.7).
+    namespace (""): prefijo de los topics de Gazebo del robot, para simular
+      varios robots en el mismo mundo (módulo 3.9). Con namespace:=robot1, el
+      lidar publica en el topic de Gazebo robot1/scan en vez de scan.
+  Cómo usarlo:
+    xacro curso_robot.urdf.xacro > /tmp/curso_robot.urdf && check_urdf /tmp/curso_robot.urdf
+    ros2 launch curso_robot_description display.launch.py
+  Documentación: https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html
+-->
+<robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="use_gazebo" default="false"/>
+  <xacro:arg name="use_ros2_control" default="false"/>
+  <xacro:arg name="use_depth_camera" default="false"/>
+  <xacro:arg name="namespace" default=""/>
+
+  <!-- gz_ns: prefijo de los topics de Gazebo ("" o "robot1/"). Es una propiedad
+       global: la usan sensors.xacro, depth_camera.xacro y gazebo.xacro. -->
+  <xacro:property name="gz_ns" value="${'' if '$(arg namespace)' == '' else '$(arg namespace)' + '/'}"/>
+
+  <!-- Las rutas son relativas a este archivo: así el xacro se puede procesar
+       desde el código fuente sin haber instalado el paquete. -->
+  <xacro:include filename="common.xacro"/>
+  <xacro:include filename="wheels.xacro"/>
+  <xacro:include filename="sensors.xacro"/>
+  <xacro:include filename="depth_camera.xacro"/>
+  <xacro:include filename="ros2_control.xacro"/>
+
+  <!-- ===== Dimensiones (m, kg). Cambiarlas aquí actualiza todo el modelo. ===== -->
+  <xacro:property name="chassis_length" value="0.42"/>
+  <xacro:property name="chassis_width" value="0.31"/>
+  <xacro:property name="chassis_height" value="0.12"/>
+  <xacro:property name="chassis_mass" value="6.0"/>
+  <!-- Altura del centro del chasis respecto a base_link (el eje de las ruedas). -->
+  <xacro:property name="chassis_z" value="0.03"/>
+  <xacro:property name="wheel_radius" value="0.07"/>
+  <xacro:property name="wheel_width" value="0.04"/>
+  <xacro:property name="wheel_mass" value="0.5"/>
+  <!-- Distancia entre los centros de las dos ruedas motrices. -->
+  <xacro:property name="wheel_separation" value="0.36"/>
+  <xacro:property name="caster_radius" value="0.035"/>
+
+  <!-- base_footprint: proyección del robot sobre el suelo (z = 0). Es el frame
+       que usan la odometría y la navegación. No tiene geometría ni masa. -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <!-- base_link queda a la altura del eje de las ruedas. -->
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- base_link: el chasis. -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
+      <geometry><box size="${chassis_length} ${chassis_width} ${chassis_height}"/></geometry>
+    </collision>
+    <xacro:box_inertial m="${chassis_mass}" x="${chassis_length}" y="${chassis_width}" z="${chassis_height}">
+      <origin xyz="0 0 ${chassis_z}" rpy="0 0 0"/>
+    </xacro:box_inertial>
+  </link>
+
+  <!-- Ruedas: la misma macro dos veces; solo cambian el nombre y el lado. -->
+  <xacro:drive_wheel prefix="left" reflect="1"/>
+  <xacro:drive_wheel prefix="right" reflect="-1"/>
+  <xacro:caster prefix="front" x_offset="0.15"/>
+  <xacro:caster prefix="rear" x_offset="-0.15"/>
+
+  <xacro:curso_sensors use_gazebo="$(arg use_gazebo)"/>
+
+  <xacro:if value="$(arg use_depth_camera)">
+    <xacro:curso_depth_camera use_gazebo="$(arg use_gazebo)"/>
+  </xacro:if>
+
+  <xacro:if value="$(arg use_gazebo)">
+    <xacro:include filename="gazebo.xacro"/>
+  </xacro:if>
+
+</robot>

@@ -1,0 +1,38 @@
+# Repositorios externos de la fase 3 que NO existen como binarios de Rolling
+# para Ubuntu 26.04 (comprobado con `apt-cache policy` en diciembre de 2026).
+# Se clonan en src/externos/ con:
+#   vcs import src/externos < fase3.repos
+# y sus dependencias se resuelven igualmente con rosdep.
+repositories:
+  navigation2:
+    type: git
+    url: https://github.com/ros-navigation/navigation2.git
+    version: main
+  slam_toolbox:
+    type: git
+    url: https://github.com/SteveMacenski/slam_toolbox.git
+    version: ros2
+  EasyNavigation:
+    type: git
+    url: https://github.com/EasyNavigation/EasyNavigation.git
+    version: rolling
+  easynav_plugins:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_plugins.git
+    version: rolling
+  NavMap:
+    type: git
+    url: https://github.com/EasyNavigation/NavMap.git
+    version: rolling
+  easynav_playgrounds:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_playgrounds.git
+    version: rolling
+  yaets:
+    type: git
+    url: https://github.com/fmrico/yaets.git
+    version: rolling
+  easynav_nav2_bridge:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_nav2_bridge.git
+    version: rolling

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Solución del reto 4 del módulo 3.3: patrulla con pausa sobre EasyNav (C++). -->
+<package format="3">
+  <name>m3_3_ej4_patrol_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.3, reto 4: patrulla con pausa sobre EasyNav (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>easynav_interfaces</depend>
+  <depend>easynav_system</depend>
+
+  <exec_depend>curso_navigation</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

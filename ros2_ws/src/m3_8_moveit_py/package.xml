@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Manifiesto del paquete: rosdep lee las etiquetas *_depend para instalar dependencias. -->
+<package format="3">
+  <name>m3_8_moveit_py</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.8: planificar y ejecutar con MoveIt 2 (moveit_py) sobre el brazo PRBT (Python).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Necesarias para ejecutar el nodo moveit_demo. -->
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>shape_msgs</depend>
+  <!-- moveit_py: enlaces de Python de MoveItCpp (planificación sin move_group). -->
+  <exec_depend>moveit_py</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>pilz_industrial_motion_planner</exec_depend>
+  <exec_depend>moveit_simple_controller_manager</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+
+  <!-- Solo en ejecución: lo que arranca el launch -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>moveit_ros_visualization</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <!-- Brazo de ejemplo: URDF, SRDF, configuración de MoveIt y plugin IKFast -->
+  <exec_depend>moveit_resources_prbt_support</exec_depend>
+  <exec_depend>moveit_resources_prbt_moveit_config</exec_depend>
+  <exec_depend>moveit_resources_prbt_ikfast_manipulator_plugin</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_mypy</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>ament_xmllint</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

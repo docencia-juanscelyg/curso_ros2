@@ -1,0 +1,49 @@
+# .gitignore del curso. Solo se versiona lo que no se puede regenerar:
+# documentación, código, configuración y los datos que necesitan los tests.
+
+# --- colcon -------------------------------------------------------------------
+# Lo genera `colcon build` / `colcon test` en ros2_ws/ (incluye compile_commands.json).
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+# Lo mismo si se lanza colcon por error desde la raíz del repositorio.
+/build/
+/install/
+/log/
+
+# --- Código de terceros -----------------------------------------------------------
+# Nav2, slam_toolbox, EasyNav y rqt_controller_manager se clonan con vcstool
+# (ros2_ws/fase3.repos, fase3_exacto.repos) y git sparse-checkout: cada uno es su
+# propio repositorio git. Ver docs/fase3_avanzado/README.md.
+ros2_ws/src/externos/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Salidas de los ejercicios -------------------------------------------------
+# Bags de rosbag2 grabados al hacer los ejercicios (ros2 bag record).
+rosbag2_*/
+*.mcap
+*.db3
+# ...salvo los bags pequeños que usan los tests de regresión (módulo 2.8).
+!ros2_ws/src/**/test/data/**/*.mcap
+# Árbol de frames de `ros2 run tf2_tools view_frames` (módulo 2.1).
+frames_*.pdf
+frames_*.gv
+
+# --- Editores y sistema --------------------------------------------------------
+# .vscode/ sí se versiona (extensions, settings, tasks, launch); no sus cachés.
+.vscode/ipch/
+.vscode/browse.vc.db*
+.vscode/*.log
+.idea/
+*.swp
+*~
+.DS_Store

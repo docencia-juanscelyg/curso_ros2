@@ -1,0 +1,96 @@
+{
+  // Configuraciones de depuración (pestaña "Ejecutar y depurar", F5).
+  // Requisito: haber compilado el workspace y abrir VS Code desde una terminal con
+  //   source /opt/ros/rolling/setup.bash && source ros2_ws/install/setup.bash
+  // para que el proceso depurado herede el entorno de ROS 2.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Depura el archivo Python abierto en el editor. Con --symlink-install el
+      // código instalado ES el archivo de src/, así que los puntos de ruptura funcionan.
+      "name": "Python: nodo ROS 2 (archivo actual)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      // Igual que la anterior, pero pasando argumentos de ROS: aquí, un remapeo del
+      // nombre del nodo. Cada argumento va en su propio elemento de la lista.
+      "name": "Python: nodo ROS 2 con remapeo de nombre (--ros-args)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "args": ["--ros-args", "-r", "__node:=${input:nodeName}"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      // Lanza un ejecutable C++ instalado bajo gdb. Compila antes en Debug.
+      "name": "C++: lanzar nodo con gdb",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/ros2_ws/install/${input:cppPackage}/lib/${input:cppPackage}/${input:cppExecutable}",
+      "args": [],
+      "cwd": "${workspaceFolder}/ros2_ws",
+      "stopAtEntry": false,
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "preLaunchTask": "colcon: build (Debug)",
+      "setupCommands": [
+        { "description": "Impresión legible de tipos STL", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      // Para nodos arrancados desde terminal o launch con:
+      //   ros2 run --prefix 'gdbserver localhost:3000' <paquete> <ejecutable>
+      "name": "C++: conectar a gdbserver (localhost:3000)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/ros2_ws/install/${input:cppPackage}/lib/${input:cppPackage}/${input:cppExecutable}",
+      "cwd": "${workspaceFolder}/ros2_ws",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "miDebuggerServerAddress": "localhost:3000",
+      "setupCommands": [
+        { "description": "Impresión legible de tipos STL", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    },
+    {
+      // Se engancha a un proceso que ya está en marcha (p. ej. lanzado con ros2 launch).
+      // Puede requerir permisos de ptrace: ver docs/00_preparacion/README.md.
+      "name": "C++: adjuntar a proceso en marcha (gdb)",
+      "type": "cppdbg",
+      "request": "attach",
+      "program": "${workspaceFolder}/ros2_ws/install/${input:cppPackage}/lib/${input:cppPackage}/${input:cppExecutable}",
+      "processId": "${command:pickProcess}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "setupCommands": [
+        { "description": "Impresión legible de tipos STL", "text": "-enable-pretty-printing", "ignoreFailures": true }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "cppPackage",
+      "type": "promptString",
+      "description": "Paquete C++ (p. ej. m0_0_hello_cpp)",
+      "default": "m0_0_hello_cpp"
+    },
+    {
+      "id": "cppExecutable",
+      "type": "promptString",
+      "description": "Ejecutable dentro del paquete (p. ej. hello_node)",
+      "default": "hello_node"
+    },
+    {
+      "id": "nodeName",
+      "type": "promptString",
+      "description": "Nuevo nombre para el nodo (remapeo __node:=...)",
+      "default": "hello_node_debug"
+    }
+  ]
+}

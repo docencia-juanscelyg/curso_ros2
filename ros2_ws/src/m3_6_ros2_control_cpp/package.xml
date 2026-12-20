@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Manifiesto del paquete: rosdep lee las etiquetas *_depend para instalar dependencias. -->
+<package format="3">
+  <name>m3_6_ros2_control_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.6: hardware simulado para ros2_control (plugin) y cliente del controller_manager (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Plugin de hardware y nodo cliente. -->
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>controller_manager_msgs</depend>
+
+  <!-- Para el launch: controller_manager, controladores, robot y RViz. -->
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>ros2controlcli</exec_depend>
+  <exec_depend>curso_robot_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- Ejercicio 1: el mismo robot en Gazebo con ros2_control. -->
+  <exec_depend>curso_robot_gazebo</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
+  <!-- Interfaz gráfica de los controladores (rqt). -->
+  <exec_depend>rqt_controller_manager</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

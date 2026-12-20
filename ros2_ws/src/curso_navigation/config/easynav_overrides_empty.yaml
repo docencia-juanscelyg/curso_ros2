@@ -1,0 +1,8 @@
+# Archivo de anulaciones «vacío»: es el valor por defecto del argumento
+# overrides_file de easynav.launch.py. Un archivo de anulaciones se carga DESPUÉS
+# de params_file y solo contiene lo que cambia (por ejemplo, otro controlador:
+# ver m3_4_easynav_plugins_cpp/config/carrot.params.yaml). Este solo repite un
+# valor que ya tiene la configuración común, para que no cambie nada.
+system_node:
+  ros__parameters:
+    use_sim_time: true

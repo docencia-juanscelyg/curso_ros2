@@ -1,0 +1,23 @@
+# Parámetros del ejemplo del módulo 1.7.
+#
+# Estructura de un archivo de parámetros de ROS 2:
+#   <nombre completo del nodo>:
+#     ros__parameters:        <- palabra clave obligatoria (con DOS guiones bajos)
+#       <parámetro>: <valor>
+#
+# "/**/range_sensor" significa "el nodo range_sensor en CUALQUIER namespace":
+# así el mismo archivo sirve para /robot1/range_sensor, /robot2/range_sensor...
+# ERROR TÍPICO: escribir "range_sensor:" sin el comodín. Solo se aplicaría al
+# nodo /range_sensor (sin namespace) y, con el launch, el nodo ignoraría el archivo.
+
+/**/range_sensor:
+  ros__parameters:
+    rate_hz: 5.0
+    frame_id: front_range_link
+    min_distance: 0.3
+    max_distance: 1.5
+    noise_stddev: 0.02
+
+/**/obstacle_warner:
+  ros__parameters:
+    threshold: 0.5

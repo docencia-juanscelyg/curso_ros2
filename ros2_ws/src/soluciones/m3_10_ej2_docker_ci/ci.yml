@@ -1,0 +1,57 @@
+# Workflow de integración continua (solución del ejercicio 2 del módulo 3.10).
+#
+# Cópialo en la raíz de TU repositorio como .github/workflows/ci.yml. En cada
+# push y en cada pull request, GitHub Actions:
+#   1. arranca un contenedor Ubuntu 26.04 (resolute), la plataforma de Rolling;
+#   2. instala ROS 2 Rolling con ros-tooling/setup-ros;
+#   3. con ros-tooling/action-ros-ci: rosdep install, colcon build y colcon test
+#      de los paquetes indicados;
+#   4. ejecuta un experimento de latencia corto y guarda el CSV como artefacto.
+#
+# No hace falta actions/checkout: action-ros-ci copia el repositorio al
+# workspace con vcs. Las versiones de las acciones van fijadas (setup-ros 0.7.22,
+# action-ros-ci 0.4.8, upload-artifact v7: las últimas publicadas al escribir el
+# curso). ERROR TÍPICO: usar @master o @main: el CI cambia sin que tú cambies nada.
+#
+# Documentación: https://github.com/ros-tooling/action-ros-ci
+#                https://github.com/ros-tooling/setup-ros
+
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    # Rolling se publica para Ubuntu 26.04 (resolute): el trabajo corre en ese
+    # contenedor, no en el Ubuntu del runner de GitHub.
+    container:
+      image: ubuntu:resolute
+    steps:
+      - name: Instalar ROS 2 Rolling
+        uses: ros-tooling/setup-ros@0.7.22
+        with:
+          required-ros-distributions: rolling
+
+      - name: Compilar y probar con colcon
+        id: action_ros_ci
+        uses: ros-tooling/action-ros-ci@0.4.8
+        with:
+          target-ros2-distro: rolling
+          # Solo los paquetes del experimento (y lo que necesiten).
+          package-name: m3_10_performance_cpp m3_10_performance_py
+
+      - name: Experimento de latencia corto
+        shell: bash
+        run: |
+          source /opt/ros/rolling/setup.bash
+          source ${{ steps.action_ros_ci.outputs.ros-workspace-directory-name }}/install/setup.bash
+          ros2 launch m3_10_performance_cpp latency.launch.py samples:=300 csv_path:=$PWD/rtt_ci.csv
+
+      - name: Guardar resultados
+        uses: actions/upload-artifact@v7
+        with:
+          name: latency-results
+          path: rtt_ci.csv

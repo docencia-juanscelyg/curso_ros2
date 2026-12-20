@@ -1,0 +1,14 @@
+<!--
+  Descripción del plugin para pluginlib (se registra para easynav_core).
+  ERROR TÍPICO: poner <library> como raíz, sin <class_libraries>. pluginlib lo
+  acepta y EasyNav carga el plugin, pero «ros2 easynav plugins» no lo lista.
+-->
+<class_libraries>
+  <library path="straight_line_planner">
+    <class name="m3_4_ej2_straight_planner_cpp/StraightLinePlanner"
+           type="m3_4_ej2_straight_planner_cpp::StraightLinePlanner"
+           base_class_type="easynav::PlannerMethodBase">
+      <description>Planificador didáctico: ruta en línea recta hasta el objetivo si el costmap la deja libre.</description>
+    </class>
+  </library>
+</class_libraries>

@@ -1,0 +1,52 @@
+# Anulaciones de EasyNav para navegar sobre NavMap (módulo 3.4, ejercicio 3).
+#
+# Se cargan DESPUÉS de curso_navigation/config/easynav_costmap.params.yaml
+# (argumento overrides_file de easynav.launch.py), así que solo hace falta
+# escribir lo que cambia:
+#   - maps_manager_node carga DOS gestores de mapas: el costmap de siempre (lo
+#     necesita el localizador AMCL de costmap) y un NavMap plano construido al
+#     arrancar desde el mismo mapa 2D (occmap_path_file).
+#   - planner_node usa el A* de NavMap en lugar del CostmapPlanner.
+# El controlador (RPP) y el localizador no cambian: solo leen "path" y
+# "robot_pose" del NavState, sin saber de qué mapa salió la ruta.
+#
+# Documentación: https://easynavigation.github.io/latest/howtos/navmap_navigating.html
+
+maps_manager_node:
+  ros__parameters:
+    # ERROR TÍPICO: poner solo [navmap]. El AMCLLocalizer de costmap busca
+    # "map.base" (un Costmap2D) en el NavState y se queda sin mapa.
+    map_types: [costmap, navmap]
+    navmap:
+      freq: 10.0
+      plugin: easynav_navmap_maps_manager/NavMapMapsManager
+      package: curso_navigation
+      # Mapa 2D en formato de map_server: se convierte en una superficie plana
+      # de triángulos con la capa de ocupación.
+      occmap_path_file: maps/curso_world.yaml
+      filters: [obstacles, inflation]
+      obstacles:
+        # Capa "obstacles": mapa estático + lo que ve el láser (puntos por
+        # encima de min_height sobre la superficie y por debajo de max_height).
+        plugin: easynav_navmap_maps_manager/NavMapMapsManager/ObstaclesFilter
+        max_range: 5.0
+        max_height: 1.0
+      inflation:
+        # Capa "inflated_obstacles": coste decreciente alrededor de los
+        # obstáculos; por dentro de inscribed_radius (system_node) es letal.
+        plugin: easynav_navmap_maps_manager/NavMapMapsManager/InflationFilter
+        inflation_radius: 0.6
+        cost_scaling_factor: 3.0
+
+planner_node:
+  ros__parameters:
+    planner_types: [navmap]
+    navmap:
+      # A* sobre los triángulos del NavMap. Con triángulos de 5 cm cuesta más
+      # que el A* del costmap: a 1 Hz el nodo avisa de que no mantiene la
+      # frecuencia, por eso se pide 0.5 Hz.
+      freq: 0.5
+      plugin: easynav_navmap_planner/AStarPlanner
+      cost_factor: 2.0
+      cost_weight: 5.0
+      continuous_replan: true

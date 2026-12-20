@@ -1,0 +1,8 @@
+# Consulta la posición de un punto de interés con nombre (ejemplo del módulo 1.5).
+# Un .srv tiene dos partes separadas por "---": petición (arriba) y respuesta (abajo).
+
+string name                    # nombre del punto, p. ej. "kitchen"
+---
+bool found                     # false si el nombre no existe
+geometry_msgs/Point position   # posición en el frame del mapa [m]
+string message                 # texto explicativo (útil en caso de error)

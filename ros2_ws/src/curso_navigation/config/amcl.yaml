@@ -1,0 +1,93 @@
+# Localización de curso_robot sobre un mapa conocido (módulo 3.1):
+# map_server (publica el mapa) + AMCL (filtro de partículas) + lifecycle_manager.
+#
+# Punto de partida: la sección «amcl» de nav2_bringup/params/nav2_params.yaml
+# (rama main de Nav2). Cambios marcados con «CURSO:».
+#
+# Documentación:
+#   https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/
+#   https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/
+
+map_server:
+  ros__parameters:
+    # La ruta del mapa la pone localization.launch.py (argumento «map»), así que
+    # yaml_filename no se fija aquí. QoS del topic /map: RELIABLE + TRANSIENT_LOCAL.
+    frame_id: map
+    introspection_mode: "disabled"
+
+amcl:
+  ros__parameters:
+    # --- Frames y topics ------------------------------------------------------
+    # AMCL publica la TF map -> odom: corrige la deriva de la odometría sin
+    # «saltar» la pose que publica Gazebo (odom -> base_footprint).
+    base_frame_id: "base_footprint"
+    global_frame_id: "map"
+    odom_frame_id: "odom"
+    scan_topic: scan
+    tf_broadcast: true
+    transform_tolerance: 1.0
+
+    # --- Modelo de movimiento -------------------------------------------------
+    # alpha1..alpha5: ruido esperado de la odometría (rotación por rotación,
+    # rotación por traslación...). Más alto = partículas más dispersas al moverse.
+    robot_model_type: "nav2_amcl::DifferentialMotionModel"
+    alpha1: 0.2
+    alpha2: 0.2
+    alpha3: 0.2
+    alpha4: 0.2
+    alpha5: 0.2
+
+    # --- Modelo del láser -----------------------------------------------------
+    laser_model_type: "likelihood_field"
+    laser_likelihood_max_dist: 2.0
+    laser_max_range: 10.0   # CURSO: alcance del lidar de curso_robot (antes 100.0)
+    laser_min_range: 0.12   # CURSO: mínimo del lidar (antes -1.0, «usar el del mensaje»)
+    max_beams: 60
+    sigma_hit: 0.2
+    z_hit: 0.5
+    z_max: 0.05
+    z_rand: 0.5
+    z_short: 0.05
+    lambda_short: 0.1
+    do_beamskip: false
+    beam_skip_distance: 0.5
+    beam_skip_error_threshold: 0.9
+    beam_skip_threshold: 0.3
+
+    # --- Filtro de partículas -------------------------------------------------
+    # KLD-sampling: el número de partículas se adapta entre min y max según lo
+    # dispersa que esté la creencia (muchas al principio, pocas al converger).
+    min_particles: 200      # CURSO: mundo pequeño (antes 500)
+    max_particles: 1000     # CURSO: (antes 2000)
+    pf_err: 0.05
+    pf_z: 0.99
+    resample_interval: 1
+    recovery_alpha_fast: 0.0
+    recovery_alpha_slow: 0.0
+    random_seed: -1
+    # Solo se actualiza el filtro tras moverse 0.25 m o girar 0.2 rad: con el
+    # robot parado AMCL no gana información y no recalcula.
+    update_min_d: 0.25
+    update_min_a: 0.2
+    save_pose_rate: 0.5
+    introspection_mode: "disabled"
+
+    # --- Pose inicial ---------------------------------------------------------
+    # CURSO: AMCL arranca ya con la pose de salida de la simulación, (-3, 0, 0)
+    # en el frame map (que coincide con el mundo de Gazebo). localization.launch.py
+    # sobrescribe estos valores con sus argumentos x, y, yaw.
+    # ERROR TÍPICO: dejar set_initial_pose a false y no dar pose inicial desde
+    # RViz («2D Pose Estimate»): AMCL no publica map -> odom y nada funciona.
+    set_initial_pose: true
+    initial_pose:
+      x: -3.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+
+lifecycle_manager_localization:
+  ros__parameters:
+    # Configura y activa map_server y amcl en este orden.
+    autostart: true
+    node_names: ["map_server", "amcl"]
+    bond_timeout: 4.0

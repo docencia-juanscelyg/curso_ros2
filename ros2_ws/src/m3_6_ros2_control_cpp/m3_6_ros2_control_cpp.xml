@@ -1,0 +1,14 @@
+<!--
+  Descripción del plugin para pluginlib: qué clase hay en qué biblioteca y de
+  qué clase base deriva. ros2_control busca aquí el nombre que aparece en la
+  etiqueta <plugin> del bloque <ros2_control> del URDF.
+-->
+<library path="m3_6_ros2_control_cpp">
+  <class name="m3_6_ros2_control_cpp/DiffBotSimHardware"
+         type="m3_6_ros2_control_cpp::DiffBotSimHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Hardware simulado de un robot diferencial: cada rueda gira a la velocidad ordenada (módulo 3.6).
+    </description>
+  </class>
+</library>

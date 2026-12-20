@@ -1,0 +1,61 @@
+# bridge_namespaced.yaml: puente de UN robot con namespace (módulo 3.9).
+#
+# Los nombres son relativos (sin "/" inicial). multi_robot.launch.py arranca un
+# parameter_bridge por robot dentro de su namespace (robot1, robot2) y con el
+# parámetro expand_gz_topic_names:=true. Así, para robot1:
+#   ROS 2:  scan -> /robot1/scan   (el namespace del nodo se antepone)
+#   Gazebo: scan -> /robot1/scan   (expand_gz_topic_names hace lo mismo en Gazebo)
+# que es el topic de Gazebo del robot creado con el argumento xacro namespace:=robot1.
+# El reloj (/clock) NO va aquí: es uno para toda la simulación y lo cruza un
+# puente aparte, sin namespace.
+# ERROR TÍPICO: incluir "clock" en este archivo: cada robot buscaría un
+# /robotN/clock que no existe y sus nodos con use_sim_time no avanzarían.
+# Documentación: https://gazebosim.org/docs/latest/ros2_integration/
+
+- ros_topic_name: "cmd_vel"
+  gz_topic_name: "cmd_vel"
+  ros_type_name: "geometry_msgs/msg/TwistStamped"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+- ros_topic_name: "odom"
+  gz_topic_name: "odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "tf"
+  gz_topic_name: "tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "joint_states"
+  gz_topic_name: "joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "scan"
+  gz_topic_name: "scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "camera/image_raw"
+  gz_topic_name: "camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "camera/camera_info"
+  gz_topic_name: "camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "imu"
+  gz_topic_name: "imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS

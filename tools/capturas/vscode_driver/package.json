@@ -1,0 +1,11 @@
+{
+  "name": "curso-capturas-driver",
+  "displayName": "Curso ROS 2: capturas",
+  "description": "Prepara VS Code para las capturas del curso (solo se usa en una instancia aislada).",
+  "version": "1.0.0",
+  "publisher": "curso-ros2",
+  "license": "Apache-2.0",
+  "engines": { "vscode": "^1.90.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js"
+}

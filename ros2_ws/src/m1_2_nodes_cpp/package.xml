@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml: manifiesto del paquete (formato 3, REP 149).
+  rosdep lee las etiquetas *_depend de este archivo para instalar las
+  dependencias del sistema: por eso TODA dependencia debe declararse aquí.
+-->
+<package format="3">
+  <name>m1_2_nodes_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 1.2: nodo que explora el grafo de ROS 2 y detecta nodos que aparecen y desaparecen (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Herramienta de compilación: ament_cmake. -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- <depend> = necesaria para compilar y para ejecutar. -->
+  <depend>rclcpp</depend>
+
+  <!-- Linters que se ejecutan con `colcon test`. -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

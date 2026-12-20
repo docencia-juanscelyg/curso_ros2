@@ -1,0 +1,35 @@
+# Configuración de MoveItPy (MoveItCpp) para el nodo moveit_demo.
+# move_group NO se usa en la versión Python: MoveItPy lleva dentro su propio
+# monitor de la escena y sus propios pipelines de planificación.
+# Documentación: https://moveit.picknik.ai/main/doc/examples/motion_planning_python_api/motion_planning_python_api_tutorial.html
+
+# Monitor de la escena: de dónde lee el estado del robot y dónde publica la
+# escena. Publicamos en /monitored_planning_scene (el mismo topic que usa
+# move_group) para que el plugin MotionPlanning de RViz muestre la caja.
+planning_scene_monitor_options:
+  name: "planning_scene_monitor"
+  robot_description: "robot_description"
+  joint_state_topic: "/joint_states"
+  attached_collision_object_topic: "/moveit_cpp/planning_scene_monitor"
+  publish_planning_scene_topic: "/monitored_planning_scene"
+  monitored_planning_scene_topic: "/moveit_cpp/monitored_planning_scene"
+  wait_for_initial_state_timeout: 10.0
+
+# Pipelines que se cargan (sus parámetros están en prbt_params.py: ompl.*, pilz.*).
+planning_pipelines:
+  pipeline_names: ["ompl", "pilz"]
+
+# Petición que usa la demo: lo mismo que configura la versión C++ con
+# setPlanningPipelineId/setPlannerId/setPlanningTime y los escalados.
+# PlanRequestParameters(robot, 'demo') lee las claves demo.plan_request_params.*
+# ERROR TÍPICO: pasar 'plan_request_params' como espacio de nombres. MoveItPy
+# añade él mismo '.plan_request_params', buscaría
+# plan_request_params.plan_request_params.* y usaría valores por defecto vacíos.
+demo:
+  plan_request_params:
+    planning_attempts: 1
+    planning_pipeline: ompl
+    planner_id: "RRTConnectkConfigDefault"
+    planning_time: 5.0
+    max_velocity_scaling_factor: 0.5
+    max_acceleration_scaling_factor: 0.5

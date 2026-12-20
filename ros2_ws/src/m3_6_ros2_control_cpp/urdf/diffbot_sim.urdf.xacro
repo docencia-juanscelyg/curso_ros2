@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  diffbot_sim.urdf.xacro: curso_robot con el hardware simulado de este paquete (módulo 3.6).
+
+  Reutiliza la descripción común del robot (sin Gazebo) y le añade el bloque
+  <ros2_control> de curso_robot_description/urdf/ros2_control.xacro con OTRO
+  plugin de hardware: m3_6_ros2_control_cpp/DiffBotSimHardware.
+  Comparado con Gazebo (use_ros2_control:=true en curso_robot_gazebo), solo
+  cambia esa línea: las interfaces y los controladores son los mismos.
+
+  Uso:
+    xacro diffbot_sim.urdf.xacro > /tmp/diffbot.urdf
+    ros2 launch m3_6_ros2_control_cpp diffbot_sim.launch.py
+  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+-->
+<robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- El robot de siempre: links, joints y frames (use_gazebo vale false). -->
+  <xacro:include filename="$(find curso_robot_description)/urdf/curso_robot.urdf.xacro"/>
+
+  <!-- Las mismas interfaces que en Gazebo, servidas por nuestro plugin.
+       ERROR TÍPICO: escribir aquí un nombre distinto al de pluginlib
+       (m3_6_ros2_control_cpp.xml): el controller_manager no carga el hardware
+       y ningún controlador llega a activarse. -->
+  <xacro:curso_ros2_control hardware_plugin="m3_6_ros2_control_cpp/DiffBotSimHardware"/>
+
+</robot>

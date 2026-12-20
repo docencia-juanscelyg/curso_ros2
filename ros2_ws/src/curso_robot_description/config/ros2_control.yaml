@@ -1,0 +1,70 @@
+# ros2_control.yaml: controladores de curso_robot (módulo 3.6).
+#
+# Lo carga el controller_manager: el de gz_ros2_control (Gazebo con
+# use_ros2_control:=true) o el ros2_control_node del hardware simulado de
+# m3_6_ros2_control_cpp. Es el mismo archivo para los dos: a los
+# controladores les da igual qué hardware hay debajo.
+#
+# "/**/" delante de cada nodo: el bloque vale para ese nodo en CUALQUIER
+# namespace (/controller_manager, /robot1/controller_manager...).
+# Documentación:
+#   https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html
+
+/**/controller_manager:
+  ros__parameters:
+    # Frecuencia del bucle de control [Hz]: read() -> update() de los
+    # controladores -> write(), siempre en este orden.
+    update_rate: 100
+
+    # Controladores que este controller_manager sabe cargar: nombre -> tipo
+    # (plugin). El spawner solo pide «carga y activa diff_drive_controller»;
+    # el tipo lo busca el controller_manager aquí.
+    # ERROR TÍPICO: poner el type solo en el bloque del controlador. El
+    # controller_manager de gz_ros2_control no lo ve y el spawner falla con
+    # "The 'type' param was not defined for 'diff_drive_controller'".
+    joint_state_broadcaster:
+      # Lee las interfaces de estado de todas las articulaciones y publica
+      # /joint_states (lo que en el modo por defecto hace el sistema
+      # JointStatePublisher de Gazebo).
+      type: joint_state_broadcaster/JointStateBroadcaster
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+/**/diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+    # Geometría: la misma que en el xacro (wheel_separation y wheel_radius).
+    # ERROR TÍPICO: copiar estos valores de otro robot. La odometría sale mal
+    # (gira de más o de menos) aunque el robot obedezca las órdenes.
+    wheel_separation: 0.36
+    wheel_radius: 0.07
+
+    # Odometría: /diff_drive_controller/odom (se remapea a /odom en el launch)
+    # y la transformación odom -> base_footprint en /tf.
+    odom_frame_id: odom
+    base_frame_id: base_footprint
+    enable_odom_tf: true
+    # Rolling: publish_rate ya no existe; la odometría se publica en cada ciclo
+    # del controller_manager (update_rate).
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    # false: la odometría se calcula con la velocidad MEDIDA de las ruedas
+    # (interfaces de estado), no con la ordenada.
+    open_loop: false
+
+    # Si no llega ninguna orden en 0.5 s, el controlador para el robot.
+    # Diferencia con el sistema DiffDrive de Gazebo, que mantiene la última
+    # orden indefinidamente.
+    cmd_vel_timeout: 0.5
+
+    # Límites. Aceleraciones iguales a las del DiffDrive de Gazebo del modo por
+    # defecto (1 m/s², 2 rad/s²); sin límites, una orden brusca hace derrapar o
+    # volcar al robot. La frenada y la marcha atrás tienen sus propios límites
+    # (max_deceleration, max_acceleration_reverse...), que aquí no se fijan.
+    linear.x.max_velocity: 0.6
+    linear.x.min_velocity: -0.6
+    linear.x.max_acceleration: 1.0
+    angular.z.max_velocity: 1.5
+    angular.z.min_velocity: -1.5
+    angular.z.max_acceleration: 2.0

@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+  depth_camera.xacro: cámara RGB-D opcional de curso_robot (módulo 3.7).
+
+  Se añade con el argumento use_depth_camera:=true. Por defecto no está, para
+  no gastar GPU en los módulos que no la necesitan.
+  Frames: base_link -> depth_camera_link -> depth_camera_optical_link
+  (el óptico con la convención de las cámaras: Z hacia delante, X a la derecha,
+  Y hacia abajo). Los mensajes de Gazebo usan depth_camera_link (ver abajo).
+  En Gazebo es un sensor rgbd_camera, que publica en los topics de Gazebo
+  <topic>/image, <topic>/depth_image, <topic>/points y <topic>/camera_info.
+  curso_robot_gazebo/config/bridge_depth_camera.yaml los pasa a ROS 2 con los
+  mismos nombres (/depth_camera/...).
+  Documentación: https://gazebosim.org/docs/latest/sensors/
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="curso_depth_camera" params="use_gazebo">
+
+    <link name="depth_camera_link">
+      <visual>
+        <geometry><box size="0.03 0.10 0.03"/></geometry>
+        <material name="black"/>
+      </visual>
+      <collision>
+        <geometry><box size="0.03 0.10 0.03"/></geometry>
+      </collision>
+      <xacro:box_inertial m="0.08" x="0.03" y="0.10" z="0.03">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:box_inertial>
+    </link>
+    <!-- Justo encima de la cámara RGB y por debajo del plano del lidar
+         (el haz del lidar pasa a 0.115 m sobre base_link; la caja llega a 0.11 m). -->
+    <joint name="depth_camera_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="depth_camera_link"/>
+      <origin xyz="${chassis_length / 2.0 + 0.015} 0 ${chassis_z + 0.065}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="depth_camera_optical_link"/>
+    <joint name="depth_camera_optical_joint" type="fixed">
+      <parent link="depth_camera_link"/>
+      <child link="depth_camera_optical_link"/>
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+
+    <xacro:if value="${use_gazebo}">
+      <gazebo reference="depth_camera_link">
+        <!-- rgbd_camera: imagen en color + imagen de profundidad (float32, m) +
+             nube de puntos, calculadas con la GPU. 320x240 a 10 Hz basta para
+             los ejemplos y no carga el simulador.
+             ERROR TÍPICO: pedir 640x480 a 30 Hz en un portátil: la simulación
+             deja de ir en tiempo real y todo el sistema (TF, odometría) se
+             ralentiza con ella. -->
+        <!-- frame_id: depth_camera_link (X hacia delante), NO el óptico.
+             Gazebo Rotary calcula la nube de puntos (points) con la convención
+             del link (X delante, Z arriba) aunque se le dé el frame óptico: con
+             depth_camera_optical_link, RViz la dibujaría girada 90°. Lo hemos
+             comprobado midiendo la nube: el suelo sale en z = -0.16 m, la altura
+             de la cámara. Contrapartida: las imágenes de esta cámara llevan
+             también depth_camera_link, que no es la convención de las cámaras;
+             si se necesitan proyecciones píxel -> 3D, se recalcula la nube con
+             depth_image_proc a partir de depth_image (módulo 3.7). -->
+        <sensor name="depth_camera" type="rgbd_camera">
+          <frame_id>depth_camera_link</frame_id>
+          <topic>${gz_ns}depth_camera</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <camera>
+            <horizontal_fov>1.047</horizontal_fov>
+            <image>
+              <width>320</width>
+              <height>240</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>8.0</far>
+            </clip>
+            <depth_camera>
+              <clip>
+                <near>0.1</near>
+                <far>8.0</far>
+              </clip>
+            </depth_camera>
+          </camera>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+
+  </xacro:macro>
+
+</robot>

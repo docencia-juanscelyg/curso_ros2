@@ -1,0 +1,20 @@
+# Anulaciones de EasyNav: el SafeCarrotController (módulo 3.4, reto 4) en lugar
+# del controlador común. Se cargan después de
+# curso_navigation/config/easynav_costmap.params.yaml.
+controller_node:
+  ros__parameters:
+    controller_types: [safe_carrot]
+    safe_carrot:
+      rt_freq: 30.0
+      plugin: m3_4_ej4_safe_carrot_cpp/SafeCarrotController
+      # Parámetros heredados del CarrotController.
+      lookahead_dist: 0.5
+      k_angular: 1.5
+      k_linear: 0.8
+      rotate_in_place_angle: 0.8
+      goal_tolerance: 0.1
+      yaw_tolerance: 0.1
+      # Parámetros propios.
+      stop_dist: 0.15
+      slow_dist: 0.6
+      lookahead_box: 1.0

@@ -1,0 +1,16 @@
+# Mapa de curso_world generado con slam_toolbox (modo online asíncrono) recorriendo
+# las dos salas, y guardado con:
+#   ros2 run nav2_map_server map_saver_cli -f curso_world --ros-args -p use_sim_time:=true
+# slam_toolbox fija el frame map donde arranca el robot, (-3, 0) en Gazebo, y guardó
+# origin: [-1.978, -3.970, 0]. Se ha restado 3 m a x para que el frame map coincida
+# con el mundo de Gazebo: así una pose de Gazebo vale directamente como objetivo.
+# Después se redondeó a un múltiplo de la resolución (0.05 m), [-4.95, -3.95, 0]:
+# la StaticLayer de Nav2 avisa si el origen no está alineado con las celdas. El
+# mapa se desplaza menos de 3 cm, por debajo de la resolución de AMCL.
+image: curso_world.pgm
+mode: trinary
+resolution: 0.0500
+origin: [-4.95, -3.95, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

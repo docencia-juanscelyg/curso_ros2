@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+  motor_lag.urdf.xacro: curso_robot con el hardware MotorLagHardware (solución del ejercicio 2 de 3.6).
+
+  El bloque <ros2_control> se escribe completo (en vez de usar la macro
+  curso_ros2_control) para poder añadir un <param> al hardware.
+  Argumento: time_constant (0.3): constante de tiempo de los motores [s].
+  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+-->
+<robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="time_constant" default="0.3"/>
+
+  <xacro:include filename="$(find curso_robot_description)/urdf/curso_robot.urdf.xacro"/>
+
+  <ros2_control name="curso_robot_system" type="system">
+    <hardware>
+      <plugin>m3_6_ej2_motor_lag_cpp/MotorLagHardware</plugin>
+      <!-- Los <param> llegan al plugin en hardware_parameters (como texto). -->
+      <param name="time_constant">$(arg time_constant)</param>
+    </hardware>
+    <joint name="left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-10</param>
+        <param name="max">10</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+</robot>

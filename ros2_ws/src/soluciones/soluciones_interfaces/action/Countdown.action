@@ -1,0 +1,12 @@
+# Cuenta atrás con feedback (solución del ejercicio 1 del módulo 1.6).
+
+# Objetivo
+int32 start_from            # número desde el que contar (> 0)
+float32 period              # segundos entre números
+---
+# Resultado
+bool completed              # false si se canceló
+int32 last_value            # último número enviado
+---
+# Feedback
+int32 current_value         # número actual

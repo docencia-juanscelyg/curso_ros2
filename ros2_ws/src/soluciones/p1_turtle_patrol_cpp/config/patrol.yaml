@@ -1,0 +1,19 @@
+# Parámetros del proyecto P1 (tortuga patrullera).
+# "/**" aplica los parámetros a cualquier nodo con ese nombre, esté en el
+# namespace que esté; así el mismo archivo sirve con o sin namespace.
+/**/goto_server:
+  ros__parameters:
+    linear_gain: 1.5        # ganancia de velocidad lineal
+    angular_gain: 6.0       # ganancia de velocidad angular
+    max_linear_speed: 2.0   # velocidad lineal máxima [unidades/s]
+    tolerance: 0.1          # distancia a la que se considera alcanzado el vértice
+    control_rate_hz: 20.0   # frecuencia del bucle de control
+
+/**/patrol_controller:
+  ros__parameters:
+    num_sides: 5            # pentágono
+    radius: 3.0
+    center_x: 5.544         # centro del mundo de turtlesim
+    center_y: 5.544
+    laps: 0                 # 0 = patrullar sin fin
+    status_rate_hz: 2.0

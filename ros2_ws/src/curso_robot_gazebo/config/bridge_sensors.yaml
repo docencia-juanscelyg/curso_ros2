@@ -1,0 +1,40 @@
+# bridge_sensors.yaml: puente de curso_robot en modo ros2_control (módulo 3.6).
+#
+# Igual que bridge.yaml pero SIN cmd_vel, odom, tf ni joint_states: con
+# use_ros2_control:=true esos topics los publica (o los lee) ros2_control
+# directamente en ROS 2 (diff_drive_controller y joint_state_broadcaster), sin
+# pasar por Gazebo. Solo cruzan el reloj y los sensores.
+# ERROR TÍPICO: usar bridge.yaml también en este modo. El puente crearía un
+# publicador vacío en /odom y un suscriptor en /cmd_vel que no mueven nada, y
+# `ros2 topic info /odom` mostraría dos publicadores.
+# Documentación: https://gazebosim.org/docs/latest/ros2_integration/
+
+- ros_topic_name: "clock"
+  gz_topic_name: "clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "scan"
+  gz_topic_name: "scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "camera/image_raw"
+  gz_topic_name: "camera/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "camera/camera_info"
+  gz_topic_name: "camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "imu"
+  gz_topic_name: "imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS

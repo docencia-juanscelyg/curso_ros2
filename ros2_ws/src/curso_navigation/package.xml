@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de curso_navigation: mapa del mundo del curso y configuración
+  (parámetros, launch y RViz) de SLAM, localización, Nav2 y EasyNav para
+  curso_robot. Lo usan los módulos 3.1 a 3.5 y el proyecto final.
+  Paquete de solo datos.
+
+  Nav2, slam_toolbox y EasyNav no tienen binarios de Rolling para Ubuntu 26.04:
+  se clonan en src/externos/ con ros2_ws/fase3.repos (ver módulo 3.1) y rosdep
+  resuelve sus dependencias como las de cualquier otro paquete.
+-->
+<package format="3">
+  <name>curso_navigation</name>
+  <version>0.1.0</version>
+  <description>Mapa, parámetros y launch de SLAM, localización, Nav2 y EasyNav para curso_robot.</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Simulación y descripción del robot (fase 2). -->
+  <exec_depend>curso_robot_gazebo</exec_depend>
+  <exec_depend>curso_robot_description</exec_depend>
+
+  <!-- SLAM y localización (módulo 3.1). -->
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>nav2_map_server</exec_depend>
+  <exec_depend>nav2_amcl</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+
+  <!-- Nav2 (módulo 3.2). -->
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_rviz_plugins</exec_depend>
+
+  <!-- EasyNav (módulos 3.3 y 3.4) y su puente NavigateToPose (módulo 3.5). -->
+  <exec_depend>easynav</exec_depend>
+  <exec_depend>easynav_costmap_maps_manager</exec_depend>
+  <exec_depend>easynav_costmap_localizer</exec_depend>
+  <exec_depend>easynav_costmap_planner</exec_depend>
+  <exec_depend>easynav_regulated_pp_controller</exec_depend>
+  <exec_depend>easynav_diagnostic_recovery</exec_depend>
+  <exec_depend>easynav_nav2_bridge</exec_depend>
+
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

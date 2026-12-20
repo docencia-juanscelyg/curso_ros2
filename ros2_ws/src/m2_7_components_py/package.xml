@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_7_components_py (módulo 2.7): la cámara simulada y el
+  procesador de imágenes en Python. rclpy no tiene componentes ni
+  comunicación intra-proceso; el ejecutable camera_pipeline muestra la
+  alternativa más cercana: los dos nodos en un mismo proceso.
+-->
+<package format="3">
+  <name>m2_7_components_py</name>
+  <version>0.1.0</version>
+  <description>Módulo 2.7: nodos en un mismo proceso con un executor (Python).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <!-- numpy: para generar y analizar las imágenes sin bucles Python (rosdep: python3-numpy). -->
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_mypy</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>ament_xmllint</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

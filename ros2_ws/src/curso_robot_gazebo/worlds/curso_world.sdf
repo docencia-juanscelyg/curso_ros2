@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<!--
+  curso_world.sdf: escenario común de la fase 2 y la fase 3 del curso.
+
+  Dos estancias (10 x 8 m en total) separadas por un tabique con una puerta,
+  y cuatro obstáculos. Es lo bastante sencillo para simular en cualquier
+  equipo y lo bastante rico para mapear (SLAM) y navegar (Nav2, EasyNav).
+
+  Sistemas del mundo:
+  - Physics, UserCommands y SceneBroadcaster: los básicos de Gazebo.
+  - Sensors (motor ogre2): necesario para gpu_lidar y la cámara del robot.
+  - Imu: necesario para el sensor imu del robot.
+  ERROR TÍPICO: olvidar el sistema Sensors o Imu; el robot se carga, pero
+  sus sensores no publican nada y no aparece ningún error.
+  Documentación: https://gazebosim.org/docs/latest/sdf_worlds/
+-->
+<sdf version="1.12">
+  <world name="curso_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>40 40</size></plane></geometry>
+          <material>
+            <ambient>0.6 0.6 0.6 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Paredes exteriores: una sala de 10 x 8 m. -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10.15 0.15 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10.15 0.15 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -4.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>10.15 0.15 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>10.15 0.15 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_east">
+      <static>true</static>
+      <pose>5.0 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 8.0 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 8.0 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-5.0 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 8.0 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 8.0 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Tabique interior con una puerta de 1.2 m (entre y = 1.0 e y = 2.2). -->
+    <model name="wall_inner_a">
+      <static>true</static>
+      <pose>1.5 -1.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 5.0 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 5.0 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_inner_b">
+      <static>true</static>
+      <pose>1.5 3.1 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 1.8 1.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 1.8 1.0</size></box></geometry>
+          <material><ambient>0.85 0.85 0.80 1</ambient><diffuse>0.85 0.85 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <!-- Obstáculos: dan al lidar y a la cámara algo que ver. -->
+    <model name="box_a">
+      <static>true</static>
+      <pose>-2.5 2.0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.6 0.6 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.6 0.6 0.5</size></box></geometry>
+          <material><ambient>0.80 0.30 0.10 1</ambient><diffuse>0.80 0.30 0.10 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="box_b">
+      <static>true</static>
+      <pose>3.2 -2.0 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.8 0.5 0.5</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.8 0.5 0.5</size></box></geometry>
+          <material><ambient>0.20 0.50 0.80 1</ambient><diffuse>0.20 0.50 0.80 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_a">
+      <static>true</static>
+      <pose>-2.0 -2.0 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.20 0.65 0.25 1</ambient><diffuse>0.20 0.65 0.25 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="cylinder_b">
+      <static>true</static>
+      <pose>3.5 2.5 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>0.6</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>0.6</length></cylinder></geometry>
+          <material><ambient>0.85 0.70 0.10 1</ambient><diffuse>0.85 0.70 0.10 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

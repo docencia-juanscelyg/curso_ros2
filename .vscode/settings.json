@@ -1,0 +1,65 @@
+{
+  // ---------------------------------------------------------------------------
+  // Ajustes del curso. IMPORTANTE: abre VS Code desde una terminal en la que ya
+  // hayas hecho `source /opt/ros/rolling/setup.bash` (y, tras compilar,
+  // `source ros2_ws/install/setup.bash`). Así VS Code hereda PYTHONPATH,
+  // AMENT_PREFIX_PATH, etc. Es lo que recomienda la documentación oficial:
+  // https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html
+  // ---------------------------------------------------------------------------
+
+  // --- Python (Pylance) ---
+  // Rutas extra para que Pylance encuentre rclpy, los mensajes y las interfaces
+  // del curso aunque VS Code no se haya abierto desde una terminal con source.
+  // Rolling en Ubuntu 26.04 usa Python 3.14.
+  "python.analysis.extraPaths": [
+    "/opt/ros/rolling/lib/python3.14/site-packages",
+    "${workspaceFolder}/ros2_ws/install/curso_interfaces/lib/python3.14/site-packages"
+  ],
+  "python.autoComplete.extraPaths": [
+    "/opt/ros/rolling/lib/python3.14/site-packages",
+    "${workspaceFolder}/ros2_ws/install/curso_interfaces/lib/python3.14/site-packages"
+  ],
+  // ROS 2 usa el Python del sistema: no hace falta activar entornos virtuales.
+  "python.terminal.activateEnvironment": false,
+  // Mismo límite de línea que ament_flake8 (99 caracteres).
+  "editor.rulers": [99],
+
+  // --- C/C++ (cpptools) ---
+  // IntelliSense lee las opciones de compilación reales de este archivo, que
+  // genera la tarea "colcon: build" (CMAKE_EXPORT_COMPILE_COMMANDS=ON + fusión).
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/ros2_ws/build/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.default.cStandard": "c17",
+  // CMake Tools no debe configurar los paquetes por su cuenta: colcon lo hace.
+  "cmake.configureOnOpen": false,
+  "cmake.ignoreCMakeListsMissing": true,
+
+  // --- Archivos ---
+  "files.associations": {
+    "*.xacro": "xml",
+    "*.urdf": "xml",
+    "*.sdf": "xml",
+    "*.world": "xml",
+    "*.launch": "xml",
+    "*.msg": "plaintext",
+    "*.srv": "plaintext",
+    "*.action": "plaintext"
+  },
+  // Ocultamos/excluimos los directorios generados por colcon.
+  "files.watcherExclude": {
+    "**/ros2_ws/build/**": true,
+    "**/ros2_ws/install/**": true,
+    "**/ros2_ws/log/**": true
+  },
+  "search.exclude": {
+    "**/ros2_ws/build": true,
+    "**/ros2_ws/install": true,
+    "**/ros2_ws/log": true
+  },
+
+  // --- Markdown ---
+  "markdown.validate.enabled": true,
+  "[markdown]": {
+    "editor.wordWrap": "on"
+  }
+}

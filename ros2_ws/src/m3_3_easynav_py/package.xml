@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml: manifiesto del paquete (formato 3, REP 149).
+  rosdep lee las etiquetas *_depend para instalar las dependencias del sistema.
+  easynav_support_py y easynav_interfaces vienen de EasyNav, que en Rolling se
+  compila desde src/externos (ver módulo 3.1): rosdep los encuentra en src/ y no
+  intenta instalarlos con apt.
+-->
+<package format="3">
+  <name>m3_3_easynav_py</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.3: cliente del protocolo /easynav_control de EasyNav (Python).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- <depend> = necesaria para compilar y para ejecutar. -->
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>easynav_interfaces</depend>
+  <!-- GoalManagerClient de Python (módulo easynav_goalmanager_py). -->
+  <depend>easynav_support_py</depend>
+
+  <!-- Para probarlo: EasyNav configurado para curso_robot. -->
+  <exec_depend>curso_navigation</exec_depend>
+
+  <!-- Dependencias solo para `colcon test` (linters y pytest). -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_mypy</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>ament_xmllint</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

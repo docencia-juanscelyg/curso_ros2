@@ -1,0 +1,35 @@
+# bridge_depth_camera.yaml: topics de la cámara RGB-D opcional (módulo 3.7).
+#
+# Solo se usa con use_depth_camera:=true. El sensor rgbd_camera de Gazebo
+# publica cuatro topics bajo su <topic> (depth_camera); aquí se pasan a ROS 2
+# con los mismos nombres.
+#   image        color (sensor_msgs/Image, rgb8)
+#   depth_image  profundidad (sensor_msgs/Image, 32FC1, metros)
+#   points       nube de puntos (sensor_msgs/PointCloud2, x y z + rgb)
+#   camera_info  calibración (la misma para color y profundidad)
+# Documentación: https://gazebosim.org/docs/latest/sensors/
+
+- ros_topic_name: "depth_camera/image"
+  gz_topic_name: "depth_camera/image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "depth_camera/depth_image"
+  gz_topic_name: "depth_camera/depth_image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+# PointCloudPacked de Gazebo -> PointCloud2 de ROS 2.
+- ros_topic_name: "depth_camera/points"
+  gz_topic_name: "depth_camera/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "depth_camera/camera_info"
+  gz_topic_name: "depth_camera/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS

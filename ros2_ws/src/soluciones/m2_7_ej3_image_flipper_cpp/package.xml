@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_7_ej3_image_flipper_cpp (solución del ejercicio 3 del
+  módulo 2.7): un tercer componente que voltea la imagen sin copiarla y una
+  cadena cámara → volteo → procesado en un solo contenedor.
+-->
+<package format="3">
+  <name>m2_7_ej3_image_flipper_cpp</name>
+  <version>0.1.0</version>
+  <description>Solución 2.7 ej. 3: componente que voltea imágenes sin copias y cadena de tres componentes (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_components</depend>
+  <depend>sensor_msgs</depend>
+  <!-- La cámara y el procesador del módulo se cargan en el mismo contenedor. -->
+  <exec_depend>m2_7_components_cpp</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

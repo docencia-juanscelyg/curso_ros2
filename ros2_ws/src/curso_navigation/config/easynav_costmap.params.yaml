@@ -1,0 +1,196 @@
+# Configuración de EasyNav para curso_robot en curso_world: pila «costmap».
+#
+# Un único archivo configura todo EasyNav: cada bloque es uno de los nodos que
+# SystemNode compone dentro del MISMO proceso (system_main). En cada nodo se elige
+# el plugin (pluginlib) que hace el trabajo y sus parámetros.
+#
+#   maps_manager_node -> CostmapMapsManager: mapa estático + obstáculos + inflado
+#   localizer_node    -> AMCLLocalizer (filtro de partículas sobre el costmap)
+#   planner_node      -> CostmapPlanner (A* sobre el costmap)
+#   controller_node   -> RegulatedPurePursuitController
+#   recovery_node     -> DiagnosticRecoveryManager (reflejo anti-colisión + recuperaciones)
+#   sensors_node      -> el láser /scan
+#   system_node       -> geometría del robot, frames, tolerancias, tiempo real
+#
+# Basado en params/costmap.rpp.params.yaml del PlayGround Kobuki
+# (easynav_playground_kobuki), adaptado a la geometría y los topics de curso_robot.
+# Documentación: https://easynavigation.github.io/latest/developer_guide/design.html
+#
+# ERROR TÍPICO: olvidar use_sim_time: true en ALGUNO de los nodos. Cada nodo lee
+# sus propios parámetros: si uno usa el reloj del sistema y otro el de Gazebo, las
+# TF parecen «del futuro» o «del pasado» y la localización no arranca.
+
+controller_node:
+  ros__parameters:
+    use_sim_time: true
+    # curso_robot (Gazebo y ros2_control) recibe geometry_msgs/TwistStamped. Con
+    # use_cmd_vel_stamped, EasyNav publica TwistStamped en «cmd_vel_stamped»: el
+    # launch lo remapea a /cmd_vel.
+    use_cmd_vel_stamped: true
+    # Límites del robot: los usan los controladores y el suavizador de velocidad
+    # (VelocitySmoother) los impone a TODO comando que se publica.
+    robot_limits:
+      max_linear_vel: 0.4
+      min_linear_vel: -0.2
+      max_angular_vel: 1.0
+      max_linear_acc: 0.8
+      max_linear_decel: 1.0
+      max_angular_acc: 2.0
+      max_angular_decel: 2.0
+    controller_types: [rpp]
+    rpp:
+      rt_freq: 30.0
+      plugin: easynav_regulated_pp_controller/RegulatedPurePursuitController
+      safety_margin: 0.05
+      use_dynamic_window: false
+      allow_reversing: false
+      lookahead_dist: 0.5
+      min_lookahead_dist: 0.3
+      max_lookahead_dist: 0.8
+      lookahead_time: 1.5
+      use_velocity_scaled_lookahead_dist: true
+      use_rotate_to_heading: true
+      rotate_to_heading_angular_vel: 0.8
+      rotate_to_heading_min_angle: 0.785
+      use_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 0.9
+      regulated_linear_scaling_min_speed: 0.15
+      use_fixed_curvature_lookahead: false
+      curvature_lookahead_dist: 1.0
+      interpolate_curvature_after_goal: false
+      use_obstacle_regulated_linear_velocity_scaling: true
+      obstacle_scaling_dist: 0.4
+      obstacle_scaling_gain: 0.8
+      min_approach_linear_velocity: 0.05
+      approach_velocity_scaling_dist: 0.6
+      xy_goal_tolerance: 0.15
+      yaw_goal_tolerance: 0.2
+
+localizer_node:
+  ros__parameters:
+    use_sim_time: true
+    localizer_types: [costmap]
+    costmap:
+      rt_freq: 50.0
+      freq: 5.0
+      reseed_freq: 1.0
+      plugin: easynav_costmap_localizer/AMCLLocalizer
+      num_particles: 200
+      noise_translation: 0.05
+      noise_rotation: 0.1
+      noise_translation_to_rotation: 0.1
+      # Pose inicial = donde sim.launch.py coloca el robot. El frame map coincide
+      # con el mundo de Gazebo (ver maps/curso_world.yaml).
+      initial_pose:
+        x: -3.0
+        y: 0.0
+        yaw: 0.0
+        std_dev_xy: 0.1
+        std_dev_yaw: 0.05
+
+maps_manager_node:
+  ros__parameters:
+    use_sim_time: true
+    map_types: [costmap]
+    costmap:
+      freq: 10.0
+      plugin: easynav_costmap_maps_manager/CostmapMapsManager
+      # El mismo mapa (formato map_server) que usan AMCL y Nav2 en 3.1 y 3.2.
+      package: curso_navigation
+      map_path_file: maps/curso_world.yaml
+      filters: [obstacles, inflation]
+      obstacles:
+        plugin: easynav_costmap_maps_manager/CostmapMapsManager/ObstaclesFilter
+      inflation:
+        plugin: easynav_costmap_maps_manager/CostmapMapsManager/InflationFilter
+        inflation_radius: 0.6
+        cost_scaling_factor: 5.0
+
+planner_node:
+  ros__parameters:
+    use_sim_time: true
+    planner_types: [costmap]
+    costmap:
+      freq: 1.0
+      plugin: easynav_costmap_planner/CostmapPlanner
+      cost_factor: 10.0
+      continuous_replan: true
+
+sensors_node:
+  ros__parameters:
+    use_sim_time: true
+    # Segundos que una percepción sigue siendo válida sin datos nuevos.
+    forget_time: 0.5
+    sensors: [laser1]
+    laser1:
+      topic: /scan
+      type: sensor_msgs/msg/LaserScan
+
+system_node:
+  ros__parameters:
+    use_sim_time: true
+    # Tiempo real (SCHED_FIFO, prioridad 80). Sin permisos (ulimit -r < 80) EasyNav
+    # avisa y sigue con prioridad normal: válido para simulación.
+    use_real_time: true
+    # Geometría de curso_robot: chasis 0.42 x 0.31 m y ruedas a ±0.18 m (0.04 m de
+    # ancho) -> huella de 0.42 x 0.40 m centrada en base_link.
+    robot_geometry:
+      footprint: [0.21, 0.20, -0.21, 0.20, -0.21, -0.20, 0.21, -0.20]
+      radius: 0.29
+      inscribed_radius: 0.20
+      height: 0.35
+    # Tolerancias para dar un objetivo por alcanzado.
+    position_tolerance: 0.2
+    angle_tolerance: 0.3
+
+recovery_node:
+  ros__parameters:
+    use_sim_time: true
+    # Gestor de recuperación por diagnóstico: un reflejo de seguridad que frena
+    # ante una colisión inminente (cada ciclo de tiempo real) y, en el ciclo no
+    # de tiempo real, evaluadores que diagnostican problemas y mitigaciones que
+    # los resuelven por orden de prioridad.
+    recovery_manager:
+      plugin: easynav_diagnostic_recovery/DiagnosticRecoveryManager
+      safety_reflex_types: [collision]
+      collision:
+        plugin: easynav_diagnostic_recovery/CollisionSafetyReflex
+        debug_markers: true
+        downsample_leaf_size: 0.05
+        brake_acc: 1.0
+        safety_margin: 0.05
+      evaluator_types: [no_path, obstacle_close, controller_stuck, amcl_convergence]
+      no_path:
+        plugin: easynav_diagnostic_recovery/NoPathEvaluator
+      obstacle_close:
+        plugin: easynav_diagnostic_recovery/ObstacleTooCloseEvaluator
+        safe_distance: 0.30
+        debounce_duration: 0.5
+      controller_stuck:
+        plugin: easynav_diagnostic_recovery/ControllerStuckEvaluator
+        linear_velocity_threshold: 0.02
+        progress_distance_threshold: 0.05
+        stuck_time_threshold: 5.0
+      amcl_convergence:
+        plugin: easynav_costmap_localizer/AmclConvergenceEvaluator
+        covariance_threshold: 1.0
+      mitigation_types: [retreat, amcl_relocalize, advance, cancel_mission]
+      retreat:
+        plugin: easynav_diagnostic_recovery/SafeRetreatRecovery
+        priority: 10
+        safe_distance: 0.5
+        retreat_speed: 0.1
+      amcl_relocalize:
+        plugin: easynav_costmap_localizer/AmclRelocalizeMitigation
+        priority: 10
+        covariance_threshold: 1.0
+      advance:
+        plugin: easynav_diagnostic_recovery/AdvanceRecovery
+        priority: 10
+        advance_distance: 0.3
+        advance_speed: 0.1
+        escalate_after: 15.0
+        episode_gap: 10.0
+      cancel_mission:
+        plugin: easynav_diagnostic_recovery/CancelMissionRecovery
+        priority: 2000

@@ -1,0 +1,36 @@
+# Commits exactos de src/externos con los que se probó la fase 3 (2026-12-20).
+# Generado con: vcs export --exact src/externos > fase3_exacto.repos
+# Para reproducir: vcs import src/externos < fase3_exacto.repos  (sin --shallow: hay que poder llegar a un commit concreto)
+repositories:
+  EasyNavigation:
+    type: git
+    url: https://github.com/EasyNavigation/EasyNavigation.git
+    version: 595ea396d242c9d114bdddaab9b867e1203249cd
+  NavMap:
+    type: git
+    url: https://github.com/EasyNavigation/NavMap.git
+    version: 54b8499c15b6a24fc72f1b6ff48a2c7bd73bd7d4
+  easynav_nav2_bridge:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_nav2_bridge.git
+    version: bc5dcd0ba1f41ab6573fb964f231187b94f3df0d
+  easynav_playgrounds:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_playgrounds.git
+    version: bc5eaac709c3c3fc26ad68fe73faa80899256a9c
+  easynav_plugins:
+    type: git
+    url: https://github.com/EasyNavigation/easynav_plugins.git
+    version: f2f29bfb766134ce3b23be35a2aba6a7ee91a14e
+  navigation2:
+    type: git
+    url: https://github.com/ros-navigation/navigation2.git
+    version: 098196f87958a6d36c872347c106d870bc5114d1
+  slam_toolbox:
+    type: git
+    url: https://github.com/SteveMacenski/slam_toolbox.git
+    version: 4d85ed7d7e3b6675c294914134eafa49f6c072a5
+  yaets:
+    type: git
+    url: https://github.com/fmrico/yaets.git
+    version: c63e5c3d0d6c015f252ff075a12e9994137c5066

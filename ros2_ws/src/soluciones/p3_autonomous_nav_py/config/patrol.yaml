@@ -1,0 +1,21 @@
+# Ruta de patrulla del proyecto final (frame map = mundo de Gazebo, ver
+# curso_navigation/maps/curso_world.yaml). Cada waypoint: [x, y, yaw] en m y rad.
+# La ruta cruza dos veces la puerta (x = 1.5, y entre 1.0 y 2.2) y visita las
+# dos salas; los puntos están a más de 0.6 m de paredes y obstáculos.
+patrol_manager:
+  ros__parameters:
+    use_sim_time: true
+    waypoint_names: [puerta_oeste, sala_este_sur, sala_este_norte, puerta_este, esquina_noroeste, inicio]
+    waypoints:
+      puerta_oeste: [0.3, 1.6, 0.0]
+      sala_este_sur: [4.0, -3.0, -1.57]
+      sala_este_norte: [4.2, 1.2, 1.57]
+      puerta_este: [2.7, 1.6, 3.14]
+      esquina_noroeste: [-3.8, 3.0, 3.14]
+      inicio: [-3.0, 0.0, 0.0]
+    laps: 2                 # 0 = patrullar sin fin
+    max_retries: 1          # reintentos de un waypoint que falla
+    goal_timeout: 180.0     # [s]
+    status_rate_hz: 2.0
+    action_name: navigate_to_pose
+    global_frame: map

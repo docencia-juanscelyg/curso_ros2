@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de curso_robot_description: la descripción (URDF/xacro) del robot
+  diferencial que se usa desde el módulo 2.2 hasta el proyecto final.
+  Es un paquete de solo datos: no compila código, pero instala urdf/, launch/ y rviz/.
+  rosdep lee las etiquetas *_depend para instalar todo lo que necesita.
+-->
+<package format="3">
+  <name>curso_robot_description</name>
+  <version>0.1.0</version>
+  <description>Descripción URDF/xacro del robot diferencial del curso (curso_robot).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- Herramientas que se usan al EJECUTAR (exec_depend): procesar el xacro,
+       publicar el árbol TF del robot, mover articulaciones a mano y visualizarlo. -->
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <!-- Tests: lint de los launch y comprobación de que el xacro genera un URDF válido. -->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>xacro</test_depend>
+  <test_depend>urdfdom</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

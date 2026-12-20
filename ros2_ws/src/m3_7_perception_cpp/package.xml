@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Manifiesto del paquete: rosdep lee las etiquetas *_depend para instalar dependencias. -->
+<package format="3">
+  <name>m3_7_perception_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.7: detector por color con OpenCV y filtro de nubes con PCL (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>pcl_conversions</depend>
+  <!-- Bibliotecas del sistema (no son paquetes de ROS): rosdep las resuelve a apt. -->
+  <depend>libopencv-dev</depend>
+  <depend>libpcl-all-dev</depend>
+  <!-- La configuración de CMake de VTK (que PCL carga) necesita jsoncpp. -->
+  <build_depend>libjsoncpp-dev</build_depend>
+
+  <!-- Para el launch: simulación común con la cámara RGB-D y RViz. -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>curso_robot_gazebo</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>rqt_image_view</exec_depend>
+  <!-- Transportes extra de image_transport (compressed, theora...). -->
+  <exec_depend>image_transport_plugins</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

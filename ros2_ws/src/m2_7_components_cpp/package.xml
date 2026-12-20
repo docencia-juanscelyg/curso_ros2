@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_7_components_cpp (módulo 2.7): dos nodos escritos como
+  componentes (camera_sim e image_processor) que se pueden ejecutar en procesos
+  separados o cargados en un mismo contenedor con comunicación intra-proceso.
+  rosdep lee las etiquetas *_depend para instalar las dependencias.
+-->
+<package format="3">
+  <name>m2_7_components_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 2.7: componentes y comunicación intra-proceso (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <!-- rclcpp_components: macro de registro y contenedores (component_container). -->
+  <depend>rclcpp_components</depend>
+  <depend>sensor_msgs</depend>
+
+  <!-- Para los launch: launch_ros aporta ComposableNodeContainer. -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

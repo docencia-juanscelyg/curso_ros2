@@ -1,0 +1,19 @@
+# Solución del ejercicio 2 del módulo 1.7: un único YAML para dos nodos distintos.
+#
+# El nodo de turtlesim se llama "sim" en el launch (name='sim'): la clave debe
+# coincidir con ese nombre. Los colores son enteros de 0 a 255.
+/**/sim:
+  ros__parameters:
+    background_r: 20
+    background_g: 90
+    background_b: 60
+
+# Mismos nombres de parámetros que el ejemplo del módulo: sirve para la versión
+# Python y para la C++, porque las dos declaran exactamente los mismos.
+/**/range_sensor:
+  ros__parameters:
+    rate_hz: 2.0
+    frame_id: sonar_link
+    min_distance: 0.5
+    max_distance: 3.0
+    noise_stddev: 0.0

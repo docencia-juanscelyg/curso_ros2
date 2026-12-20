@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+  gazebo.xacro: lo que solo tiene sentido en simulación.
+
+  - Rozamiento nulo en las ruedas locas, para que no frenen el giro.
+  - Sistema DiffDrive: recibe velocidades en el topic de Gazebo "cmd_vel",
+    mueve las dos ruedas y publica la odometría ("odom") y la transformación
+    odom -> base_footprint ("tf").
+  - Sistema JointStatePublisher: publica el ángulo de las ruedas en
+    "joint_states", que robot_state_publisher necesita para su TF.
+  ros_gz_bridge (paquete curso_robot_gazebo) conecta estos topics con ROS 2.
+  Con use_ros2_control:=true (módulo 3.6), en lugar de DiffDrive y
+  JointStatePublisher se carga gz_ros2_control: ros2_control (controller_manager,
+  diff_drive_controller y joint_state_broadcaster) mueve las ruedas y publica
+  /odom, /tf y /joint_states directamente en ROS 2, sin pasar por el puente.
+  Todos los topics de Gazebo llevan el prefijo ${gz_ns} (argumento namespace).
+  Documentación: https://gazebosim.org/docs/latest/ros2_integration/
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <gazebo reference="front_caster_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+  <gazebo reference="rear_caster_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- ===== Modo por defecto: sistemas de Gazebo ===== -->
+  <xacro:unless value="$(arg use_ros2_control)">
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_separation}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <!-- Aceleraciones limitadas: sin ellas el robot da tirones y vuelca. -->
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <min_linear_acceleration>-1.0</min_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
+      <min_angular_acceleration>-2.0</min_angular_acceleration>
+      <topic>${gz_ns}cmd_vel</topic>
+      <odom_topic>${gz_ns}odom</odom_topic>
+      <tf_topic>${gz_ns}tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>${gz_ns}joint_states</topic>
+      <!-- Sin update_rate publica en cada paso de física (1000 Hz): un gasto
+           inútil para robot_state_publisher. 50 Hz bastan para las ruedas. -->
+      <update_rate>50</update_rate>
+    </plugin>
+  </gazebo>
+  </xacro:unless>
+
+  <!-- ===== Modo ros2_control (módulo 3.6) ===== -->
+  <xacro:if value="$(arg use_ros2_control)">
+    <!-- Interfaces de las ruedas, servidas por las articulaciones de Gazebo. -->
+    <xacro:curso_ros2_control hardware_plugin="gz_ros2_control/GazeboSimSystem"/>
+    <gazebo>
+      <!-- gz_ros2_control arranca un controller_manager DENTRO de Gazebo, con el
+           robot_description de robot_state_publisher y la configuración de los
+           controladores de config/ros2_control.yaml. Los controladores se
+           activan después con el spawner (ver curso_robot_gazebo/launch/sim.launch.py).
+           ERROR TÍPICO: dejar también el sistema DiffDrive: dos sistemas mandarían
+           sobre las mismas ruedas y el robot haría cosas raras. -->
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(find curso_robot_description)/config/ros2_control.yaml</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+</robot>

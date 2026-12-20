@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_8_testing_py (módulo 2.8): filtro de seguridad con su
+  lógica separada del nodo y tres niveles de tests (unitarios, integración
+  con launch_testing y regresión con un bag).
+-->
+<package format="3">
+  <name>m2_8_testing_py</name>
+  <version>0.1.0</version>
+  <description>Módulo 2.8: tests unitarios, de integración y de regresión (Python).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- Solo para safety_sim.launch.py (robot simulado del curso). -->
+  <exec_depend>curso_robot_gazebo</exec_depend>
+
+  <!-- Linters estándar de ament_python. -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_mypy</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>ament_xmllint</test_depend>
+  <test_depend>python3-pytest</test_depend>
+  <!-- Tests de integración: launch_testing y su aislamiento de ROS. -->
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ros</test_depend>
+  <!-- rmw_test_fixture_implementation: lo usa EnableRmwIsolation para dar
+       a cada test de integración su propio "mundo" de descubrimiento. -->
+  <test_depend>rmw_test_fixture_implementation</test_depend>
+  <!-- Test de regresión: leer el bag (rosbag2_py + almacenamiento MCAP). -->
+  <test_depend>rosbag2_py</test_depend>
+  <test_depend>rosbag2_storage_mcap</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

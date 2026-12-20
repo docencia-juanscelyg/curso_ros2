@@ -1,0 +1,32 @@
+<!--
+  BT propio (ejercicio 3 del módulo 3.2): «gira para localizarte y luego navega».
+
+  1. Spin: una vuelta completa (6.28 rad) en el sitio. Al girar, AMCL recibe
+     escaneos desde todas las orientaciones y reduce su incertidumbre antes de
+     empezar a moverse (módulo 3.1).
+  2. PipelineSequence: replanifica a 1 Hz (ComputePathToPose) mientras sigue el
+     camino (FollowPath), como navigate_w_replanning_time.xml de Nav2.
+  Sin recuperaciones: si el planificador o el controlador fallan, la acción
+  NavigateToPose termina con ABORTED en lugar de reintentarlo.
+
+  Nodos del BT que existen en Nav2 (rama main): Spin, PipelineSequence,
+  ControllerSelector, PlannerSelector, RateController, ComputePathToPose y
+  FollowPath. Lista completa: https://docs.nav2.org/rolling/getting_started/nav2_behavior_trees/
+-->
+<root BTCPP_format="4" main_tree_to_execute="SpinThenNavigate">
+  <BehaviorTree ID="SpinThenNavigate">
+    <Sequence name="SpinThenNavigate">
+      <!-- Paso 1: girar 360 grados (servidor behavior_server, plugin «spin»). -->
+      <Spin spin_dist="6.28" error_code_id="{spin_error_code}" error_msg="{spin_error_msg}"/>
+      <!-- Paso 2: navegar replanificando a 1 Hz. -->
+      <PipelineSequence name="NavigateWithReplanning">
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <RateController hz="1.0">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}" error_msg="{compute_path_error_msg}"/>
+        </RateController>
+        <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}" error_msg="{follow_path_error_msg}" tracking_feedback="{tracking_feedback}"/>
+      </PipelineSequence>
+    </Sequence>
+  </BehaviorTree>
+</root>

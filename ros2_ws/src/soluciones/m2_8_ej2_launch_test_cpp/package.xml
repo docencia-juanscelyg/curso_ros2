@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_8_ej2_launch_test_cpp (solución del ejercicio 2 del
+  módulo 2.8): test de integración con launch_testing del nodo
+  safety_filter_node de m2_8_testing_cpp.
+-->
+<package format="3">
+  <name>m2_8_ej2_launch_test_cpp</name>
+  <version>0.1.0</version>
+  <description>Solución 2.8 ej. 2: test de launch_testing con parámetros y parada por falta de scan (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- El nodo que se prueba (se lanza desde el test). -->
+  <exec_depend>m2_8_testing_cpp</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <!-- run_test_isolated.py: ejecutor de tests aislados de ament_cmake_ros. -->
+  <test_depend>ament_cmake_ros</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ros</test_depend>
+  <test_depend>rmw_test_fixture_implementation</test_depend>
+  <!-- El test en sí está escrito en Python (launch_testing es Python). -->
+  <test_depend>rclpy</test_depend>
+  <test_depend>launch</test_depend>
+  <test_depend>launch_ros</test_depend>
+  <test_depend>geometry_msgs</test_depend>
+  <test_depend>sensor_msgs</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

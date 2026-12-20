@@ -1,0 +1,15 @@
+# Solución del reto (ejercicio 3) del módulo 1.7: parámetros distintos por namespace.
+#
+# Aquí NO usamos el comodín "/**": cada clave indica el namespace completo, así
+# cada simulador recibe su propio color de fondo.
+/turtlesim1/sim:
+  ros__parameters:
+    background_r: 40
+    background_g: 40
+    background_b: 140
+
+/turtlesim2/sim:
+  ros__parameters:
+    background_r: 140
+    background_g: 40
+    background_b: 40

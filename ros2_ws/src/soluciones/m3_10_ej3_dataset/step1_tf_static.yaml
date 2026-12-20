@@ -1,0 +1,5 @@
+# Paso 1: copia SOLO /tf_static del bag original (sin recortar).
+output_bags:
+- uri: tf_static_only
+  storage_id: mcap
+  topics: [/tf_static]

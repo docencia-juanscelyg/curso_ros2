@@ -1,0 +1,46 @@
+rosbag2_bagfile_information:
+  version: 9
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 7902000000
+  starting_time:
+    nanoseconds_since_epoch: 1700000000000000000
+  message_count: 240
+  topics_with_message_count:
+    - topic_metadata:
+        name: /cmd_vel_expected
+        type: geometry_msgs/msg/TwistStamped
+        serialization_format: cdr
+        offered_qos_profiles:
+          []
+        type_description_hash: ""
+      message_count: 80
+    - topic_metadata:
+        name: /cmd_vel_in
+        type: geometry_msgs/msg/TwistStamped
+        serialization_format: cdr
+        offered_qos_profiles:
+          []
+        type_description_hash: ""
+      message_count: 80
+    - topic_metadata:
+        name: /scan
+        type: sensor_msgs/msg/LaserScan
+        serialization_format: cdr
+        offered_qos_profiles:
+          []
+        type_description_hash: ""
+      message_count: 80
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - 0_safety_regression_2026_12_19-23_01_32.mcap
+  files:
+    - path: 0_safety_regression_2026_12_19-23_01_32.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1700000000000000000
+      duration:
+        nanoseconds: 7902000000
+      message_count: 240
+  custom_data: ~
+  ros_distro: rolling

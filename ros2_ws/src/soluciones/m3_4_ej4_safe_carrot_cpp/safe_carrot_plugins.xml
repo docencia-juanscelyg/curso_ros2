@@ -1,0 +1,10 @@
+<!-- Descripción del plugin para pluginlib (se registra para easynav_core). -->
+<class_libraries>
+  <library path="safe_carrot_controller">
+    <class name="m3_4_ej4_safe_carrot_cpp/SafeCarrotController"
+           type="m3_4_ej4_safe_carrot_cpp::SafeCarrotController"
+           base_class_type="easynav::ControllerMethodBase">
+      <description>CarrotController que frena según la distancia al obstáculo más cercano delante del robot.</description>
+    </class>
+  </library>
+</class_libraries>

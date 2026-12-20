@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+  common.xacro: materiales y macros de inercia reutilizables.
+
+  Conceptos: xacro:property, xacro:macro con parámetros, expresiones ${...}.
+  Toda pieza que participe en la física (Gazebo) necesita masa e inercia; si
+  falta, el simulador ignora el link o el robot se comporta de forma absurda.
+  Las fórmulas son las de sólidos homogéneos (caja, cilindro y esfera).
+  Documentación: https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Colores (RViz los usa tal cual; Gazebo los convierte en materiales). -->
+  <material name="blue"><color rgba="0.08 0.40 0.75 1.0"/></material>
+  <material name="black"><color rgba="0.10 0.10 0.10 1.0"/></material>
+  <material name="grey"><color rgba="0.55 0.55 0.55 1.0"/></material>
+  <material name="orange"><color rgba="0.94 0.42 0.0 1.0"/></material>
+
+  <!-- Caja de masa m y lados x, y, z, centrada en el origen del link. -->
+  <xacro:macro name="box_inertial" params="m x y z *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m * (y*y + z*z) / 12.0}" ixy="0.0" ixz="0.0"
+               iyy="${m * (x*x + z*z) / 12.0}" iyz="0.0"
+               izz="${m * (x*x + y*y) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Cilindro de masa m, radio r y longitud h, con su eje a lo largo de Z
+       (si el cilindro está girado, gira también el origin de la inercia). -->
+  <xacro:macro name="cylinder_inertial" params="m r h *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m * (3*r*r + h*h) / 12.0}" ixy="0.0" ixz="0.0"
+               iyy="${m * (3*r*r + h*h) / 12.0}" iyz="0.0"
+               izz="${m * r*r / 2.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Esfera maciza de masa m y radio r. -->
+  <xacro:macro name="sphere_inertial" params="m r *origin">
+    <inertial>
+      <xacro:insert_block name="origin"/>
+      <mass value="${m}"/>
+      <inertia ixx="${2.0 * m * r*r / 5.0}" ixy="0.0" ixz="0.0"
+               iyy="${2.0 * m * r*r / 5.0}" iyz="0.0"
+               izz="${2.0 * m * r*r / 5.0}"/>
+    </inertial>
+  </xacro:macro>
+
+</robot>

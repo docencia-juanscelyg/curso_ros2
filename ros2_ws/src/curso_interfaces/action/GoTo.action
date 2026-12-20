@@ -1,0 +1,12 @@
+# Lleva la tortuga a un punto (x, y) de turtlesim (reto del módulo 1.6 y proyecto P1).
+
+# Objetivo
+float32 x                      # coordenada x destino (turtlesim: 0..11)
+float32 y                      # coordenada y destino (turtlesim: 0..11)
+---
+# Resultado
+bool success                   # true si llegó dentro de la tolerancia
+float32 final_distance         # distancia final al objetivo
+---
+# Feedback
+float32 distance_remaining     # distancia que queda hasta el objetivo

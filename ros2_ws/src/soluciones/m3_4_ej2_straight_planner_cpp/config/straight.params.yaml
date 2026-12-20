@@ -1,0 +1,12 @@
+# Anulaciones de EasyNav: el planificador en línea recta de este paquete en vez
+# del CostmapPlanner (módulo 3.4, ejercicio 2). Se cargan después de
+# curso_navigation/config/easynav_costmap.params.yaml.
+planner_node:
+  ros__parameters:
+    planner_types: [straight]
+    straight:
+      freq: 2.0
+      plugin: m3_4_ej2_straight_planner_cpp/StraightLinePlanner
+      # 253 = INSCRIBED_INFLATED_OBSTACLE: la recta no puede pasar a menos del
+      # radio inscrito del robot de un obstáculo.
+      blocking_cost: 253

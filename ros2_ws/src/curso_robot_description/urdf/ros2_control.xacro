@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control.xacro: bloque <ros2_control> de curso_robot (módulo 3.6).
+
+  Qué describe: las interfaces de hardware que ros2_control ofrece a los
+  controladores. Cada rueda motriz acepta un MANDO de velocidad (rad/s) y
+  devuelve su ESTADO (posición en rad y velocidad en rad/s).
+  El plugin de hardware (parámetro hardware_plugin) decide QUIÉN mueve las
+  ruedas; los controladores no lo saben, y ese es el desacoplamiento:
+    - gz_ros2_control/GazeboSimSystem: las ruedas simuladas de Gazebo
+      (use_gazebo:=true use_ros2_control:=true).
+    - m3_6_ros2_control_cpp/DiffBotSimHardware: un hardware simulado sin
+      Gazebo escrito en el módulo 3.6.
+    - Un driver de motores real: el mismo bloque con otro plugin.
+  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- max_wheel_vel: límite del mando de cada rueda [rad/s]. 10 rad/s con
+       ruedas de 0.07 m son 0.7 m/s, algo más que el máximo del controlador. -->
+  <xacro:macro name="curso_ros2_control" params="hardware_plugin max_wheel_vel:=10.0">
+    <ros2_control name="curso_robot_system" type="system">
+      <hardware>
+        <plugin>${hardware_plugin}</plugin>
+      </hardware>
+      <joint name="left_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">${-max_wheel_vel}</param>
+          <param name="max">${max_wheel_vel}</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="right_wheel_joint">
+        <command_interface name="velocity">
+          <param name="min">${-max_wheel_vel}</param>
+          <param name="max">${max_wheel_vel}</param>
+        </command_interface>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

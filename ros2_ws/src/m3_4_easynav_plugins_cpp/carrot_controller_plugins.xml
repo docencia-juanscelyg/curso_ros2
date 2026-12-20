@@ -1,0 +1,18 @@
+<!--
+  Descripción del plugin para pluginlib: qué biblioteca lo contiene (path),
+  con qué nombre se pide en el YAML (name), qué clase C++ es (type) y de qué
+  clase base hereda (base_class_type). CMakeLists.txt la registra con
+  pluginlib_export_plugin_description_file(easynav_core ...): «easynav_core»
+  es el paquete de la clase base, donde EasyNav busca sus plugins.
+-->
+<class_libraries>
+  <library path="carrot_controller">
+    <class name="m3_4_easynav_plugins_cpp/CarrotController"
+      type="m3_4_easynav_plugins_cpp::CarrotController"
+      base_class_type="easynav::ControllerMethodBase">
+      <description>
+        Controlador proporcional que persigue un punto de la ruta a distancia fija (módulo 3.4).
+      </description>
+    </class>
+  </library>
+</class_libraries>

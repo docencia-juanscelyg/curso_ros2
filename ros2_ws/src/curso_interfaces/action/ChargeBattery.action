@@ -1,0 +1,12 @@
+# Carga la batería hasta un porcentaje objetivo (ejemplo del módulo 1.6).
+# Un .action tiene tres partes separadas por "---": objetivo, resultado y feedback.
+
+# Objetivo (goal)
+float32 target_percentage      # porcentaje deseado (0-100)
+---
+# Resultado (result): se envía una vez, al terminar
+float32 final_percentage       # porcentaje alcanzado
+float32 elapsed_seconds        # duración de la carga
+---
+# Feedback: se envía periódicamente mientras dura la tarea
+float32 current_percentage     # porcentaje actual

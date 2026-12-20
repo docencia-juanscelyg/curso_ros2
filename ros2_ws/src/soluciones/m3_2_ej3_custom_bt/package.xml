@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Solución del ejercicio 3 del módulo 3.2: behavior tree propio para Nav2. -->
+<package format="3">
+  <name>m3_2_ej3_custom_bt</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.2, ejercicio 3: Nav2 con un behavior tree propio (girar y navegar).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>curso_navigation</exec_depend>
+  <exec_depend>nav2_common</exec_depend>
+  <exec_depend>nav2_bt_navigator</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

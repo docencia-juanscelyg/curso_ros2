@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_8_ej1_unit_tests_cpp (solución del ejercicio 1 del
+  módulo 2.8): tests gtest adicionales de la biblioteca safety_filter que
+  exporta m2_8_testing_cpp.
+-->
+<package format="3">
+  <name>m2_8_ej1_unit_tests_cpp</name>
+  <version>0.1.0</version>
+  <description>Solución 2.8 ej. 1: tests unitarios adicionales del filtro de seguridad (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- La biblioteca que probamos la exporta otro paquete. -->
+  <depend>m2_8_testing_cpp</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

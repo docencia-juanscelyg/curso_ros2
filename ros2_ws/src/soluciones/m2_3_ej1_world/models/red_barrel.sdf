@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  red_barrel.sdf: un bidón rojo (cilindro estático) para añadir al mundo del curso.
+
+  Es un <model> suelto, no un <world>: se inserta en un mundo que ya está en
+  marcha con `ros2 run ros_gz_sim create -file red_barrel.sdf -name red_barrel ...`.
+  ERROR TÍPICO: olvidar <static>true</static>; el modelo cae y se mueve al chocar.
+  Documentación: https://gazebosim.org/docs/latest/sdf_worlds/
+-->
+<sdf version="1.12">
+  <model name="red_barrel">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 0.45 0 0 0</pose>
+      <collision name="collision">
+        <geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry>
+      </collision>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.25</radius><length>0.9</length></cylinder></geometry>
+        <material>
+          <ambient>0.8 0.1 0.1 1</ambient>
+          <diffuse>0.8 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

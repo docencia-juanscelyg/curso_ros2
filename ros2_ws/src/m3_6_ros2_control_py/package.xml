@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- Manifiesto del paquete: rosdep lee las etiquetas *_depend para instalar dependencias. -->
+<package format="3">
+  <name>m3_6_ros2_control_py</name>
+  <version>0.1.0</version>
+  <description>Módulo 3.6: cliente del controller_manager de ros2_control (Python).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- Necesarias para ejecutar los nodos. -->
+  <depend>rclpy</depend>
+  <depend>controller_manager_msgs</depend>
+  <depend>builtin_interfaces</depend>
+
+  <!-- El hardware simulado y su launch están en el paquete C++ (pluginlib exige C++). -->
+  <exec_depend>m3_6_ros2_control_cpp</exec_depend>
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_mypy</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>ament_xmllint</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml de m2_8_testing_cpp (módulo 2.8): filtro de seguridad con su
+  lógica en una biblioteca sin ROS, y tres niveles de tests (gtest,
+  launch_testing y regresión con un bag).
+-->
+<package format="3">
+  <name>m2_8_testing_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 2.8: tests unitarios, de integración y de regresión (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>curso_robot_gazebo</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+  <!-- gtest integrado con CMake/ctest. -->
+  <test_depend>ament_cmake_gtest</test_depend>
+  <!-- Tests de integración aislados: add_launch_test + run_test_isolated.py. -->
+  <test_depend>ament_cmake_ros</test_depend>
+  <test_depend>launch_testing</test_depend>
+  <test_depend>launch_testing_ament_cmake</test_depend>
+  <test_depend>launch_testing_ros</test_depend>
+  <!-- rmw_test_fixture_implementation: lo usa EnableRmwIsolation para dar
+       a cada test de integración su propio "mundo" de descubrimiento. -->
+  <test_depend>rmw_test_fixture_implementation</test_depend>
+  <test_depend>rclpy</test_depend>
+  <!-- Test de regresión: leer el bag MCAP. -->
+  <test_depend>rosbag2_cpp</test_depend>
+  <test_depend>rosbag2_storage_mcap</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

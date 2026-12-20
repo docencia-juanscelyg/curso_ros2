@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  package.xml del módulo 2.1 (TF2, versión C++).
+  rosdep lee las etiquetas *_depend para instalar las dependencias del sistema.
+-->
+<package format="3">
+  <name>m2_1_tf2_cpp</name>
+  <version>0.1.0</version>
+  <description>Módulo 2.1: difundir transformaciones y transformar datos entre frames con tf2 (C++).</description>
+  <maintainer email="juanscelyg@gmail.com">Juan S. Cely G.</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <!-- tf2: tipos matemáticos (tf2::Quaternion) y excepciones. -->
+  <depend>tf2</depend>
+  <!-- tf2_ros: Buffer, TransformListener y los broadcasters. -->
+  <depend>tf2_ros</depend>
+  <!-- tf2_geometry_msgs: tf2::doTransform para PointStamped, PoseStamped... -->
+  <depend>tf2_geometry_msgs</depend>
+  <depend>geometry_msgs</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>tf2_tools</exec_depend>
+  <exec_depend>rqt_tf_tree</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

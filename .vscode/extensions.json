@@ -1,0 +1,30 @@
+{
+  // Extensiones recomendadas para el curso. VS Code las propone al abrir la carpeta
+  // curso_ros2 (Vista > Extensiones > "Recomendadas").
+  // Verificadas en el Marketplace en diciembre de 2026. Ver docs/00_preparacion/README.md.
+  "recommendations": [
+    // Python: lenguaje, Pylance (IntelliSense) y depurador debugpy.
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-python.debugpy",
+    // C/C++: IntelliSense (lee compile_commands.json) y depurador gdb.
+    "ms-vscode.cpptools",
+    // CMake: resaltado y ayuda para CMakeLists.txt (mantenida por Microsoft).
+    "ms-vscode.cmake-tools",
+    // ROS 2: sucesora mantenida de la antigua ms-iot.vscode-ros (obsoleta desde 07/2025).
+    "ranch-hand-robotics.rde-ros-2",
+    // Markdown: índice automático y atajos de edición.
+    // Mermaid se renderiza de serie en la vista previa de VS Code >= 1.121
+    // (la extensión bierner.markdown-mermaid está marcada como obsoleta por ello).
+    "yzhang.markdown-all-in-one",
+    // XML (package.xml, URDF) y YAML (parámetros).
+    "redhat.vscode-xml",
+    "redhat.vscode-yaml"
+  ],
+  "unwantedRecommendations": [
+    // Obsoleta: sustituida por ranch-hand-robotics.rde-ros-2.
+    "ms-iot.vscode-ros",
+    // Obsoleta: Mermaid ya viene integrado en la vista previa de Markdown.
+    "bierner.markdown-mermaid"
+  ]
+}

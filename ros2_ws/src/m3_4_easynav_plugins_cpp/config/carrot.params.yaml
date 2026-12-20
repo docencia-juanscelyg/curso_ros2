@@ -1,0 +1,24 @@
+# Anulaciones para usar el CarrotController (módulo 3.4) en lugar del Regulated
+# Pure Pursuit. Se carga DESPUÉS de curso_navigation/config/easynav_costmap.params.yaml
+# (argumento overrides_file de easynav.launch.py): solo hace falta escribir lo que
+# cambia. El resto de EasyNav (mapa, localizador, planificador...) no se toca.
+#
+#   ros2 launch curso_navigation easynav.launch.py \
+#     overrides_file:=$(ros2 pkg prefix m3_4_easynav_plugins_cpp)/share/m3_4_easynav_plugins_cpp/config/carrot.params.yaml
+controller_node:
+  ros__parameters:
+    # Alias del controlador que se carga. Cada alias X tiene X.plugin (nombre en
+    # pluginlib, ver carrot_controller_plugins.xml) y sus parámetros X.*.
+    controller_types: [carrot]
+    carrot:
+      rt_freq: 30.0
+      plugin: m3_4_easynav_plugins_cpp/CarrotController
+      lookahead_dist: 0.5
+      k_angular: 1.5
+      k_linear: 0.8
+      rotate_in_place_angle: 0.8
+      # Deben ser MENORES que position_tolerance (0.2) y angle_tolerance (0.3) de
+      # system_node: si no, el controlador se para antes de que EasyNav dé el
+      # objetivo por alcanzado.
+      goal_tolerance: 0.1
+      yaw_tolerance: 0.1

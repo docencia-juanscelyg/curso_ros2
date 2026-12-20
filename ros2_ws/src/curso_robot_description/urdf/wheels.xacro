@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!--
+  wheels.xacro: macros para las ruedas motrices y las ruedas locas (casters).
+
+  Conceptos: una macro genera link + joint completos; los parámetros (prefix,
+  reflect) evitan copiar el mismo bloque para la rueda izquierda y la derecha.
+  Las ruedas usan joints "continuous" (giran sin límite) con eje Y; los casters
+  son esferas unidas con joints "fixed" y sin rozamiento en Gazebo.
+  Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- prefix: left/right. reflect: +1 a la izquierda (Y positivo), -1 a la derecha. -->
+  <xacro:macro name="drive_wheel" params="prefix reflect">
+    <link name="${prefix}_wheel_link">
+      <!-- El cilindro de URDF tiene el eje en Z: lo giramos -90° en X para que
+           su eje quede a lo largo de Y, que es el eje de giro de la rueda. -->
+      <visual>
+        <origin xyz="0 0 0" rpy="${-pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        <material name="black"/>
+      </visual>
+      <!-- Colisión: una esfera del mismo radio, no el cilindro del visual.
+           El cilindro toca el suelo con una línea de 4 cm de ancho; al girar en
+           el sitio, el motor de física hace deslizar esa línea y /odom (que
+           integra el giro de las ruedas) se desvía de la pose real. En una
+           prueba (giro en el sitio a 0.8 rad/s durante 3 s): 148° en /odom
+           frente a 166° reales con el cilindro; 153° frente a 153° con la esfera,
+           cuyo contacto con el suelo es un punto.
+           ERROR TÍPICO: copiar el visual en la colisión sin pensar en el
+           contacto con el suelo; la odometría simulada sale peor que la real. -->
+      <collision>
+        <geometry><sphere radius="${wheel_radius}"/></geometry>
+      </collision>
+      <xacro:cylinder_inertial m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}">
+        <origin xyz="0 0 0" rpy="${-pi/2} 0 0"/>
+      </xacro:cylinder_inertial>
+    </link>
+
+    <!-- ERROR TÍPICO: usar un joint "revolute" sin <limit>; la rueda debe ser
+         "continuous", porque gira indefinidamente. -->
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${prefix}_wheel_link"/>
+      <origin xyz="0 ${reflect * wheel_separation / 2.0} 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <dynamics damping="0.01" friction="0.0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Rueda loca: esfera fija bajo el chasis. x_offset: delante (+) o detrás (-). -->
+  <xacro:macro name="caster" params="prefix x_offset">
+    <link name="${prefix}_caster_link">
+      <visual>
+        <geometry><sphere radius="${caster_radius}"/></geometry>
+        <material name="grey"/>
+      </visual>
+      <collision>
+        <geometry><sphere radius="${caster_radius}"/></geometry>
+      </collision>
+      <xacro:sphere_inertial m="0.1" r="${caster_radius}">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </xacro:sphere_inertial>
+    </link>
+    <joint name="${prefix}_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}_caster_link"/>
+      <!-- La esfera toca el suelo: su centro está a caster_radius del suelo,
+           y base_link está a wheel_radius del suelo. -->
+      <origin xyz="${x_offset} 0 ${caster_radius - wheel_radius}" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

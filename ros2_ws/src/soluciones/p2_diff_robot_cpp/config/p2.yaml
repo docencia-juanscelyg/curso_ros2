@@ -1,0 +1,19 @@
+# Parámetros del proyecto P2 (versión C++; idéntico al de la versión Python).
+# "/**" aplica a cualquier namespace: el mismo YAML sirve si el robot se lanza
+# dentro de un namespace (por ejemplo, varios robots en la fase 3).
+/**/collision_guard:
+  ros__parameters:
+    use_sim_time: true
+    stop_distance: 0.45          # [m] por debajo, no avanza
+    slow_distance: 1.0           # [m] por debajo, frena de forma proporcional
+    sector_half_angle_deg: 30.0  # [°] semiancho del sector frontal vigilado
+    max_linear: 0.5              # [m/s]
+    max_angular: 1.5             # [rad/s]
+    cmd_timeout: 0.5             # [s] sin órdenes -> parada (hombre muerto)
+    rate_hz: 20.0                # [Hz] frecuencia de publicación en /cmd_vel
+
+/**/obstacle_tracker:
+  ros__parameters:
+    use_sim_time: true
+    target_frame: odom
+    tf_timeout: 0.1              # [s] espera máxima a la TF del instante del scan

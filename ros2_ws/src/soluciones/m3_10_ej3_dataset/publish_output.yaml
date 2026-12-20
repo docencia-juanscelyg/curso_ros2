@@ -1,0 +1,21 @@
+# Paso 2: bag publicable. Compresión zstd por bloques (perfil de MCAP) y
+# metadatos propios, que acaban en metadata.yaml y en `ros2 bag info`: cualquiera
+# puede leerlos sin abrir los datos.
+#
+# Se conserva /clock aunque sea el 81 % de los mensajes (1 kHz). En una
+# simulación, las cabeceras (header.stamp) van en TIEMPO SIMULADO (segundos desde
+# que arrancó Gazebo), mientras que `ros2 bag play --clock` publicaría la hora de
+# GRABACIÓN (segundos desde 1970).
+# ERROR TÍPICO: quitar /clock y reproducir con --clock: los nodos con
+# use_sim_time ven mensajes con 1 800 000 000 s de desfase y tf2 los descarta.
+# Con datos de un robot real (cabeceras en hora del sistema) sí se puede quitar.
+output_bags:
+- uri: curso_world_drive_v1
+  storage_id: mcap
+  storage_preset_profile: zstd_small
+  all_topics: true
+  custom_data:
+    dataset: curso_world_drive
+    version: "1.0"
+    robot: curso_robot
+    license: CC-BY-4.0

@@ -1,0 +1,8 @@
+<!-- Descripción del plugin para pluginlib (ver m3_6_ros2_control_cpp.xml). -->
+<library path="m3_6_ej2_motor_lag_cpp">
+  <class name="m3_6_ej2_motor_lag_cpp/MotorLagHardware"
+         type="m3_6_ej2_motor_lag_cpp::MotorLagHardware"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Hardware simulado con motores de primer orden (solución del ejercicio 2 de 3.6).</description>
+  </class>
+</library>
