@@ -510,7 +510,7 @@ En RViz, `slam.rviz` muestra el mapa (topic `/map`, durabilidad *Transient Local
 
 ![RViz con slam_toolbox construyendo el mapa de curso_world](assets/3_1_rviz_slam.png)
 
-Con `localization.launch.py`, RViz usa `nav2.rviz`. El display **Amcl Particle Swarm** (clase `nav2_rviz_plugins/ParticleCloud`, topic `/particle_cloud`) dibuja las partículas de AMCL como flechas verdes:
+Con `localization.launch.py`, RViz usa `localization.rviz`: la configuración de Nav2 sin los paneles *Navigation 2*, *Selector* y *Docking*, que solo tienen sentido con la navegación completa (3.2). El display **Amcl Particle Swarm** (clase `nav2_rviz_plugins/ParticleCloud`, topic `/particle_cloud`) dibuja las partículas de AMCL como flechas verdes:
 
 ![RViz con la nube de partículas de AMCL dispersa tras una pose inicial errónea](assets/3_1_rviz_amcl_particulas.png)
 
@@ -530,6 +530,8 @@ Con `localization.launch.py`, RViz usa `nav2.rviz`. El display **Amcl Particle S
 | El mapa de SLAM sale doblado o con paredes repetidas | Odometría mala, giros demasiado rápidos o pocos cierres de bucle | Conducir más despacio, volver a zonas ya vistas; revisar `minimum_travel_*` |
 | `save_map` devuelve éxito pero no aparece el archivo | La ruta relativa se resuelve en el directorio de `slam_toolbox`, no en el tuyo | Usar rutas absolutas |
 | El robot aparece desplazado respecto al mapa | El `origin` del `.yaml` no corresponde con el mundo | Fijar `origin` para que `map` coincida con el mundo (o dar la pose inicial correcta) |
+| AMCL ignora la pose publicada en `/initialpose` y dice `Received initialpose message is malformed. Rejecting.` | Nav2 valida el mensaje antes de usarlo: el cuaternión tiene que estar normalizado (con una tolerancia de 1e-4), `header.frame_id` no puede estar vacío y la covarianza no puede tener valores negativos. Un cuaternión escrito a mano, como `{z: 0.2, w: 0.98}`, no pasa la comprobación | Calcular el cuaternión a partir del ángulo (`z = sin(yaw/2)`, `w = cos(yaw/2)`), como hace `localization_monitor`, o usar *2D Pose Estimate* en RViz |
+| RViz abre pero la vista 3D queda vacía o negra (sin mapa ni rejilla) al lanzar solo la localización con `nav2.rviz` | En Lyrical, los paneles *Navigation 2*, *Selector* y *Docking* de `nav2_rviz_plugins` esperan a `bt_navigator`, `controller_server` y el resto de servidores de navegación, y mientras esperan RViz no dibuja | Usar `localization.rviz` (es la que abre `localization.launch.py`) o cerrar esos paneles; con la navegación completa (`nav2.launch.py`) no pasa |
 
 ## 6. Ejercicios
 

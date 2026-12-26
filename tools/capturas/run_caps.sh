@@ -346,12 +346,13 @@ c_3_1_rviz_slam() {
 }
 c_3_1_rviz_amcl_particulas() {
   bg loc ros2 launch curso_navigation localization.launch.py gui:=false x:=-2.0 y:=1.0 rviz:=false
-  zoom_rviz $NAVRVIZ/nav2.rviz 150
+  zoom_rviz $NAVRVIZ/localization.rviz 150
   wait_wid ' - RViz$' 60 > /dev/null; sleep 14
   # «2D Pose Estimate» publica en /initialpose: una pose cerca de (-2, 1) con
-  # incertidumbre grande, para que la nube se reparta.
+  # incertidumbre grande, para que la nube se reparta. El cuaternión tiene que estar
+  # normalizado (Nav2 1.5.4 rechaza el mensaje si la norma se aparta más de 1e-4).
   ros2 topic pub --once -w 1 /initialpose geometry_msgs/msg/PoseWithCovarianceStamped \
-    "{header: {frame_id: map}, pose: {pose: {position: {x: -1.6, y: 1.3}, orientation: {z: 0.2, w: 0.98}},
+    "{header: {frame_id: map}, pose: {pose: {position: {x: -1.6, y: 1.3}, orientation: {z: 0.19866933, w: 0.98006658}},
       covariance: [0.5,0,0,0,0,0, 0,0.5,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0.3]}}" > /dev/null 2>&1
   drive 0.0 0.4 3; drive 0.0 0.0 1
   rviz_shot $O/3_1_rviz_amcl_particulas.png 4

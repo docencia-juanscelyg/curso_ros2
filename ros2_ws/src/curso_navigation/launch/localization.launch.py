@@ -10,7 +10,10 @@ Qué arranca:
    x, y, yaw (por defecto, la pose de salida de la simulación).
 4. ``lifecycle_manager_localization``: map_server y amcl son nodos gestionados
    (módulo 2.6); este nodo los configura y activa en orden.
-5. (``rviz:=true``) RViz con ``rviz/nav2.rviz``.
+5. (``rviz:=true``) RViz con ``rviz/localization.rviz``: la de Nav2 sin los paneles
+   Navigation 2, Selector y Docking. Esos paneles esperan a servidores de Nav2
+   que aquí no se lanzan (bt_navigator, controller_server...) y, en Lyrical,
+   dejan RViz sin dibujar mientras esperan.
 
 Uso::
 
@@ -98,7 +101,7 @@ def generate_launch_description() -> LaunchDescription:
     rviz = Node(
         package='rviz2',
         executable='rviz2',
-        arguments=['-d', PathJoinSubstitution([nav_pkg, 'rviz', 'nav2.rviz'])],
+        arguments=['-d', PathJoinSubstitution([nav_pkg, 'rviz', 'localization.rviz'])],
         parameters=[{'use_sim_time': use_sim_time}],
         condition=IfCondition(LaunchConfiguration('rviz')),
     )
