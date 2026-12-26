@@ -84,7 +84,7 @@ flowchart LR
 
 ### 2.1 Imágenes: `sensor_msgs/Image`, cv_bridge e image_transport
 
-Un [`sensor_msgs/Image`](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) es un `header` (instante y *frame* óptico de la cámara), el tamaño, un `encoding` (`rgb8`, `bgr8`, `mono8`, `32FC1` para profundidad…) y los bytes. **cv_bridge** lo convierte en una matriz de OpenCV (un `numpy.ndarray` en Python, un `cv::Mat` en C++) y al revés, haciendo la conversión de color si se le pide:
+Un [`sensor_msgs/Image`](https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/Image.html) es un `header` (instante y *frame* óptico de la cámara), el tamaño, un `encoding` (`rgb8`, `bgr8`, `mono8`, `32FC1` para profundidad…) y los bytes. **cv_bridge** lo convierte en una matriz de OpenCV (un `numpy.ndarray` en Python, un `cv::Mat` en C++) y al revés, haciendo la conversión de color si se le pide:
 
 ```python
 frame = bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')   # Image -> numpy (BGR)
@@ -107,7 +107,7 @@ flowchart LR
 
 ### 2.2 Nubes de puntos: `sensor_msgs/PointCloud2` y PCL
 
-Un [`sensor_msgs/PointCloud2`](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html) es un bloque binario con una lista de **campos** (`x`, `y`, `z`, `rgb`, `intensity`…), cada uno con su tipo y su desplazamiento dentro de cada punto (`point_step` bytes). Una nube «organizada» conserva la forma de la imagen (`width` x `height`) y marca con NaN los píxeles sin profundidad.
+Un [`sensor_msgs/PointCloud2`](https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/PointCloud2.html) es un bloque binario con una lista de **campos** (`x`, `y`, `z`, `rgb`, `intensity`…), cada uno con su tipo y su desplazamiento dentro de cada punto (`point_step` bytes). Una nube «organizada» conserva la forma de la imagen (`width` x `height`) y marca con NaN los píxeles sin profundidad.
 
 - En **Python**, [`sensor_msgs_py.point_cloud2`](https://index.ros.org/p/sensor_msgs_py/) convierte la nube en un `numpy.ndarray` (`read_points_numpy`) y crea nubes nuevas (`create_cloud_xyz32`). Con numpy se filtra sin bucles de Python.
 - En **C++**, [`pcl_conversions`](https://index.ros.org/p/pcl_conversions/) pasa la nube a `pcl::PointCloud<pcl::PointXYZ>` (`pcl::fromROSMsg`) y de vuelta (`pcl::toROSMsg`), y PCL aporta los filtros (rejilla de vóxeles, recorte, eliminación de *outliers*, segmentación de planos…). Para solo leer campos, `sensor_msgs::PointCloud2ConstIterator` basta y no necesita PCL.
@@ -134,7 +134,7 @@ Para este módulo el robot del curso tiene una **cámara RGB-D opcional**: el ar
 
 La cámara está a 0.165 m del suelo, mirando al frente (TF `base_footprint → depth_camera_link` = [0.225, 0.000, 0.165]).
 
-> **Nota de Rolling (Gazebo Rotary):** el sistema de sensores de Gazebo calcula la nube de `rgbd_camera` en la convención del **link** (X hacia delante, Z hacia arriba), no en la convención óptica de ROS (Z hacia delante), aunque al sensor se le indique el *frame* óptico. Si se publicara con `frame_id` = `depth_camera_optical_link`, RViz y TF2 colocarían la nube girada 90°. Por eso el xacro declara `<frame_id>depth_camera_link</frame_id>`: se comprobó midiendo la nube (el suelo aparece en z = -0.16 m, a la altura de la cámara). Las **imágenes** sí siguen la convención óptica. Si necesitas una nube en el *frame* óptico, genera la nube a partir de `depth_image` y `camera_info` con [`depth_image_proc`](https://index.ros.org/p/depth_image_proc/) (disponible en apt para Rolling; resuélvelo con rosdep).
+> **Nota de Lyrical (Gazebo Jetty):** el sistema de sensores de Gazebo calcula la nube de `rgbd_camera` en la convención del **link** (X hacia delante, Z hacia arriba), no en la convención óptica de ROS (Z hacia delante), aunque al sensor se le indique el *frame* óptico. Si se publicara con `frame_id` = `depth_camera_optical_link`, RViz y TF2 colocarían la nube girada 90°. Por eso el xacro declara `<frame_id>depth_camera_link</frame_id>`: se comprobó midiendo la nube (el suelo aparece en z = -0.16 m, a la altura de la cámara). Las **imágenes** sí siguen la convención óptica. Si necesitas una nube en el *frame* óptico, genera la nube a partir de `depth_image` y `camera_info` con [`depth_image_proc`](https://index.ros.org/p/depth_image_proc/) (disponible en apt para Lyrical; resuélvelo con rosdep).
 
 ### 2.5 Cuándo usar cada herramienta
 
@@ -250,7 +250,7 @@ Dependencias en `package.xml` (todas por rosdep; `python3-opencv` y `python3-num
 <exec_depend>curso_robot_gazebo</exec_depend>   <!-- la simulación del launch -->
 ```
 
-> **Nota:** la versión Python publica y se suscribe a las imágenes con rclpy (transporte *raw*), sin image_transport. Existe el paquete `image_transport_py` para Rolling ([index.ros.org](https://index.ros.org/p/image_transport_py/)), pero no estaba instalado en el equipo de referencia y no se ha probado en este curso.
+> **Nota:** la versión Python publica y se suscribe a las imágenes con rclpy (transporte *raw*), sin image_transport. Existe el paquete `image_transport_py` para Lyrical ([index.ros.org](https://index.ros.org/p/image_transport_py/)), pero no estaba instalado en el equipo de referencia y no se ha probado en este curso.
 
 Compilar y ejecutar:
 
@@ -353,7 +353,7 @@ target_link_libraries(cloud_filter
   ${rclcpp_TARGETS} ${sensor_msgs_TARGETS} ${pcl_conversions_TARGETS} ${PCL_LIBRARIES})
 ```
 
-> **Nota de Rolling (Ubuntu 26.04):** PCL carga VTK, y la configuración de CMake de VTK necesita el *target* `JsonCpp::JsonCpp`. Si no se busca antes `jsoncpp`, la configuración falla con `The link interface of target "VTK::jsoncpp" contains: JsonCpp::JsonCpp but the target was not found`. La solución es `find_package(jsoncpp CONFIG REQUIRED)` antes de `find_package(PCL ...)` y la dependencia `<build_depend>libjsoncpp-dev</build_depend>`, que rosdep resuelve. `SYSTEM` en los *includes* de PCL evita que sus avisos internos aparezcan como avisos de nuestro código.
+> **Nota de Lyrical (Ubuntu 26.04):** PCL carga VTK, y la configuración de CMake de VTK necesita el *target* `JsonCpp::JsonCpp`. Si no se busca antes `jsoncpp`, la configuración falla con `The link interface of target "VTK::jsoncpp" contains: JsonCpp::JsonCpp but the target was not found`. La solución es `find_package(jsoncpp CONFIG REQUIRED)` antes de `find_package(PCL ...)` y la dependencia `<build_depend>libjsoncpp-dev</build_depend>`, que rosdep resuelve. `SYSTEM` en los *includes* de PCL evita que sus avisos internos aparezcan como avisos de nuestro código.
 
 En `package.xml`, las bibliotecas del sistema también son claves de rosdep: `<depend>libopencv-dev</depend>`, `<depend>libpcl-all-dev</depend>` y `<build_depend>libjsoncpp-dev</build_depend>`.
 
@@ -502,10 +502,10 @@ El [*model zoo* de OpenCV](https://github.com/opencv/opencv_zoo) ofrece modelos 
 
 ## 8. Para saber más
 
-- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/rolling/cv_bridge)
+- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/lyrical/cv_bridge)
 - [image_common: image_transport y camera_info_manager](https://github.com/ros-perception/image_common)
 - [image_transport_plugins](https://github.com/ros-perception/image_transport_plugins)
-- [sensor_msgs: Image](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Image.html) y [PointCloud2](https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html)
+- [sensor_msgs: Image](https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/Image.html) y [PointCloud2](https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/PointCloud2.html)
 - [sensor_msgs_py en index.ros.org](https://index.ros.org/p/sensor_msgs_py/)
 - [vision_msgs](https://github.com/ros-perception/vision_msgs)
 - [perception_pcl (pcl_conversions, pcl_ros)](https://github.com/ros-perception/perception_pcl)

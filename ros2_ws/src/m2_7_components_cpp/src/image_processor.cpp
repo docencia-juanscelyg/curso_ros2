@@ -21,8 +21,8 @@
 //   ros2 launch m2_7_components_cpp composed.launch.py intra_process:=true
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
 
 #include <algorithm>
 #include <cstdint>
@@ -48,7 +48,7 @@ public:
     //    único suscriptor, es el MISMO objeto que publicó la cámara.
     //  - const Image &: rclcpp conserva la propiedad (también sin copia).
     // ERROR TÍPICO: usar std::shared_ptr<Image> a secas como argumento; en
-    // Rolling esa firma está obsoleta y genera un aviso de compilación.
+    // Lyrical esa firma está obsoleta y genera un aviso de compilación.
     subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
       "image_raw", 5,
       [this](sensor_msgs::msg::Image::UniquePtr msg) {this->on_image(std::move(msg));});

@@ -25,7 +25,7 @@ Cómo ejecutarlo
 
 Documentación oficial
 ---------------------
-- https://docs.nav2.org/rolling/configuration_and_development/simple_commander_api/simple_commander_api/
+- https://docs.nav2.org/lyrical/configuration_and_development/simple_commander_api/simple_commander_api/
 """  # noqa: E501
 
 import math

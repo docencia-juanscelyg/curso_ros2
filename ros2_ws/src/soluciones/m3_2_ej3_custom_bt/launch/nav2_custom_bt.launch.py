@@ -14,7 +14,7 @@ Uso::
     ros2 launch m3_2_ej3_custom_bt nav2_custom_bt.launch.py gui:=false rviz:=false
 
 Documentación:
-    https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
+    https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
 """
 
 from launch import LaunchDescription

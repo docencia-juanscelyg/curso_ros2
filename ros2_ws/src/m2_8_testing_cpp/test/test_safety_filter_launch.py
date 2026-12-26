@@ -19,7 +19,7 @@ Cómo ejecutarlo
     (o solo este: launch_test test/test_safety_filter_launch.py)
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Integration.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Integration.html
 """
 
 import math

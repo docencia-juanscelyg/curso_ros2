@@ -34,7 +34,7 @@ $ ros2 bag info turtle_bag
 Files:             0_ex1_bag_2026_12_19-21_14_15.mcap
 Bag size:          64.2 KiB
 Storage id:        mcap
-ROS Distro:        rolling
+ROS Distro:        lyrical
 Duration:          11.824064162s
 Start:             Dec 19 2026 21:14:15.236849983 (1797711255.236849983)
 End:               Dec 19 2026 21:14:27.060914145 (1797711267.060914145)
@@ -212,7 +212,7 @@ $ ros2 run m1_8_ej3_distance_cpp bag_distance range_bag
 ## Para saber más
 
 - [Referencias del módulo «1.8 Herramientas: CLI, rqt, RViz y rosbag2»](../1_8_herramientas.md#8-para-saber-más)
-- [Herramientas de línea de comandos](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
-- [Introspección y análisis](https://docs.ros.org/en/rolling/Developer-Tools/About-introspection-and-analysis.html)
+- [Herramientas de línea de comandos](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
+- [Introspección y análisis](https://docs.ros.org/en/lyrical/Developer-Tools/About-introspection-and-analysis.html)
 
 [⬅ Volver al módulo 1.8](../1_8_herramientas.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

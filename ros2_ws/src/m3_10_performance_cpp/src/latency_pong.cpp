@@ -20,7 +20,7 @@
 //   ros2 run m3_10_performance_cpp latency_pong
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
 
 #include <chrono>
 #include <memory>

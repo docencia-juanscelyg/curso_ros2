@@ -23,8 +23,8 @@
 //   ros2 launch m3_7_perception_cpp perception_sim.launch.py
 //
 // Documentación oficial
-//   https://github.com/ros-perception/image_common/tree/rolling/image_transport
-//   https://github.com/ros-perception/vision_opencv/tree/rolling/cv_bridge
+//   https://github.com/ros-perception/image_common/tree/lyrical/image_transport
+//   https://github.com/ros-perception/vision_opencv/tree/lyrical/cv_bridge
 //   Umbral de color en OpenCV (fuente del tutorial oficial):
 //   https://github.com/opencv/opencv/blob/4.x/doc/tutorials/imgproc/threshold_inRange/threshold_inRange.markdown
 

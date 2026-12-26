@@ -9,9 +9,9 @@
   Sin recuperaciones: si el planificador o el controlador fallan, la acción
   NavigateToPose termina con ABORTED en lugar de reintentarlo.
 
-  Nodos del BT que existen en Nav2 (rama main): Spin, PipelineSequence,
+  Nodos del BT que existen en Nav2 1.5.4 (Lyrical): Spin, PipelineSequence,
   ControllerSelector, PlannerSelector, RateController, ComputePathToPose y
-  FollowPath. Lista completa: https://docs.nav2.org/rolling/getting_started/nav2_behavior_trees/
+  FollowPath. Lista completa: https://docs.nav2.org/lyrical/getting_started/nav2_behavior_trees/
 -->
 <root BTCPP_format="4" main_tree_to_execute="SpinThenNavigate">
   <BehaviorTree ID="SpinThenNavigate">

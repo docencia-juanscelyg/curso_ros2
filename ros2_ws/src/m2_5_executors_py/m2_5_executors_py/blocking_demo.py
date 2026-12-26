@@ -43,8 +43,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Executors: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html
-- Callback groups: https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
+- Executors: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html
+- Callback groups: https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import time

@@ -200,7 +200,7 @@ Qué más cambia:
 ## Para saber más
 
 - [Referencias del módulo «P2 Proyecto: robot diferencial simulado»](../proyecto_fase2.md#8-para-saber-más)
-- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
 - [Artículo de diseño: ciclo de vida de los nodos](https://design.ros2.org/articles/node_lifecycle.html)
 
 [⬅ Volver al proyecto P2](../proyecto_fase2.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

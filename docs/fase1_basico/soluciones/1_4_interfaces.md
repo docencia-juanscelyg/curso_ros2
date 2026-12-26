@@ -22,7 +22,7 @@ ros2 interface list --only-srvs | grep -c /srv/
 ros2 interface list --only-actions | grep -c /action/
 ```
 
-En el equipo de referencia (con `ros-rolling-desktop`, MoveIt, Gazebo y el workspace del curso) salen **419 mensajes, 162 servicios y 25 acciones**. El número depende de los paquetes que tengas instalados y del workspace que hayas activado.
+En el equipo de referencia (con `ros-lyrical-desktop`, MoveIt, Gazebo y el workspace del curso) salen **419 mensajes, 162 servicios y 25 acciones**. El número depende de los paquetes que tengas instalados y del workspace que hayas activado.
 
 **2. Constantes de `sensor_msgs/msg/Range`:**
 
@@ -193,7 +193,7 @@ Nav2 ya define acciones similares (por ejemplo, `nav2_msgs/action/DockRobot`). E
 ## Para saber más
 
 - [Referencias del módulo «1.4 Interfaces propias»](../1_4_interfaces.md#8-para-saber-más)
-- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html)
-- [Crear interfaces propias (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html)
+- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html)
+- [Crear interfaces propias (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html)
 
 [⬅ Volver al módulo 1.4](../1_4_interfaces.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

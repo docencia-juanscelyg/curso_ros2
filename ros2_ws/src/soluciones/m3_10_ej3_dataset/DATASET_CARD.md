@@ -17,7 +17,7 @@ para otra persona.
 
 ## Cómo se obtuvo (reproducibilidad)
 
-- ROS 2 Rolling, Ubuntu 26.04, Gazebo (vendor packages de Rolling).
+- ROS 2 Lyrical, Ubuntu 26.04, Gazebo (vendor packages de Lyrical).
 - Versión exacta del código: salida de `vcs export --exact src` (adjúntala).
 - Órdenes: `ros2 launch curso_robot_gazebo sim.launch.py gui:=false`,
   `ros2 bag record --topics ... -s mcap -o dataset_raw` y

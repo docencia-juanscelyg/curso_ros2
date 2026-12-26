@@ -22,7 +22,7 @@ target_compile_features(patrol_manager PUBLIC c_std_17 cxx_std_20)
 target_include_directories(patrol_manager PRIVATE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 # target_link_libraries con los targets exportados: ament_target_dependencies
-# está obsoleto en Rolling.
+# está obsoleto en Lyrical.
 target_link_libraries(patrol_manager
   ${rclcpp_TARGETS} ${rclcpp_action_TARGETS} ${rclcpp_lifecycle_TARGETS}
   ${action_msgs_TARGETS} ${nav2_msgs_TARGETS} ${std_srvs_TARGETS} ${curso_interfaces_TARGETS}

@@ -25,7 +25,7 @@
 //   ros2 topic echo /mcu/imu --qos-reliability best_effort
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Imu.html
+//   https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/Imu.html
 //   https://micro.ros.org/
 
 #include <chrono>

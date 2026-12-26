@@ -11,8 +11,8 @@ Explicación completa en
 
 ```bash
 cd curso_ros2/ros2_ws
-docker build -f src/soluciones/m3_10_ej2_docker_ci/Dockerfile -t curso-latency:rolling src
+docker build -f src/soluciones/m3_10_ej2_docker_ci/Dockerfile -t curso-latency:lyrical src
 mkdir -p results
 docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD/results:/results" curso-latency:rolling
+  -v "$PWD/results:/results" curso-latency:lyrical
 ```

@@ -268,7 +268,7 @@ average rate: 9.988
 ## Para saber más
 
 - [Referencias del módulo «2.6 Nodos lifecycle (gestionados)»](../2_6_lifecycle.md#8-para-saber-más)
-- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
 - [Artículo de diseño del ciclo de vida](https://design.ros2.org/articles/node_lifecycle.html)
 
 [⬅ Volver al módulo 2.6](../2_6_lifecycle.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

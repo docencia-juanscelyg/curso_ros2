@@ -11,12 +11,6 @@ ros2_ws/log/
 /install/
 /log/
 
-# --- Código de terceros -----------------------------------------------------------
-# Nav2, slam_toolbox, EasyNav y rqt_controller_manager se clonan con vcstool
-# (ros2_ws/fase3.repos, fase3_exacto.repos) y git sparse-checkout: cada uno es su
-# propio repositorio git. Ver docs/fase3_avanzado/README.md.
-ros2_ws/src/externos/
-
 # --- Python -------------------------------------------------------------------
 __pycache__/
 *.py[cod]

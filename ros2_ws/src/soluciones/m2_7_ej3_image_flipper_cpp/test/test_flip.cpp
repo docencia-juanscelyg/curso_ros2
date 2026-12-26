@@ -2,7 +2,7 @@
 //
 // Comprueba el volteo con imágenes pequeñas de alto par e impar, y que un
 // mensaje mal formado no provoca accesos fuera del vector.
-// Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+// Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #include <gtest/gtest.h>
 

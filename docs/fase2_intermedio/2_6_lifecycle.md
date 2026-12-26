@@ -26,7 +26,7 @@
 
 Al terminar este módulo serás capaz de:
 
-- Dibujar la máquina de estados de un [nodo gestionado](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html) y decir qué hace cada transición.
+- Dibujar la máquina de estados de un [nodo gestionado](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html) y decir qué hace cada transición.
 - Escribir un driver como nodo lifecycle en Python (`rclpy.lifecycle`) y en C++ (`rclcpp_lifecycle`), con publicadores que solo publican cuando el nodo está activo.
 - Llevar un nodo por sus estados a mano con `ros2 lifecycle` y desde un launch con `EmitEvent`/`OnStateTransition`.
 - Distinguir una transición que **falla** (FAILURE) de una que **da error** (excepción → `on_error`) y recuperar el nodo.
@@ -324,7 +324,7 @@ rclcpp::shutdown();
 ```
 
 - **`rclcpp::spin(node)` no compila** con un `LifecycleNode`: `rclcpp::spin` solo acepta `rclcpp::Node::SharedPtr` o un `NodeBaseInterface`.
-- **Sin el callback *pre-shutdown***, al pulsar Ctrl+C con el nodo activo, Rolling avisa al destruirlo: `[WARN] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor`. Llamar a `node->shutdown()` **después** de `spin()` no sirve: el contexto ya no es válido y la transición no puede publicar su `transition_event`. Un callback *pre-shutdown* se ejecuta justo antes de invalidar el contexto. Captura un `weak_ptr` para que el contexto no mantenga vivo el nodo.
+- **Sin el callback *pre-shutdown***, al pulsar Ctrl+C con el nodo activo, Lyrical avisa al destruirlo: `[WARN] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor`. Llamar a `node->shutdown()` **después** de `spin()` no sirve: el contexto ya no es válido y la transición no puede publicar su `transition_event`. Un callback *pre-shutdown* se ejecuta justo antes de invalidar el contexto. Captura un `weak_ptr` para que el contexto no mantenga vivo el nodo.
 
 **`CMakeLists.txt`**: `find_package` de `rclcpp`, `rclcpp_lifecycle`, `lifecycle_msgs` y `sensor_msgs`; `target_link_libraries(lidar_driver ${rclcpp_TARGETS} ${rclcpp_lifecycle_TARGETS} ...)`; e `install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})`.
 
@@ -350,7 +350,7 @@ ros2 run m2_6_lifecycle_cpp lidar_driver
 
 ### 3.4 El launch que configura y activa
 
-Configurar y activar a mano cada vez es tedioso. [`lidar_driver.launch.py`](../../ros2_ws/src/m2_6_lifecycle_py/launch/lidar_driver.launch.py) lo hace solo, con [manejadores de eventos](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html):
+Configurar y activar a mano cada vez es tedioso. [`lidar_driver.launch.py`](../../ros2_ws/src/m2_6_lifecycle_py/launch/lidar_driver.launch.py) lo hace solo, con [manejadores de eventos](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html):
 
 ```mermaid
 flowchart TB
@@ -417,7 +417,7 @@ Salida real (C++; la de Python es igual salvo las dos últimas líneas, ver [3.3
 [lidar_driver-1] [INFO] [lidar_driver]: on_shutdown: apagado desde el estado "active"
 ```
 
-**Atajo nuevo en Rolling:** `LifecycleNode(..., autostart=True)` lleva el nodo a `active` sin escribir los eventos (comprobado: se ven `on_configure` y `on_activate` seguidos). Es cómodo, pero no permite condiciones ni ordenar varios nodos. Para eso están los eventos o un gestor propio ([ejercicio 3](#6-ejercicios)).
+**Atajo nuevo en Lyrical:** `LifecycleNode(..., autostart=True)` lleva el nodo a `active` sin escribir los eventos (comprobado: se ven `on_configure` y `on_activate` seguidos). Es cómodo, pero no permite condiciones ni ordenar varios nodos. Para eso están los eventos o un gestor propio ([ejercicio 3](#6-ejercicios)).
 
 ## 4. Inspección y depuración
 
@@ -575,19 +575,19 @@ Cada nodo ofrece `/<nombre>/change_state` (`lifecycle_msgs/srv/ChangeState`) y `
 - Regla práctica: **configure** reserva recursos, **activate** empieza a trabajar, **deactivate** para, **cleanup** libera y **shutdown** libera todo.
 - Los **publicadores lifecycle** solo entregan mensajes en `active`, si llamas a la clase base. Los **timers** hay que gestionarlos a mano.
 - Cada nodo ofrece `~/change_state`, `~/get_state`… y el topic `~/transition_event`. `ros2 lifecycle` y cualquier gestor los usan.
-- En launch: `LifecycleNode` + `EmitEvent(ChangeState)` + `RegisterEventHandler(OnStateTransition)`, o `autostart=True` (nuevo en Rolling).
+- En launch: `LifecycleNode` + `EmitEvent(ChangeState)` + `RegisterEventHandler(OnStateTransition)`, o `autostart=True` (nuevo en Lyrical).
 - En C++, `rclcpp::spin(node->get_node_base_interface())` y un callback *pre-shutdown* para cerrar ordenadamente con Ctrl+C.
 
 ## 8. Para saber más
 
-- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
 - [Artículo de diseño del ciclo de vida](https://design.ros2.org/articles/node_lifecycle.html)
-- [Manejadores de eventos en launch](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html)
-- [Demo `lifecycle` (C++) en ros2/demos](https://github.com/ros2/demos/tree/rolling/lifecycle)
-- [Demo `lifecycle_py` (Python) en ros2/demos](https://github.com/ros2/demos/tree/rolling/lifecycle_py)
+- [Manejadores de eventos en launch](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html)
+- [Demo `lifecycle` (C++) en ros2/demos](https://github.com/ros2/demos/tree/lyrical/lifecycle)
+- [Demo `lifecycle_py` (Python) en ros2/demos](https://github.com/ros2/demos/tree/lyrical/lifecycle_py)
 - [`rclcpp_lifecycle` en el índice de paquetes](https://index.ros.org/p/rclcpp_lifecycle/)
 - [`lifecycle_msgs` en el índice de paquetes](https://index.ros.org/p/lifecycle_msgs/)
-- [Acción `LifecycleNode` de launch_ros (código fuente)](https://github.com/ros2/launch_ros/blob/rolling/launch_ros/launch_ros/actions/lifecycle_node.py)
+- [Acción `LifecycleNode` de launch_ros (código fuente)](https://github.com/ros2/launch_ros/blob/lyrical/launch_ros/launch_ros/actions/lifecycle_node.py)
 - [`nav2_lifecycle_manager` en el índice de paquetes](https://index.ros.org/p/nav2_lifecycle_manager/)
 
 [⬅ Anterior](2_5_executors.md) | [🏠 Índice](../../README.md) | [📂 Fase 2](README.md) | [Siguiente ➡](2_7_componentes.md)

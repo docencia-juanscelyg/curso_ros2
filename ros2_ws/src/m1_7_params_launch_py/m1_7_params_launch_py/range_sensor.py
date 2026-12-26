@@ -36,9 +36,9 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Parámetros: https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html
-- Callbacks de parámetros: https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters.html
-- Parámetros en una clase: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-Python.html
+- Parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html
+- Callbacks de parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters.html
+- Parámetros en una clase: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-Python.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import math

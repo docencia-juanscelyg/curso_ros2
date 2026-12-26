@@ -14,7 +14,7 @@ Así se prueba con pytest sin ROS ni simulador (``test/test_patrol_logic.py``),
 como en el proyecto P2. La versión C++ (``patrol_logic.hpp``) es idéntica.
 
 Documentación oficial:
-  Tests con pytest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+  Tests con pytest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 from dataclasses import dataclass

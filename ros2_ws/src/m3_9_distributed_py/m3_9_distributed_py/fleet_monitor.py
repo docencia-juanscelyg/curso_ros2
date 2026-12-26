@@ -36,7 +36,7 @@ Documentación oficial
 ---------------------
 - Nombres de topics y namespaces:
   https://design.ros2.org/articles/topic_and_service_names.html
-- nav_msgs/Odometry: https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html
+- nav_msgs/Odometry: https://docs.ros.org/en/lyrical/p/nav_msgs/msg/Odometry.html
 """  # noqa: E501
 
 import itertools

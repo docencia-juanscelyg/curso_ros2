@@ -15,7 +15,7 @@ find_package(sensor_msgs REQUIRED)
 
 # --- Ejecutables ------------------------------------------------------------
 # Se enlaza con los targets exportados (${paquete}_TARGETS): es la forma
-# moderna; ament_target_dependencies está obsoleto en Rolling.
+# moderna; ament_target_dependencies está obsoleto en Lyrical.
 add_executable(range_sensor src/range_sensor.cpp)
 target_compile_features(range_sensor PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(range_sensor ${rclcpp_TARGETS} ${sensor_msgs_TARGETS})

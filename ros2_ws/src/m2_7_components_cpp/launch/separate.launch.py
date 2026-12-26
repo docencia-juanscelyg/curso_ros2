@@ -9,7 +9,7 @@ Uso::
     ros2 launch m2_7_components_cpp separate.launch.py
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html
 """
 
 from launch import LaunchDescription

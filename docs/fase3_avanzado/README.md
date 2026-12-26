@@ -36,7 +36,6 @@ Los ejemplos guiados están en `ros2_ws/src/` y las soluciones de los ejercicios
 
 - [`curso_navigation`](../../ros2_ws/src/curso_navigation/): el mapa del mundo del curso y la configuración y los launch de slam_toolbox, AMCL, Nav2 y EasyNav, compartidos por los módulos 3.1 a 3.5 y el proyecto final.
 - [`m3_5_benchmark_interfaces`](../../ros2_ws/src/m3_5_benchmark_interfaces/): el mensaje `NavTrial` con las métricas de cada intento de navegación.
-- `src/externos/`: Nav2, slam_toolbox y EasyNav compilados desde su código fuente (ver abajo).
 
 | Módulo | Ejemplo (Python · C++) | Soluciones con código | Soluciones explicadas |
 |---|---|---|---|
@@ -52,50 +51,24 @@ Los ejemplos guiados están en `ros2_ws/src/` y las soluciones de los ejercicios
 | [3.10](3_10_rendimiento_reproducibilidad.md) | [`m3_10_performance_py`](../../ros2_ws/src/m3_10_performance_py/) · [`m3_10_performance_cpp`](../../ros2_ws/src/m3_10_performance_cpp/) | [`m3_10_ej2_docker_ci`](../../ros2_ws/src/soluciones/m3_10_ej2_docker_ci/)<br>[`m3_10_ej3_dataset`](../../ros2_ws/src/soluciones/m3_10_ej3_dataset/)<br>[`m3_10_ej4_intra_process_cpp`](../../ros2_ws/src/soluciones/m3_10_ej4_intra_process_cpp/) | [3_10_rendimiento_reproducibilidad.md](soluciones/3_10_rendimiento_reproducibilidad.md) |
 | [P3](proyecto_final.md) | — | [`p3_autonomous_nav_py`](../../ros2_ws/src/soluciones/p3_autonomous_nav_py/)<br>[`p3_autonomous_nav_cpp`](../../ros2_ws/src/soluciones/p3_autonomous_nav_cpp/) | [proyecto_final.md](soluciones/proyecto_final.md) |
 
-### Nav2, slam_toolbox y EasyNav desde el código fuente
+### Instalar Nav2, slam_toolbox, EasyNav y el resto de la fase
 
-Al escribir el curso, ninguno de estos stacks tiene paquetes binarios de Rolling para Ubuntu 26.04 (`apt-cache policy ros-rolling-nav2-bringup` no ofrece candidato), así que se clonan en `src/externos/` con [`vcstool`](https://github.com/dirk-thomas/vcstool) a partir de [`ros2_ws/fase3.repos`](../../ros2_ws/fase3.repos), que fija el repositorio y la rama de cada uno:
-
-| Repositorio | Rama | Para qué |
-|---|---|---|
-| [ros-navigation/navigation2](https://github.com/ros-navigation/navigation2) | `main` | Nav2 (3.2, 3.5, P3) |
-| [SteveMacenski/slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) | `ros2` | SLAM (3.1) |
-| [EasyNavigation/EasyNavigation](https://github.com/EasyNavigation/EasyNavigation) | `rolling` | Núcleo de EasyNav (3.3) |
-| [EasyNavigation/easynav_plugins](https://github.com/EasyNavigation/easynav_plugins) | `rolling` | Plugins de mapas, localización, planificación y control (3.3, 3.4) |
-| [EasyNavigation/NavMap](https://github.com/EasyNavigation/NavMap) | `rolling` | Mapas NavMap (3.4) |
-| [EasyNavigation/easynav_playgrounds](https://github.com/EasyNavigation/easynav_playgrounds) | `rolling` | PlayGrounds de ejemplo (3.3) |
-| [EasyNavigation/easynav_nav2_bridge](https://github.com/EasyNavigation/easynav_nav2_bridge) | `rolling` | Puente `NavigateToPose` (3.5) |
-| [fmrico/yaets](https://github.com/fmrico/yaets) | `rolling` | Trazas de tiempos que usa EasyNav |
-
-Las dependencias de estos paquetes se siguen resolviendo con rosdep. Algunos repositorios traen un `pixi.toml`: el curso no lo usa.
-
-Las ramas avanzan. Si algo deja de compilar o se comporta distinto, [`ros2_ws/fase3_exacto.repos`](../../ros2_ws/fase3_exacto.repos) fija los **commits exactos** con los que se obtuvieron todas las salidas de la fase 3: usa `vcs import src/externos < fase3_exacto.repos` (sin `--shallow`, para poder llegar a un commit concreto).
-
-El plugin `rqt_controller_manager` (3.6) tampoco tiene binario, aunque el resto de ros2_control sí. Solo hace falta esa carpeta del repositorio, así que no va en `fase3.repos` (vcstool no sabe clonar una parte): se clona con un *sparse checkout* en el tag que coincide con el ros2_control instalado (6.14.0 al escribir el curso; ver la nota del módulo [3.6](3_6_ros2_control.md#4-inspección-y-depuración)).
+En Lyrical, todos los stacks de la fase tienen **paquetes binarios** en el repositorio de ROS: Nav2, slam_toolbox, EasyNav (con NavMap, sus PlayGrounds y el puente con Nav2), ros2_control, MoveIt 2, Zenoh y `ros2_tracing`. Los paquetes del curso los declaran en su `package.xml`, así que basta con rosdep, sin clonar nada en `src/`:
 
 ```bash
 cd curso_ros2/ros2_ws
-vcs import --shallow src/externos < fase3.repos
-git -C src/externos clone --filter=blob:none --sparse --depth 1 --branch 6.14.0 \
-    https://github.com/ros-controls/ros2_control.git
-git -C src/externos/ros2_control sparse-checkout set rqt_controller_manager
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
-# 1) Los stacks externos, sin sus tests (unos 5 min en un equipo de 32 hilos)
-colcon build --symlink-install --packages-up-to nav2_bringup nav2_simple_commander \
-  nav2_rviz_plugins slam_toolbox easynav easynav_playground_kobuki easynav_nav2_bridge \
-  --cmake-args -DBUILD_TESTING=OFF
-# 2) El resto del curso
 colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
-# Tests solo de los paquetes del curso: se excluyen los de src/externos
-colcon test --packages-skip $(colcon list --base-paths src/externos --names-only)
-colcon test-result --verbose
+colcon test && colcon test-result --verbose
 source install/setup.bash
 ```
 
-> **Notas de Rolling que afectan a toda la fase** (cada módulo las explica en su contexto):
-> - Sin binarios de Nav2, slam_toolbox, EasyNav, `rqt_controller_manager` ni del agente de micro-ROS para Ubuntu 26.04: los cuatro primeros se compilan desde `src/externos/`; el agente de micro-ROS se usa con su imagen oficial de Docker (3.9).
-> - `panda_moveit_config` no está en apt y su código declara `moveit_fake_controller_manager`, que ya no existe: el módulo 3.8 usa el brazo **PRBT** (`moveit_resources_prbt_moveit_config`), que sí se instala con rosdep.
+Versiones instaladas en el equipo de referencia: Nav2 1.5.4, slam_toolbox 2.10.0, EasyNav 0.5.2, NavMap 0.7.0, ros2_control 6.14.0, ros2_controllers 6.11.1 y MoveIt 2.15.2. La única pieza sin binario es el agente de micro-ROS, que se usa con su imagen oficial de Docker ([3.9](3_9_distribuido_microros.md)).
+
+> **Notas de Lyrical que afectan a toda la fase** (cada módulo las explica en su contexto):
+> - Todo se instala con rosdep desde apt, salvo el agente de micro-ROS, que se usa con su imagen oficial de Docker (3.9).
+> - El módulo 3.8 usa el brazo **PRBT** (`moveit_resources_prbt_moveit_config`), que se instala con rosdep; el Panda de los tutoriales oficiales también está en apt.
 > - Nav2: `bt_navigator` rechaza objetivos hasta que está activo aunque la acción ya exista, así que los clientes reintentan; en el controlador RPP, `desired_linear_vel` ahora se llama `max_linear_vel`; `NavigateThroughPoses.poses` es de tipo `nav_msgs/Goals`.
 > - EasyNav: con `use_cmd_vel_stamped` publica en `cmd_vel_stamped` (se remapea a `/cmd_vel`); sin permiso para `SCHED_FIFO` funciona con prioridad normal.
 > - El launch común de Gazebo lanza `gz sim` **sin shell**: con `ros_gz_sim/gz_sim.launch.py`, un launch que termina solo (como el de la comparativa 3.5) deja el servidor de Gazebo huérfano (módulo [2.3](../fase2_intermedio/2_3_gazebo.md)).
@@ -129,15 +102,15 @@ flowchart LR
 
 La referencia principal de cada módulo de esta fase:
 
-- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/) (módulo [3.1](3_1_slam_localizacion.md))
-- [Nav2: primeros pasos](https://docs.nav2.org/rolling/getting_started/) y [conceptos de navegación](https://docs.nav2.org/rolling/getting_started/navigation_concepts/) (módulo [3.2](3_2_nav2.md))
+- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/) (módulo [3.1](3_1_slam_localizacion.md))
+- [Nav2: primeros pasos](https://docs.nav2.org/lyrical/getting_started/) y [conceptos de navegación](https://docs.nav2.org/lyrical/getting_started/navigation_concepts/) (módulo [3.2](3_2_nav2.md))
 - [Documentación de EasyNav](https://easynavigation.github.io/) (módulo [3.3](3_3_easynav_arquitectura.md))
-- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html) (módulo [3.4](3_4_easynav_plugins_mapas.md))
-- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/) (módulo [3.5](3_5_comparativa_nav2_easynav.md))
-- [ros2_control: Getting Started](https://control.ros.org/rolling/doc/getting_started/getting_started.html) (módulo [3.6](3_6_ros2_control.md))
-- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/rolling/cv_bridge) (módulo [3.7](3_7_percepcion.md))
+- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html) (módulo [3.4](3_4_easynav_plugins_mapas.md))
+- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/) (módulo [3.5](3_5_comparativa_nav2_easynav.md))
+- [ros2_control: Getting Started](https://control.ros.org/lyrical/doc/getting_started/getting_started.html) (módulo [3.6](3_6_ros2_control.md))
+- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/lyrical/cv_bridge) (módulo [3.7](3_7_percepcion.md))
 - [Documentación de MoveIt 2 (rama main)](https://moveit.picknik.ai/main/index.html) (módulo [3.8](3_8_moveit2.md))
-- [About Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html) (módulo [3.9](3_9_distribuido_microros.md))
-- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html) (módulo [3.10](3_10_rendimiento_reproducibilidad.md))
+- [About Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html) (módulo [3.9](3_9_distribuido_microros.md))
+- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html) (módulo [3.10](3_10_rendimiento_reproducibilidad.md))
 
 [⬅ Anterior](../fase2_intermedio/proyecto_fase2.md) | [🏠 Índice](../../README.md) | **📂 Fase 3** | [Siguiente ➡](3_1_slam_localizacion.md)

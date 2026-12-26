@@ -27,7 +27,7 @@ Cómo ejecutarlo
     test_safety_params_launch.py)
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Integration.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Integration.html
 """
 
 import math

@@ -84,12 +84,12 @@ graph TD
 
 ### 2.1 Parámetros
 
-Un [parámetro](https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html) pertenece a un nodo concreto y tiene nombre, tipo y valor (`bool`, `int`, `double`, `string`, `bytes` o listas de esos tipos). Ideas clave:
+Un [parámetro](https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html) pertenece a un nodo concreto y tiene nombre, tipo y valor (`bool`, `int`, `double`, `string`, `bytes` o listas de esos tipos). Ideas clave:
 
 - **Se declaran.** El nodo solo acepta los parámetros que declara, con un valor por defecto. Al declararlos se puede añadir un **descriptor**: descripción, rango permitido (`FloatingPointRange` o `IntegerRange`) o `read_only` (solo se puede fijar al arrancar). `ros2 param describe` muestra esa información.
 - **El tipo es fijo.** Si `rate_hz` se declaró como `double`, intentar ponerle una cadena falla.
 - **Se pueden cambiar en caliente.** Cada nodo ofrece servicios (`~/set_parameters`, `~/get_parameters`, `~/list_parameters`…) que usan `ros2 param`, rqt y otros nodos. Cada cambio se anuncia en el topic `/parameter_events`.
-- **Hay tres tipos de callbacks** para reaccionar a los cambios ([documentación](https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters.html)):
+- **Hay tres tipos de callbacks** para reaccionar a los cambios ([documentación](https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters.html)):
 
 | Callback | Se registra con | Para qué |
 |---|---|---|
@@ -162,7 +162,7 @@ flowchart LR
 
 ### 2.4 Launch files en Python
 
-Un [launch file](https://docs.ros.org/en/rolling/Developer-Tools/About-Launch.html) es un archivo `*.launch.py` con una función `generate_launch_description()` que devuelve una `LaunchDescription`: la lista de acciones que ejecutará `ros2 launch`. Las piezas más usadas son:
+Un [launch file](https://docs.ros.org/en/lyrical/Developer-Tools/About-Launch.html) es un archivo `*.launch.py` con una función `generate_launch_description()` que devuelve una `LaunchDescription`: la lista de acciones que ejecutará `ros2 launch`. Las piezas más usadas son:
 
 | Pieza | Módulo | Para qué |
 |---|---|---|
@@ -174,9 +174,9 @@ Un [launch file](https://docs.ros.org/en/rolling/Developer-Tools/About-Launch.ht
 | `IfCondition` / `UnlessCondition` | `launch.conditions` | Ejecutar una acción solo si un argumento es `true`/`false` |
 | `IncludeLaunchDescription` | `launch.actions` | Reutilizar otro launch file pasándole argumentos |
 
-> **Sustituciones.** `LaunchConfiguration('robot')` no es la cadena `'robot1'`: es una *promesa* que se evalúa al ejecutar el launch. Por eso no se puede usar con `if` de Python. Para lógica condicional se usan `IfCondition`, `PythonExpression` o listas de sustituciones (`['m1_7_params_launch_', language]` se concatena al evaluarse). Más detalles en [Using Substitutions](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Substitutions.html).
+> **Sustituciones.** `LaunchConfiguration('robot')` no es la cadena `'robot1'`: es una *promesa* que se evalúa al ejecutar el launch. Por eso no se puede usar con `if` de Python. Para lógica condicional se usan `IfCondition`, `PythonExpression` o listas de sustituciones (`['m1_7_params_launch_', language]` se concatena al evaluarse). Más detalles en [Using Substitutions](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Substitutions.html).
 
-Los launch files también se pueden escribir en XML y YAML ([formatos](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Launch-file-different-formats.html)). El curso usa Python porque es el formato más flexible y el más común en los paquetes de la comunidad.
+Los launch files también se pueden escribir en XML y YAML ([formatos](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Launch-file-different-formats.html)). El curso usa Python porque es el formato más flexible y el más común en los paquetes de la comunidad.
 
 ### 2.5 Cuándo usar cada cosa
 
@@ -427,7 +427,7 @@ subscription_ = this->create_subscription<sensor_msgs::msg::Range>(
   [this](const sensor_msgs::msg::Range & msg) {this->range_callback(msg);});
 ```
 
-> **Nota de API (Rolling).** La firma `void(std::shared_ptr<MessageT>)` (puntero compartido a un mensaje **no constante**), muy habitual en tutoriales antiguos, está **marcada como obsoleta** en `rclcpp`. Usa `const MessageT &` o `std::shared_ptr<const MessageT>` (`MessageT::ConstSharedPtr`).
+> **Nota de API (Lyrical).** La firma `void(std::shared_ptr<MessageT>)` (puntero compartido a un mensaje **no constante**), muy habitual en tutoriales antiguos, está **marcada como obsoleta** en `rclcpp`. Usa `const MessageT &` o `std::shared_ptr<const MessageT>` (`MessageT::ConstSharedPtr`).
 
 **Instalar launch y config** en [`CMakeLists.txt`](../../ros2_ws/src/m1_7_params_launch_cpp/CMakeLists.txt):
 
@@ -580,16 +580,16 @@ La clave del YAML debe coincidir con el `name=` que le des al nodo de turtlesim.
 
 ## 8. Para saber más
 
-- [Parámetros (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html)
-- [Trabajar con parámetros: callbacks pre-set, on-set y post-set](https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters.html)
-- [Entender los parámetros (tutorial de CLI)](https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html)
-- [Usar ros2 param](https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters/Using-ros2-param.html)
-- [Parámetros en una clase (Python)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-Python.html) · [(C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-CPP.html)
-- [Launch (conceptos)](https://docs.ros.org/en/rolling/Developer-Tools/About-Launch.html) · [Índice de tutoriales de launch](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Launch-Main.html)
-- [Crear un launch file](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html)
-- [Sustituciones en launch](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Substitutions.html)
-- [Launch para proyectos grandes](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html)
-- [Argumentos de nodo (`--ros-args`, remapeo, parámetros)](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Node-arguments.html)
+- [Parámetros (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html)
+- [Trabajar con parámetros: callbacks pre-set, on-set y post-set](https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters.html)
+- [Entender los parámetros (tutorial de CLI)](https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters.html)
+- [Usar ros2 param](https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters/Using-ros2-param.html)
+- [Parámetros en una clase (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-Python.html) · [(C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Using-Parameters-In-A-Class-CPP.html)
+- [Launch (conceptos)](https://docs.ros.org/en/lyrical/Developer-Tools/About-Launch.html) · [Índice de tutoriales de launch](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Launch-Main.html)
+- [Crear un launch file](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html)
+- [Sustituciones en launch](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Substitutions.html)
+- [Launch para proyectos grandes](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html)
+- [Argumentos de nodo (`--ros-args`, remapeo, parámetros)](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Node-arguments.html)
 - [Artículo de diseño: nombres de topics y servicios](https://design.ros2.org/articles/topic_and_service_names.html)
 - [Artículo de diseño: parámetros en ROS 2](https://design.ros2.org/articles/ros_parameters.html)
 

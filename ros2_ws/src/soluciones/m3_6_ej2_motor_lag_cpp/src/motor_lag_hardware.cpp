@@ -23,7 +23,7 @@
 //   ros2 launch m3_6_ej2_motor_lag_cpp motor_lag_sim.launch.py time_constant:=0.5
 //
 // Documentación oficial
-//   https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
+//   https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
 
 #include <algorithm>
 #include <cmath>

@@ -115,7 +115,7 @@ Un experimento es reproducible si otra persona, con tus instrucciones, obtiene *
 ```mermaid
 flowchart LR
     G[("código<br/>git + .repos exacto")] --> DF[("Dockerfile<br/>base fijada por digest")]
-    DF --> IMG[["imagen<br/>curso-latency:rolling"]]
+    DF --> IMG[["imagen<br/>curso-latency:lyrical"]]
     P[("parámetros<br/>launch / YAML")] --> EXP
     IMG --> EXP["experimento<br/>docker run"]
     EXP --> OUT[("resultados<br/>CSV / bag + metadatos")]
@@ -130,7 +130,7 @@ flowchart LR
     classDef param fill:#546e7a,stroke:#37474f,color:#ffffff
 ```
 
-- **Contenedor.** Un `Dockerfile` describe el entorno como código. La clave es **fijar la imagen base por su digest** (`ros@sha256:…`) y no solo por la etiqueta `ros:rolling`, que cambia cada pocas semanas. Las dependencias se instalan con rosdep, como siempre. El reto del [módulo 1.1](../fase1_basico/1_1_entorno_workspace.md) ya construyó una imagen del curso; aquí se fija la base y el experimento es el comando por defecto.
+- **Contenedor.** Un `Dockerfile` describe el entorno como código. La clave es **fijar la imagen base por su digest** (`ros@sha256:…`) y no solo por la etiqueta `ros:lyrical`, que cambia cada pocas semanas. Las dependencias se instalan con rosdep, como siempre. El reto del [módulo 1.1](../fase1_basico/1_1_entorno_workspace.md) ya construyó una imagen del curso; aquí se fija la base y el experimento es el comando por defecto.
 - **Integración continua (CI).** En cada cambio, un servicio como GitHub Actions compila, ejecuta los tests y, si se quiere, un experimento corto. [setup-ros](https://github.com/ros-tooling/setup-ros) instala ROS 2 y [action-ros-ci](https://github.com/ros-tooling/action-ros-ci) hace `rosdep install`, `colcon build` y `colcon test`.
 - **Datos con bags.** Un bag MCAP ([módulo 1.8](../fase1_basico/1_8_herramientas.md)) guarda los mensajes con sus marcas de tiempo. Para publicarlo como dataset: se recorta y se filtra con `ros2 bag convert`, se comprime (zstd), se le añaden metadatos (`custom_data` en `metadata.yaml`), se calculan sumas SHA-256 y se escribe una **ficha** con qué contiene, cómo se obtuvo y con qué licencia.
 - **Parámetros versionados.** Todo lo que cambia el resultado va en parámetros (`rate_hz`, `payload_bytes`, `reliability`…), no en el código, y se guarda junto a los datos.
@@ -196,7 +196,7 @@ def percentile(sorted_values: Sequence[float], p: float) -> float:
     return sorted_values[rank - 1]
 ```
 
-El launch arranca los dos nodos con los mismos parámetros de QoS y cierra todo cuando `latency_ping` acaba, con un [manejador de eventos](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html) `OnProcessExit`:
+El launch arranca los dos nodos con los mismos parámetros de QoS y cierra todo cuando `latency_ping` acaba, con un [manejador de eventos](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html) `OnProcessExit`:
 
 ```python
 shutdown_on_ping_exit = RegisterEventHandler(
@@ -463,7 +463,7 @@ Con el filtro, el mismo experimento dejó 16 814 eventos, todos de `latency_ping
 | `trace_callbacks` falla con `TypeError: unhashable type: 'Series'` | La traza contiene otros procesos con nodos o timers en las mismas direcciones de memoria | Filtra por proceso (`--procname-prefix`) o graba con un filtro de LTTng |
 | La traza es enorme y tiene procesos ajenos | La sesión de usuario recoge todos los procesos | Filtra por `procname`/`vpid` y traza solo unos segundos |
 | Los resultados del contenedor son de root | Docker ejecuta como root por defecto | `docker run --user "$(id -u):$(id -g)" -e HOME=/tmp ...` |
-| El experimento da otros números meses después | La etiqueta `ros:rolling` apunta a otra imagen | Fija la base por digest (`ros@sha256:...`) |
+| El experimento da otros números meses después | La etiqueta `ros:lyrical` apunta a otra imagen | Fija la base por digest (`ros@sha256:...`) |
 | Al recortar un bag desaparece `/tf_static` | Se publica una sola vez, antes del instante de corte | Extrae `/tf_static` aparte y fusiónalo (ver el ejercicio 3) |
 
 ## 6. Ejercicios
@@ -480,11 +480,11 @@ Usa `csv_path:=` con un nombre distinto en cada experimento y pásalos todos a `
 
 [Ver solución](soluciones/3_10_rendimiento_reproducibilidad.md#ejercicio-1)
 
-**Ejercicio 2: contenedor + CI.** Escribe un `Dockerfile` que construya **solo** el paquete `m3_10_performance_cpp` sobre una imagen `ros:rolling` **fijada por digest**, con las dependencias instaladas por rosdep, y que ejecute el experimento por defecto dejando el CSV en un volumen `/results`. Compara el resultado dentro y fuera del contenedor. Después, escribe un workflow de GitHub Actions que compile y pruebe los paquetes `m3_10_*` en Ubuntu 26.04 y guarde como artefacto el CSV de un experimento corto.
+**Ejercicio 2: contenedor + CI.** Escribe un `Dockerfile` que construya **solo** el paquete `m3_10_performance_cpp` sobre una imagen `ros:lyrical` **fijada por digest**, con las dependencias instaladas por rosdep, y que ejecute el experimento por defecto dejando el CSV en un volumen `/results`. Compara el resultado dentro y fuera del contenedor. Después, escribe un workflow de GitHub Actions que compile y pruebe los paquetes `m3_10_*` en Ubuntu 26.04 y guarde como artefacto el CSV de un experimento corto.
 
 <details><summary>Pista</summary>
 
-El digest de la imagen local sale de `docker image inspect ros:rolling --format '{{index .RepoDigests 0}}'`. Usa `ros2_ws/src` como contexto de construcción y copia solo la carpeta del paquete. Para el CI, `ros-tooling/setup-ros` y `ros-tooling/action-ros-ci` con `target-ros2-distro: rolling` y un contenedor `ubuntu:resolute`; fija las versiones de las acciones.
+El digest de la imagen local sale de `docker image inspect ros:lyrical --format '{{index .RepoDigests 0}}'`. Usa `ros2_ws/src` como contexto de construcción y copia solo la carpeta del paquete. Para el CI, `ros-tooling/setup-ros` y `ros-tooling/action-ros-ci` con `target-ros2-distro: rolling` y un contenedor `ubuntu:resolute`; fija las versiones de las acciones.
 
 </details>
 
@@ -522,17 +522,17 @@ Resta a cada RTT la duración de los callbacks implicados: lo que queda es seria
 
 ## 8. Para saber más
 
-- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html)
+- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html)
 - [ros2_tracing (código y documentación)](https://github.com/ros2/ros2_tracing)
 - [tracetools_analysis](https://github.com/ros-tracing/tracetools_analysis)
 - [Documentación de LTTng](https://lttng.org/docs/)
-- [Configuración de calidad de servicio (QoS)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
-- [Comunicación intra-proceso](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html)
-- [Mensajes prestados (zero-copy)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Configure-ZeroCopy-loaned-messages.html)
-- [Programación en tiempo real](https://docs.ros.org/en/rolling/Capabilities/Motion-planning/Real-Time-Programming.html)
-- [ROS 2 con VS Code y Docker](https://docs.ros.org/en/rolling/Developer-Tools/Build/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
-- [Dos nodos en uno o varios contenedores Docker](https://docs.ros.org/en/rolling/Developer-Tools/Build/Run-2-nodes-in-single-or-separate-docker-containers.html)
-- [Grabar y reproducir datos (rosbag2)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
+- [Configuración de calidad de servicio (QoS)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [Comunicación intra-proceso](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html)
+- [Mensajes prestados (zero-copy)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Configure-ZeroCopy-loaned-messages.html)
+- [Programación en tiempo real](https://docs.ros.org/en/lyrical/Capabilities/Motion-planning/Real-Time-Programming.html)
+- [ROS 2 con VS Code y Docker](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Setup-ROS-2-with-VSCode-and-Docker-Container.html)
+- [Dos nodos en uno o varios contenedores Docker](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Run-2-nodes-in-single-or-separate-docker-containers.html)
+- [Grabar y reproducir datos (rosbag2)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
 - [rosbag2: `ros2 bag convert` y opciones de grabación](https://github.com/ros2/rosbag2)
 - [Imagen oficial de ROS en Docker Hub](https://hub.docker.com/_/ros)
 - [setup-ros](https://github.com/ros-tooling/setup-ros) y [action-ros-ci](https://github.com/ros-tooling/action-ros-ci)

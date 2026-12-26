@@ -27,8 +27,8 @@
 Al terminar este módulo serás capaz de:
 
 - Simular dos robots en el mismo mundo, cada uno en su **namespace**, y escribir nodos que trabajen con toda la flota.
-- Separar sistemas que comparten red con [`ROS_DOMAIN_ID`](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html) y limitar el descubrimiento con `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`.
-- Explicar qué es el middleware (RMW) de ROS 2 y cambiar de DDS a [Zenoh](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html).
+- Separar sistemas que comparten red con [`ROS_DOMAIN_ID`](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html) y limitar el descubrimiento con `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`.
+- Explicar qué es el middleware (RMW) de ROS 2 y cambiar de DDS a [Zenoh](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html).
 - Describir la arquitectura de [micro-ROS](https://micro.vulcanexus.org/) (cliente en el microcontrolador + agente en el PC) y arrancar el agente.
 - Probar una cadena de micro-ROS sin hardware con un nodo que simula la placa.
 
@@ -131,15 +131,15 @@ flowchart TB
     classDef hw fill:#6d4c41,stroke:#3e2723,color:#ffffff
 ```
 
-- **`ROS_DOMAIN_ID`**: un número (0 por defecto). Según la [documentación](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html), los valores seguros son de 0 a 101 (cada dominio usa un rango de puertos UDP).
-- **`ROS_AUTOMATIC_DISCOVERY_RANGE`**: hasta dónde se busca automáticamente ([guía](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)): `SUBNET` (por defecto), `LOCALHOST` (solo esta máquina: ideal para simular sin molestar a nadie), `OFF` (nada, ni siquiera en la misma máquina) y `SYSTEM_DEFAULT` (no cambia la configuración del middleware).
+- **`ROS_DOMAIN_ID`**: un número (0 por defecto). Según la [documentación](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html), los valores seguros son de 0 a 101 (cada dominio usa un rango de puertos UDP).
+- **`ROS_AUTOMATIC_DISCOVERY_RANGE`**: hasta dónde se busca automáticamente ([guía](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)): `SUBNET` (por defecto), `LOCALHOST` (solo esta máquina: ideal para simular sin molestar a nadie), `OFF` (nada, ni siquiera en la misma máquina) y `SYSTEM_DEFAULT` (no cambia la configuración del middleware).
 - **`ROS_STATIC_PEERS`**: lista de direcciones separadas por `;` con las que conectar aunque no estén al alcance del descubrimiento automático (por ejemplo, `LOCALHOST` + la IP del robot).
 
 > El equipo de referencia del curso define `ROS_DOMAIN_ID=32` en su entorno (módulo 0). Comprueba siempre tus variables con `printenv | grep -E 'ROS|RMW'`.
 
 ### 2.3 El middleware: DDS o Zenoh
 
-El **RMW** (*ROS middleware interface*) es la capa que hace llegar los mensajes. ROS 2 permite cambiarlo con la variable `RMW_IMPLEMENTATION` sin recompilar ([guía](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)):
+El **RMW** (*ROS middleware interface*) es la capa que hace llegar los mensajes. ROS 2 permite cambiarlo con la variable `RMW_IMPLEMENTATION` sin recompilar ([guía](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)):
 
 | RMW | Paquete | Descubrimiento | Comentario |
 |---|---|---|---|
@@ -168,7 +168,7 @@ flowchart LR
 
 Todos los procesos que deban comunicarse tienen que usar **el mismo RMW**: un nodo con Zenoh no ve a uno con DDS. Con Zenoh, además, hace falta un router en marcha (`ros2 run rmw_zenoh_cpp rmw_zenohd`); sin él, los nodos arrancan pero no se descubren. Las variables `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS` **no** se aplican a `rmw_zenoh`, que se configura con sus propios archivos ([rmw_zenoh](https://github.com/ros2/rmw_zenoh)).
 
-> **Nota de instalación:** `rmw_zenoh_cpp` está publicado en apt para Rolling y está declarado en los `package.xml` de este módulo, así que `rosdep install --from-paths src --ignore-src -r -y` lo instala. La salida del [ejercicio 2](soluciones/3_9_distribuido_microros.md#ejercicio-2) se obtuvo primero en un contenedor `ros:rolling` (Ubuntu 26.04) y se repitió después en el equipo de referencia con el paquete instalado por rosdep (versión 0.14.2): el comportamiento es el mismo.
+> **Nota de instalación:** `rmw_zenoh_cpp` está publicado en apt para Lyrical y está declarado en los `package.xml` de este módulo, así que `rosdep install --from-paths src --ignore-src -r -y` lo instala. La salida del [ejercicio 2](soluciones/3_9_distribuido_microros.md#ejercicio-2) se obtuvo primero en un contenedor `ros:lyrical` (Ubuntu 26.04) y se repitió después en el equipo de referencia con el paquete instalado por rosdep (versión 0.14.2): el comportamiento es el mismo.
 
 ### 2.4 micro-ROS: ROS 2 en un microcontrolador
 
@@ -192,7 +192,7 @@ sequenceDiagram
 - El código de la placa se escribe en C con **rclc** (la API de micro-ROS sobre `rcl`) y se compila con las herramientas de cada plataforma ([micro_ros_platformio](https://github.com/micro-ROS/micro_ros_platformio), [micro_ros_arduino](https://github.com/micro-ROS/micro_ros_arduino) o [micro_ros_setup](https://github.com/micro-ROS/micro_ros_setup)).
 - El **agente** ([micro-ROS-Agent](https://github.com/micro-ROS/micro-ROS-Agent)) es un ejecutable del PC. El proyecto publica una imagen Docker oficial, [`microros/micro-ros-agent`](https://hub.docker.com/r/microros/micro-ros-agent), con una etiqueta por distribución (también `rolling`).
 
-> **Nota de Rolling:** el paquete `micro_ros_agent` **no** está publicado en apt para Rolling (`apt-cache policy ros-rolling-micro-ros-agent` no da ningún candidato), aunque el paquete aparece en [index.ros.org](https://index.ros.org/p/micro_ros_agent/). Alternativas: la imagen Docker oficial `microros/micro-ros-agent:rolling` (la que se usa en el curso, verificada: Ubuntu 26.04, se descarga como una imagen de 891 MB) o compilar el agente con `micro_ros_setup` en un workspace aparte. La imagen usa Fast DDS (`rmw_fastrtps_cpp`) para su lado ROS 2.
+> **Nota de Lyrical:** el paquete `micro_ros_agent` **no** está publicado en apt para Lyrical (`apt-cache policy ros-lyrical-micro-ros-agent` no da ningún candidato), aunque el paquete aparece en [index.ros.org](https://index.ros.org/p/micro_ros_agent/). Alternativas: la imagen Docker oficial `microros/micro-ros-agent:lyrical` (la que se usa en el curso, verificada: Ubuntu 26.04, se descarga como una imagen de 891 MB) o compilar el agente con `micro_ros_setup` en un workspace aparte. La imagen usa Fast DDS (`rmw_fastrtps_cpp`) para su lado ROS 2.
 >
 > **Web del proyecto:** `micro.ros.org` redirige ahora a [micro.vulcanexus.org](https://micro.vulcanexus.org/), y algunos enlaces antiguos a su documentación devuelven 404. Los enlaces de este módulo apuntan a la web nueva.
 
@@ -430,7 +430,7 @@ El paquete ya está declarado en el `package.xml` de `m3_9_distributed_py`. Recu
 
 <details><summary>Pista</summary>
 
-`docker run -it --rm --net=host microros/micro-ros-agent:rolling udp4 --port 8888`. Para el nodo, el cuaternión de un giro `yaw` sobre Z es `(0, 0, sin(yaw/2), cos(yaw/2))`, y un acelerómetro en reposo mide +9.81 m/s² en Z.
+`docker run -it --rm --net=host microros/micro-ros-agent:lyrical udp4 --port 8888`. Para el nodo, el cuaternión de un giro `yaw` sobre Z es `(0, 0, sin(yaw/2), cos(yaw/2))`, y un acelerómetro en reposo mide +9.81 m/s² en Z.
 
 </details>
 
@@ -453,16 +453,16 @@ Empieza con `ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET` y el mismo dominio en todas l
 - **`ROS_DOMAIN_ID`** separa grafos enteros; `ROS_AUTOMATIC_DISCOVERY_RANGE` (`LOCALHOST`, `OFF`…) y `ROS_STATIC_PEERS` controlan hasta dónde se descubre.
 - El middleware se elige con `RMW_IMPLEMENTATION`; todos los procesos deben usar el mismo. Zenoh necesita un router (`rmw_zenohd`).
 - **micro-ROS** = cliente XRCE-DDS en la placa (código en C con rclc) + agente en el PC; para el resto del sistema, la placa es un nodo más.
-- En Rolling, el agente de micro-ROS no está en apt: se usa la imagen Docker oficial `microros/micro-ros-agent:rolling`.
+- En Lyrical, el agente de micro-ROS no está en apt: se usa la imagen Docker oficial `microros/micro-ros-agent:lyrical`.
 - Ante «no se ven», lo primero es `printenv | grep -E 'ROS|RMW'` y `ros2 daemon stop`.
 
 ## 8. Para saber más
 
-- [About Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html)
-- [Improved Dynamic Discovery: `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)
-- [About Middleware Implementations](https://docs.ros.org/en/rolling/ROS-Framework/middleware/About-Middleware-Implementations.html)
-- [Working with multiple RMW implementations](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)
-- [Working with Zenoh](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html) y [rmw_zenoh en GitHub](https://github.com/ros2/rmw_zenoh)
+- [About Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html)
+- [Improved Dynamic Discovery: `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)
+- [About Middleware Implementations](https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Middleware-Implementations.html)
+- [Working with multiple RMW implementations](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)
+- [Working with Zenoh](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html) y [rmw_zenoh en GitHub](https://github.com/ros2/rmw_zenoh)
 - [Nombres de topics y servicios (artículo de diseño)](https://design.ros2.org/articles/topic_and_service_names.html)
 - [Lanzar varios robots en Nav2: `cloned_multi_tb3_simulation_launch.py`](https://github.com/ros-navigation/navigation2/blob/main/nav2_bringup/launch/cloned_multi_tb3_simulation_launch.py)
 - [micro-ROS: visión general](https://micro.vulcanexus.org/docs/overview/), [conceptos](https://micro.vulcanexus.org/docs/concepts/) y [tutoriales](https://micro.vulcanexus.org/docs/tutorials/)

@@ -13,7 +13,7 @@
   <depend>action_msgs</depend>
   <depend>geometry_msgs</depend>
   <depend>lifecycle_msgs</depend>
-  <!-- nav2_msgs: la acción NavigateToPose. Viene de src/externos (fase3.repos). -->
+  <!-- nav2_msgs: la acción NavigateToPose. Paquete binario de Nav2 (apt). -->
   <depend>nav2_msgs</depend>
   <exec_depend>nav2_simple_commander</exec_depend>
   <!-- Nav2 configurado para curso_robot (mapa, parámetros y launch). -->

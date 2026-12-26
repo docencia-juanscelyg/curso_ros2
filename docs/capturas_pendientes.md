@@ -19,9 +19,9 @@ extensiones, sin tocar la de quien ejecuta el script.
 
 ## Para saber más
 
-- [IDEs y depuración con VS Code](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html)
-- [Introducción a rqt](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/About-RQt.html)
-- [Guía de usuario de RViz](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
+- [IDEs y depuración con VS Code](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html)
+- [Introducción a rqt](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/About-RQt.html)
+- [Guía de usuario de RViz](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
 - [Sensores en Gazebo](https://gazebosim.org/docs/latest/sensors/)
 - Para regenerar las capturas ya hechas: `tools/capturas/run_caps.sh --list`.
 

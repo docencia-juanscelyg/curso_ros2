@@ -24,7 +24,7 @@
 //   ros2 launch m3_5_benchmark_py benchmark.launch.py stack:=nav2 language:=cpp
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
 //   https://easynavigation.github.io/latest/developer_guide/commanding.html
 
 #include <chrono>

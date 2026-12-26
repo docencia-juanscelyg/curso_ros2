@@ -2,7 +2,7 @@
 
 [⬅ Volver al módulo 3.5](../3_5_comparativa_nav2_easynav.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)
 
-Todas las salidas son reales, del equipo de referencia del curso (Ubuntu 26.04, Rolling, Nav2 de la rama `main` y EasyNav de la rama `rolling`, compilados desde `src/externos`). Los tiempos se miden con el reloj de la simulación.
+Todas las salidas son reales, del equipo de referencia del curso (Ubuntu 26.04). Las de los ejercicios se obtuvieron en diciembre de 2026 con ROS 2 Rolling (Nav2 de la rama `main` y EasyNav de la rama `rolling`), antes de migrar el curso a Lyrical. El experimento principal del módulo se repitió con Lyrical (Nav2 1.5.4 y EasyNav 0.5.2) y dio los mismos tiempos con diferencias de décimas de segundo (apartado 3.4 del módulo), así que las conclusiones de los ejercicios se mantienen. Los tiempos se miden con el reloj de la simulación.
 
 ## Contenido
 
@@ -65,7 +65,7 @@ def read_cmd_vel(bag: str) -> list[tuple[float, float, float]]:
     reader.set_filter(rosbag2_py.StorageFilter(topics=['/cmd_vel']))
     cmds = []
     while reader.has_next():
-        # read_next_ext() sustituye a read_next(), obsoleto en Rolling: devuelve
+        # read_next_ext() sustituye a read_next(), obsoleto en Lyrical: devuelve
         # (topic, datos serializados, instante de recepción, instante de envío).
         _topic, data, _recv_ns, _send_ns = reader.read_next_ext()
         twist = deserialize_message(data, TwistStamped)
@@ -222,7 +222,7 @@ Así se trabaja con un benchmark: se formula una hipótesis, se cambia **una** v
 ## Para saber más
 
 - [Referencias del módulo «3.5 Comparativa Nav2 vs EasyNav»](../3_5_comparativa_nav2_easynav.md#8-para-saber-más)
-- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
-- [Guía de ajuste de Nav2](https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/)
+- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
+- [Guía de ajuste de Nav2](https://docs.nav2.org/lyrical/configuration_and_development/tuning_guide/)
 
 [⬅ Volver al módulo 3.5](../3_5_comparativa_nav2_easynav.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

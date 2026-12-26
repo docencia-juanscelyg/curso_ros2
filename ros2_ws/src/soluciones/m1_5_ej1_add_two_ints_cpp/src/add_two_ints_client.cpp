@@ -13,7 +13,7 @@
 //   ros2 run m1_5_ej1_add_two_ints_cpp add_two_ints_client 3 4   (terminal 2)
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
 
 #include <chrono>
 #include <cstdio>

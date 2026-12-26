@@ -24,7 +24,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Topics: https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html
+- Topics: https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html
 """
 
 import rclpy

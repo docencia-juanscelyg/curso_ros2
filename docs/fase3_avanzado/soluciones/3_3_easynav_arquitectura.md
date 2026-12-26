@@ -11,7 +11,7 @@
 
 ## Ejercicio 1
 
-**Lanzar el PlayGround del Kobuki.** El paquete `easynav_playground_kobuki` se compila desde `src/externos/easynav_playgrounds` (ver la nota de Rolling del módulo). Sin interfaz gráfica:
+**Lanzar el PlayGround del Kobuki.** El paquete `easynav_playground_kobuki` se instala con apt (`ros-lyrical-easynav-playground-kobuki`); los paquetes del módulo lo declaran, así que rosdep lo instala. Sin interfaz gráfica:
 
 ```bash
 # Terminal 1
@@ -55,7 +55,14 @@ Son los mismos siete nodos de EasyNav que con `curso_robot`, más los de la simu
 
 (4.0, 2.0) es un punto libre del mapa `home2` del PlayGround, alcanzable desde la posición inicial (0, 0.1). Al pulsar Ctrl+C en la terminal 1, los puentes con Gazebo terminan con `exit code -2`: es la señal SIGINT, no un fallo.
 
-Con interfaz gráfica (`ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml`), los objetivos se pueden dar con *2D Goal Pose* en RViz:
+Con interfaz gráfica, los objetivos se pueden dar con *2D Goal Pose* en RViz. En Lyrical, la ventana de Gazebo hay que abrirla aparte, porque `easynav_playground_kobuki_worlds` 0.5.1 busca la GUI de Gazebo en la ruta de Gazebo Rotary (`libexec/gz/sim/`) y Gazebo Jetty la instala en `libexec/gz/sim10/` (lo explica la tabla de errores del módulo):
+
+```bash
+# Terminal 1: el PlayGround con RViz, pero sin la ventana de Gazebo
+ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml gui:=false
+# Terminal 2: la ventana de Gazebo, que se conecta al servidor ya en marcha
+gz sim -g
+```
 
 ![Vista cenital de Gazebo con la casa home2 del PlayGround del Kobuki](../assets/3_3_kobuki_playground.png)
 

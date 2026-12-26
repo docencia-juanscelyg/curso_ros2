@@ -17,7 +17,7 @@
 //   ros2 lifecycle get /collision_guard
 //
 // Documentación:
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 
 #include <chrono>
 #include <cmath>
@@ -209,7 +209,7 @@ int main(int argc, char ** argv)
   // Tiene que ser un "pre-shutdown callback": después de rclcpp::shutdown la
   // transición ya no se puede publicar ("publisher's context is invalid").
   // Se captura un weak_ptr para no alargar la vida del nodo.
-  // ERROR TÍPICO: no hacerlo. En Rolling, el destructor de LifecycleNode avisa
+  // ERROR TÍPICO: no hacerlo. En Lyrical, el destructor de LifecycleNode avisa
   // "LifecycleNode is not shut down: Node still in state(3) in destructor".
   std::weak_ptr<p2_diff_robot_cpp::CollisionGuard> weak_node = node;
   rclcpp::contexts::get_global_default_context()->add_pre_shutdown_callback(

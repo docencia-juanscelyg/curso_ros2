@@ -140,7 +140,7 @@ El YAML del proyecto sirve sin cambios porque sus claves empiezan por `/**/`, qu
 ## Para saber más
 
 - [Referencias del módulo «P1 Proyecto: tortuga patrullera»](../proyecto_fase1.md#8-para-saber-más)
-- [Escribir un servidor y un cliente de acciones (Python)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
-- [Escribir un servidor y un cliente de acciones (C++)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
+- [Escribir un servidor y un cliente de acciones (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
+- [Escribir un servidor y un cliente de acciones (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
 
 [⬅ Volver al proyecto P1](../proyecto_fase1.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

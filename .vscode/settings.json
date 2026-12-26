@@ -1,22 +1,22 @@
 {
   // ---------------------------------------------------------------------------
   // Ajustes del curso. IMPORTANTE: abre VS Code desde una terminal en la que ya
-  // hayas hecho `source /opt/ros/rolling/setup.bash` (y, tras compilar,
+  // hayas hecho `source /opt/ros/lyrical/setup.bash` (y, tras compilar,
   // `source ros2_ws/install/setup.bash`). Así VS Code hereda PYTHONPATH,
   // AMENT_PREFIX_PATH, etc. Es lo que recomienda la documentación oficial:
-  // https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html
+  // https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html
   // ---------------------------------------------------------------------------
 
   // --- Python (Pylance) ---
   // Rutas extra para que Pylance encuentre rclpy, los mensajes y las interfaces
   // del curso aunque VS Code no se haya abierto desde una terminal con source.
-  // Rolling en Ubuntu 26.04 usa Python 3.14.
+  // Lyrical en Ubuntu 26.04 usa Python 3.14.
   "python.analysis.extraPaths": [
-    "/opt/ros/rolling/lib/python3.14/site-packages",
+    "/opt/ros/lyrical/lib/python3.14/site-packages",
     "${workspaceFolder}/ros2_ws/install/curso_interfaces/lib/python3.14/site-packages"
   ],
   "python.autoComplete.extraPaths": [
-    "/opt/ros/rolling/lib/python3.14/site-packages",
+    "/opt/ros/lyrical/lib/python3.14/site-packages",
     "${workspaceFolder}/ros2_ws/install/curso_interfaces/lib/python3.14/site-packages"
   ],
   // ROS 2 usa el Python del sistema: no hace falta activar entornos virtuales.

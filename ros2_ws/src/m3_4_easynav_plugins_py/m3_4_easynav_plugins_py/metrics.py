@@ -6,7 +6,7 @@ pytest sin simulador (ver test/test_metrics.py) y se reutilizan en el nodo
 ``nav_analyzer`` y en cualquier script que analice un bag.
 
 Documentación oficial:
-  Tests con pytest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+  Tests con pytest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 import math

@@ -23,7 +23,7 @@
 //   ros2 action send_goal --feedback /goto curso_interfaces/action/GoTo "{x: 2.0, y: 8.0}"
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
 
 #include <algorithm>
 #include <chrono>

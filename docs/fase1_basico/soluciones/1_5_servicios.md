@@ -90,7 +90,7 @@ Servicios propios de turtlesim (además de los de parámetros de `/turtlesim/...
 /turtle1/teleport_relative [turtlesim_msgs/srv/TeleportRelative]
 ```
 
-> **Nota (Rolling):** los tipos de turtlesim están en el paquete **`turtlesim_msgs`**, no en `turtlesim` como en distribuciones anteriores. Si copias `turtlesim/srv/Spawn` de un tutorial antiguo, `ros2 service call` responde que el tipo no es válido.
+> **Nota (Lyrical):** los tipos de turtlesim están en el paquete **`turtlesim_msgs`**, no en `turtlesim` como en distribuciones anteriores. Si copias `turtlesim/srv/Spawn` de un tutorial antiguo, `ros2 service call` responde que el tipo no es válido.
 
 Campos de la petición y la respuesta de `/spawn`:
 
@@ -277,12 +277,12 @@ Se puede mantener la llamada síncrona si **otro hilo** puede entregar la respue
 1. Ejecutar el nodo con un **`MultiThreadedExecutor`**.
 2. Poner el cliente (o el timer) en un **callback group** distinto, de modo que la respuesta se pueda procesar en paralelo con el callback que espera. Por ejemplo, el timer en un `MutuallyExclusiveCallbackGroup` y el cliente en otro.
 
-Es lo que explica la [guía oficial sobre callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html). Funciona, pero introduce hilos y es más fácil equivocarse. Para la mayoría de los casos, la versión con callback de finalización es más sencilla. Los executors se estudian a fondo en el [módulo 2.5](../../fase2_intermedio/2_5_executors.md).
+Es lo que explica la [guía oficial sobre callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html). Funciona, pero introduce hilos y es más fácil equivocarse. Para la mayoría de los casos, la versión con callback de finalización es más sencilla. Los executors se estudian a fondo en el [módulo 2.5](../../fase2_intermedio/2_5_executors.md).
 
 ## Para saber más
 
 - [Referencias del módulo «1.5 Servicios»](../1_5_servicios.md#8-para-saber-más)
-- [Servicios (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html)
-- [Entender los servicios con la CLI (turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html)
+- [Servicios (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html)
+- [Entender los servicios con la CLI (turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html)
 
 [⬅ Volver al módulo 1.5](../1_5_servicios.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

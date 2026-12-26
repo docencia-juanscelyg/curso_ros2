@@ -20,7 +20,7 @@ Cómo compilarlo y ejecutarlo
     ros2 run m2_7_components_py camera_pipeline
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html
 """
 
 from m2_7_components_py.camera_sim import CameraSim

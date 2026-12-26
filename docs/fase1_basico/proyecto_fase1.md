@@ -489,12 +489,12 @@ turtlesim crea tortugas nuevas con el servicio `/spawn`. Cada patrulla puede ir 
 
 ## 8. Para saber más
 
-- [Escribir un servidor y un cliente de acciones (Python)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
-- [Escribir un servidor y un cliente de acciones (C++)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
-- [Usar callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
-- [Executors](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
-- [Crear launch files](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html)
-- [Introducción a turtlesim](https://docs.ros.org/en/rolling/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html)
+- [Escribir un servidor y un cliente de acciones (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
+- [Escribir un servidor y un cliente de acciones (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
+- [Usar callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
+- [Executors](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [Crear launch files](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html)
+- [Introducción a turtlesim](https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html)
 - [Artículo de diseño: acciones](https://design.ros2.org/articles/actions.html)
 
 [⬅ Anterior](1_8_herramientas.md) | [🏠 Índice](../../README.md) | [📂 Fase 1](README.md) | [Siguiente ➡](../fase2_intermedio/README.md)

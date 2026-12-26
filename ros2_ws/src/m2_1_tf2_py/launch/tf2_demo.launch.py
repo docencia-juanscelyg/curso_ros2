@@ -12,7 +12,7 @@ Uso::
     ros2 launch m2_1_tf2_py tf2_demo.launch.py rviz:=true radius:=2.0
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Tf2-Main.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Tf2-Main.html
 """
 
 from launch import LaunchDescription

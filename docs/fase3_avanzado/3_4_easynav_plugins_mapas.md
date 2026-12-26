@@ -25,7 +25,7 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar cómo carga EasyNav sus módulos con [pluginlib](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html) y qué hace falta para registrar un plugin (clase, macro, XML y CMake).
+- Explicar cómo carga EasyNav sus módulos con [pluginlib](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html) y qué hace falta para registrar un plugin (clase, macro, XML y CMake).
 - Escribir un plugin de controlador en C++ que lea la ruta y la pose del NavState y escriba el mando, probarlo con gtest sin simulador y usarlo con `curso_robot` cambiando solo el YAML.
 - Cambiar el planificador o el controlador por YAML y también con EasyNav en marcha, a través de su ciclo de vida.
 - Distinguir un costmap 2D de un NavMap (superficies navegables de triángulos con capas) y navegar sobre un NavMap construido desde el mapa del curso.
@@ -546,7 +546,7 @@ Puedes heredar del `CarrotController` desde otro paquete si enlazas con el targe
 
 ## 8. Para saber más
 
-- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
+- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
 - [Diseño de EasyNav: nodos, plugins y reconfiguración en marcha](https://easynavigation.github.io/latest/developer_guide/design.html)
 - [Catálogo de plugins de EasyNav](https://easynavigation.github.io/latest/plugins/index.html)
 - [NavState: la pizarra compartida](https://easynavigation.github.io/latest/developer_guide/blackboard.html)
@@ -554,6 +554,6 @@ Puedes heredar del `CarrotController` desde otro paquete si enlazas con el targe
 - [Navegar con NavMap y Bonxai](https://easynavigation.github.io/latest/howtos/navmap_navigating.html)
 - [NavMap (código, formato y herramientas)](https://github.com/EasyNavigation/NavMap)
 - [Plugins de EasyNav (código)](https://github.com/EasyNavigation/easynav_plugins)
-- [Documentación de Nav2 (sus plugins siguen el mismo patrón de pluginlib)](https://docs.nav2.org/rolling/)
+- [Documentación de Nav2 (sus plugins siguen el mismo patrón de pluginlib)](https://docs.nav2.org/lyrical/)
 
 [⬅ Anterior](3_3_easynav_arquitectura.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_5_comparativa_nav2_easynav.md)

@@ -4,7 +4,7 @@
 // la descripción, los conceptos que demuestra y cómo ejecutarlo.
 //
 // Documentación oficial
-//   https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
+//   https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
 
 #include "m3_6_ros2_control_cpp/diffbot_sim_hardware.hpp"
 

@@ -25,7 +25,7 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar qué es una [acción](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html) y sus tres partes: objetivo, feedback y resultado, más la cancelación.
+- Explicar qué es una [acción](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html) y sus tres partes: objetivo, feedback y resultado, más la cancelación.
 - Escribir un servidor de acciones en Python y en C++ que acepte o rechace objetivos, publique feedback y atienda cancelaciones.
 - Escribir un cliente de acciones que envíe un objetivo, reciba el feedback y, si hace falta, lo cancele.
 - Lanzar, seguir y cancelar acciones desde la terminal con `ros2 action` y los servicios internos de la acción.
@@ -126,7 +126,7 @@ El servidor tiene **cuatro callbacks**:
 
 El punto delicado es que **execute dura mucho**, y mientras tanto el nodo tiene que seguir atendiendo las peticiones de cancelación y de nuevos objetivos. Cada lenguaje lo resuelve de una forma:
 
-- **Python**: el servidor usa un [`MultiThreadedExecutor`](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html) y un [callback group reentrante](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html), para que la cancelación se procese en otro hilo mientras `execute_callback` sigue en marcha.
+- **Python**: el servidor usa un [`MultiThreadedExecutor`](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html) y un [callback group reentrante](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html), para que la cancelación se procese en otro hilo mientras `execute_callback` sigue en marcha.
 - **C++**: `handle_accepted` lanza `execute` en un **hilo propio** (`std::thread`) y vuelve enseguida, así que el executor de un solo hilo sigue libre.
 
 ### 2.3 Estados de un objetivo
@@ -592,7 +592,7 @@ ros2 service list --include-hidden-services | grep charge_battery
 
 Puedes seguir el progreso de cualquier objetivo, lo envíe quien lo envíe, con `ros2 topic echo /charge_battery/_action/feedback`. También el estado de todos los objetivos, con `ros2 topic echo /charge_battery/_action/status`.
 
-**Cancelar desde la terminal.** En Rolling **no existe** `ros2 action cancel`. Hay dos formas:
+**Cancelar desde la terminal.** En Lyrical **no existe** `ros2 action cancel`. Hay dos formas:
 
 1. Pulsar **Ctrl+C** en la terminal donde corre `ros2 action send_goal`: la herramienta pide la cancelación del objetivo antes de salir.
 2. Llamar directamente al servicio oculto `cancel_goal`. Una petición vacía (UUID a cero y tiempo cero) cancela **todos** los objetivos del servidor:
@@ -622,7 +622,7 @@ Si el objetivo no es válido, la CLI responde `Goal was rejected.`.
 | `ros2 action send_goal` se queda en `Waiting for an action server to become available...` | Servidor no lanzado, nombre o tipo distinto | `ros2 action list -t` |
 | `Goal was rejected.` en la CLI | El `goal_callback` del servidor lo rechazó (fuera de rango, ocupado) | Mira el log del servidor; ajusta el objetivo |
 | `ros2 action cancel`: comando desconocido | No existe en ROS 2 | Ctrl+C en `send_goal` o llamada a `_action/cancel_goal` |
-| Python: `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | `warn()` ya no existe en rclpy de Rolling | Usa `get_logger().warning(...)` |
+| Python: `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | `warn()` ya no existe en rclpy de Lyrical | Usa `get_logger().warning(...)` |
 | Python: falta `GoalStatus` al compilar o ejecutar | El cliente usa `action_msgs.msg.GoalStatus` pero `package.xml` no lo declara | `<depend>action_msgs</depend>` |
 
 ## 6. Ejercicios
@@ -643,7 +643,7 @@ Pon la interfaz en un paquete de interfaces propio (la solución usa `soluciones
 
 <details><summary>Pista</summary>
 
-Mira el tipo con `ros2 action list -t` y `ros2 interface show`. En Rolling está en el paquete `turtlesim_msgs`. La tortuga gira despacio: un ángulo grande (por ejemplo, 3 rad) te da tiempo. Relee la [sección 4](#4-inspección-y-depuración).
+Mira el tipo con `ros2 action list -t` y `ros2 interface show`. En Lyrical está en el paquete `turtlesim_msgs`. La tortuga gira despacio: un ángulo grande (por ejemplo, 3 rad) te da tiempo. Relee la [sección 4](#4-inspección-y-depuración).
 
 </details>
 
@@ -674,13 +674,13 @@ Distancia: `hypot(dx, dy)`. Ángulo deseado: `atan2(dy, dx)`. Error angular norm
 
 ## 8. Para saber más
 
-- [Acciones (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html)
-- [Entender las acciones con la CLI (turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html)
-- [Servidor y cliente de acciones en Python](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
-- [Servidor y cliente de acciones en C++](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
+- [Acciones (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html)
+- [Entender las acciones con la CLI (turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html)
+- [Servidor y cliente de acciones en Python](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html)
+- [Servidor y cliente de acciones en C++](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
 - [Artículo de diseño de las acciones](https://design.ros2.org/articles/actions.html)
-- [Executors](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
-- [Callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
+- [Executors](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [Callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
 - [`rclcpp_action` en el índice de paquetes](https://index.ros.org/p/rclcpp_action/)
 - [`action_msgs` en el índice de paquetes](https://index.ros.org/p/action_msgs/)
 

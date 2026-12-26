@@ -16,7 +16,7 @@ find_package(sensor_msgs REQUIRED)
 
 # --- Ejecutables -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): es la forma moderna;
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(failing_driver src/failing_driver.cpp)
 target_compile_features(failing_driver PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(failing_driver ${rclcpp_TARGETS} ${rclcpp_lifecycle_TARGETS} ${lifecycle_msgs_TARGETS} ${sensor_msgs_TARGETS})

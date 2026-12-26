@@ -25,8 +25,8 @@
 //   ros2 run m3_7_ej2_nearest_obstacle_cpp nearest_obstacle --ros-args -p use_sim_time:=true
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html
-//   https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html
+//   https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/PointCloud2.html
+//   https://docs.ros.org/en/lyrical/p/geometry_msgs/msg/PointStamped.html
 
 #include <cmath>
 #include <limits>

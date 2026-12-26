@@ -16,10 +16,10 @@
 
 ```bash
 # Terminal 1
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 ros2 run demo_nodes_cpp talker
 # Terminal 2
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 ros2 run demo_nodes_py listener
 ```
 
@@ -31,11 +31,11 @@ ros2 pkg prefix demo_nodes_py
 ```
 
 ```text
-/opt/ros/rolling
-/opt/ros/rolling
+/opt/ros/lyrical
+/opt/ros/lyrical
 ```
 
-Los dos están en el **underlay**: vienen con `ros-rolling-desktop` y no los has compilado tú. Sus ejecutables (salida real, recortada):
+Los dos están en el **underlay**: vienen con `ros-lyrical-desktop` y no los has compilado tú. Sus ejecutables (salida real, recortada):
 
 ```bash
 ros2 pkg executables demo_nodes_py
@@ -130,7 +130,7 @@ demo_nodes_py use_logger_service
 Las piezas clave del Dockerfile:
 
 ```dockerfile
-FROM ros:rolling                       # imagen oficial: ROS 2 Rolling + rosdep + colcon
+FROM ros:lyrical                       # imagen oficial: ROS 2 Lyrical + rosdep + colcon
 ARG DEBIAN_FRONTEND=noninteractive
 ARG COLCON_ARGS=""
 SHELL ["/bin/bash", "-c"]
@@ -156,8 +156,8 @@ Construir y probar:
 
 ```bash
 cd curso_ros2/ros2_ws
-docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:rolling src
-docker run --rm -it curso_ros2:rolling ros2 run m1_2_nodes_cpp graph_explorer
+docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:lyrical src
+docker run --rm -it curso_ros2:lyrical ros2 run m1_2_nodes_cpp graph_explorer
 ```
 
 Decisiones de diseño:
@@ -171,7 +171,7 @@ Decisiones de diseño:
 
 - **Caché de dependencias:** copia primero solo los `package.xml` y ejecuta rosdep, y después el código. Así cambiar una línea no repite la instalación de dependencias. Con BuildKit (`docker buildx`) se hace con `COPY --parents src/**/package.xml ...`. Con el constructor clásico de Docker, `--parents` no está disponible.
 - **Multi-stage:** una etapa `build` con las herramientas de compilación y una etapa final solo con `install/` y las dependencias de ejecución (`rosdep install --dependency-types exec`).
-- **Usuario no root** y montar `src/` como volumen para desarrollar dentro del contenedor (ver [ROS 2 con VS Code y Docker](https://docs.ros.org/en/rolling/Developer-Tools/Build/Setup-ROS-2-with-VSCode-and-Docker-Container.html)).
+- **Usuario no root** y montar `src/` como volumen para desarrollar dentro del contenedor (ver [ROS 2 con VS Code y Docker](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Setup-ROS-2-with-VSCode-and-Docker-Container.html)).
 - Para ver ventanas gráficas (turtlesim, RViz) desde el contenedor hay que compartir el servidor gráfico del anfitrión.
 
 **Comprobación real.** La solución se construyó en el equipo de referencia (Docker 29 con el constructor clásico) limitando la compilación a dos paquetes para acortar la prueba (`--build-arg COLCON_ARGS="--packages-up-to m1_2_nodes_cpp m1_2_nodes_py"`):
@@ -186,7 +186,7 @@ Successfully built d3fc0a7e28f5
 ```
 
 ```bash
-docker run --rm curso_ros2:rolling bash -c 'grep PRETTY /etc/os-release; ros2 run m1_2_nodes_cpp graph_explorer'
+docker run --rm curso_ros2:lyrical bash -c 'grep PRETTY /etc/os-release; ros2 run m1_2_nodes_cpp graph_explorer'
 ```
 
 ```text
@@ -196,12 +196,12 @@ PRETTY_NAME="Ubuntu 26.04.1 LTS"
 [INFO] [1797710531.797033987] [graph_explorer]: Nodos en el grafo (1): ['/graph_explorer']
 ```
 
-La imagen `ros:rolling` también usa Ubuntu 26.04, la misma plataforma que el curso. Durante el build, rosdep avisa de `Warning: running 'rosdep update' as root is not recommended`. Dentro de un contenedor de construcción es aceptable; en tu equipo, nunca ejecutes `rosdep update` con `sudo`.
+La imagen `ros:lyrical` también usa Ubuntu 26.04, la misma plataforma que el curso. Durante el build, rosdep avisa de `Warning: running 'rosdep update' as root is not recommended`. Dentro de un contenedor de construcción es aceptable; en tu equipo, nunca ejecutes `rosdep update` con `sudo`.
 
 ## Para saber más
 
 - [Referencias del módulo «1.1 Entorno y workspace»](../1_1_entorno_workspace.md#8-para-saber-más)
-- [Crear un workspace](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
-- [Usar colcon para compilar paquetes](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
+- [Crear un workspace](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
+- [Usar colcon para compilar paquetes](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
 
 [⬅ Volver al módulo 1.1](../1_1_entorno_workspace.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

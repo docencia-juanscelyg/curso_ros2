@@ -212,7 +212,7 @@ def flip_vertical(data: bytes, height: int, step: int) -> bytes:
     return rows[::-1].tobytes()
 ```
 
-Los nodos `CameraSim` e `ImageProcessor` del módulo no aceptan argumentos para remapear. En lugar de cambiarlos, `flip_pipeline` añade a la línea de órdenes un remapeo **con prefijo de nodo**, que solo afecta al nodo llamado `image_processor` ([argumentos de nodo](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Node-arguments.html)):
+Los nodos `CameraSim` e `ImageProcessor` del módulo no aceptan argumentos para remapear. En lugar de cambiarlos, `flip_pipeline` añade a la línea de órdenes un remapeo **con prefijo de nodo**, que solo afecta al nodo llamado `image_processor` ([argumentos de nodo](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Node-arguments.html)):
 
 ```python
 # ERROR TÍPICO: escribir '-r image_raw:=image_flipped' sin el prefijo del
@@ -255,7 +255,7 @@ Fíjate en que el procesador recibe en `0x...8760`, **la misma dirección por la
 ## Para saber más
 
 - [Referencias del módulo «2.7 Componentes y comunicación intra-proceso»](../2_7_componentes.md#8-para-saber-más)
-- [Composición (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html)
-- [Escribir un nodo componible](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html)
+- [Composición (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html)
+- [Escribir un nodo componible](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html)
 
 [⬅ Volver al módulo 2.7](../2_7_componentes.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

@@ -34,7 +34,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Nodos gestionados: https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+- Nodos gestionados: https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 - Diseño (servicios del ciclo de vida): https://design.ros2.org/articles/node_lifecycle.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 

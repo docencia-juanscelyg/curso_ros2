@@ -16,7 +16,7 @@
 //   ros2 run m1_4_interfaces_cpp obstacle_logger     # terminal 3
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
 
 #include <memory>
 #include <string>

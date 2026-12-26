@@ -1,6 +1,6 @@
 # Introducción práctica a ROS 2
 
-**Curso de ROS 2 de nivel básico a avanzado, con ROS 2 Rolling Ridley, en Python y en C++.**
+**Curso de ROS 2 de nivel básico a avanzado, con ROS 2 Lyrical Luth, en Python y en C++.**
 
 Este curso te lleva desde la instalación de ROS 2 hasta la navegación autónoma de un robot simulado. Está pensado para cualquier persona con conocimientos básicos de programación que quiera iniciarse en ROS 2. Cada módulo parte de un **problema real de un robot**, presenta la **solución que ofrece ROS 2**, la explica con **diagramas** y la pone en práctica con **código ejecutable en Python y en C++**, comentado línea a línea, y con **ejercicios resueltos**.
 
@@ -20,7 +20,7 @@ Este curso te lleva desde la instalación de ROS 2 hasta la navegación autónom
 
 ### [0 · Preparación del entorno](docs/00_preparacion/README.md)
 
-- [Instalación de Rolling, rosdep, VS Code y primera prueba](docs/00_preparacion/README.md) · [Soluciones](docs/00_preparacion/soluciones_m0.md)
+- [Instalación de Lyrical, rosdep, VS Code y primera prueba](docs/00_preparacion/README.md) · [Soluciones](docs/00_preparacion/soluciones_m0.md)
 
 ### [Fase 1 · Básico](docs/fase1_basico/README.md)
 
@@ -84,18 +84,20 @@ Este curso te lleva desde la instalación de ROS 2 hasta la navegación autónom
 
 | Elemento | Versión del curso |
 |---|---|
-| Sistema operativo | Ubuntu 26.04 LTS «Resolute Raccoon» (plataforma de Rolling) |
-| ROS 2 | Rolling Ridley, desde los paquetes deb oficiales |
-| Simulador | Gazebo Rotary (*pre-release*, vendor packages de ROS) |
+| Sistema operativo | Ubuntu 26.04 LTS «Resolute Raccoon» (plataforma de Lyrical) |
+| ROS 2 | Lyrical Luth, desde los paquetes deb oficiales |
+| Simulador | Gazebo Jetty (vendor packages de ROS) |
 | Editor | Visual Studio Code ≥ 1.121 (renderiza Mermaid de serie) |
 | Hardware | Un PC con 8 GB de RAM como mínimo (16 GB recomendados para Gazebo y Nav2). No hace falta un robot real: todo tiene alternativa simulada |
 
 Todo se instala paso a paso en el [módulo 0](docs/00_preparacion/README.md).
 
+> **Sobre las salidas que muestran los módulos.** El curso se escribió con ROS 2 Rolling y se migró a Lyrical en diciembre de 2026. Con Lyrical se ha comprobado que todos los paquetes compilan sin avisos, que los tests pasan y que los ejemplos funcionan (las capturas se han vuelto a hacer). Las salidas de terminal que no dependen de la versión se han conservado; los experimentos con números de la fase 3 que se han repetido con Lyrical lo indican en su página. Las marcas de tiempo, los PID y las latencias cambian en cada ejecución.
+
 ## Cómo usar este curso
 
-1. Sigue el [módulo 0](docs/00_preparacion/README.md) para instalar ROS 2 Rolling y configurar VS Code.
-2. Abre la carpeta `curso_ros2` en VS Code **desde una terminal con ROS activado** (`source /opt/ros/rolling/setup.bash && code .`). Usa `Ctrl+Shift+V` para ver la documentación con los diagramas renderizados.
+1. Sigue el [módulo 0](docs/00_preparacion/README.md) para instalar ROS 2 Lyrical y configurar VS Code.
+2. Abre la carpeta `curso_ros2` en VS Code **desde una terminal con ROS activado** (`source /opt/ros/lyrical/setup.bash && code .`). Usa `Ctrl+Shift+V` para ver la documentación con los diagramas renderizados.
 3. Recorre los módulos en orden dentro de cada fase. Cada página tiene barras de navegación arriba y abajo.
 4. En cada módulo, lee el problema y la solución, ejecuta el ejemplo guiado en los dos lenguajes, inspecciona el sistema con las herramientas y haz los ejercicios **antes** de consultar las soluciones.
 5. Al final de cada fase hay un **proyecto** que integra lo aprendido.
@@ -104,7 +106,7 @@ Todos los comandos del curso se ejecutan desde `curso_ros2/ros2_ws`, salvo que s
 
 ```bash
 cd curso_ros2/ros2_ws
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 source install/setup.bash
@@ -191,7 +193,7 @@ Todos los diagramas del curso usan la misma convención de colores:
 | Topic | 🟩 Verde `#2e7d32` | `/chatter`, `/scan` |
 | Servicio | 🟧 Naranja `#ef6c00` | `/spawn`, `/add_two_ints` |
 | Acción | 🟪 Morado `#6a1b9a` | `/navigate_to_pose` |
-| Parámetros, archivos de configuración, capas del entorno | ⬜ Gris azulado `#546e7a` | `params.yaml`, `/opt/ros/rolling` |
+| Parámetros, archivos de configuración, capas del entorno | ⬜ Gris azulado `#546e7a` | `params.yaml`, `/opt/ros/lyrical` |
 | Frame de TF | 🟨 Amarillo `#f9a825` | `map`, `base_link` |
 | Herramienta | Turquesa `#00838f` | `colcon`, `rosdep`, RViz, VS Code |
 | Hardware, simulador o sistema externo | 🟫 Marrón `#6d4c41` | sensor, Gazebo, microcontrolador |
@@ -241,14 +243,11 @@ curso_ros2/
 │   ├── chuleta_comandos.md
 │   └── capturas_pendientes.md
 ├── ros2_ws/                   ← workspace de ROS 2 (colcon)
-│   ├── fase3.repos            ← repositorios y ramas de Nav2, slam_toolbox y EasyNav (vcstool)
-│   ├── fase3_exacto.repos     ← los mismos repositorios, fijados en los commits probados
 │   └── src/
 │       ├── curso_interfaces/  ← .msg/.srv/.action comunes (fase 1)
 │       ├── curso_robot_description/ ← robot diferencial del curso (xacro), fases 2 y 3
 │       ├── curso_robot_gazebo/      ← mundo de Gazebo y puente ROS 2, fases 2 y 3
 │       ├── curso_navigation/        ← mapa y configuración de SLAM, Nav2 y EasyNav (fase 3)
-│       ├── externos/          ← Nav2, slam_toolbox, EasyNav y rqt_controller_manager desde el código
 │       ├── m0_0_hello_py/     ← un paquete por módulo y lenguaje
 │       ├── m0_0_hello_cpp/
 │       ├── ...
@@ -273,20 +272,20 @@ curso_ros2/
 
 | Tema | Enlace |
 |---|---|
-| Documentación de ROS 2 Rolling | <https://docs.ros.org/en/rolling/> |
-| Primeros pasos (ruta de aprendizaje oficial) | <https://docs.ros.org/en/rolling/First-Steps.html> |
-| Marco de ROS 2: conceptos y tutoriales | <https://docs.ros.org/en/rolling/ROS-Framework.html> |
-| Herramientas de desarrollo | <https://docs.ros.org/en/rolling/Developer-Tools.html> |
-| rosdep | <https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html> |
+| Documentación de ROS 2 Lyrical | <https://docs.ros.org/en/lyrical/> |
+| Primeros pasos (ruta de aprendizaje oficial) | <https://docs.ros.org/en/lyrical/First-Steps.html> |
+| Marco de ROS 2: conceptos y tutoriales | <https://docs.ros.org/en/lyrical/ROS-Framework.html> |
+| Herramientas de desarrollo | <https://docs.ros.org/en/lyrical/Developer-Tools.html> |
+| rosdep | <https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html> |
 | Índice de paquetes | <https://index.ros.org/> |
 | Artículos de diseño | <https://design.ros2.org/> |
 | Gazebo | <https://gazebosim.org/docs> |
-| Nav2 (documentación de Rolling) | <https://docs.nav2.org/rolling/> |
+| Nav2 (documentación de Lyrical) | <https://docs.nav2.org/lyrical/> |
 | EasyNav | <https://easynavigation.github.io/> · <https://github.com/EasyNavigation> |
-| ros2_control | <https://control.ros.org/rolling/> |
+| ros2_control | <https://control.ros.org/lyrical/> |
 | MoveIt 2 | <https://moveit.picknik.ai/main/> |
 | micro-ROS | <https://micro.ros.org/> |
 | REP (estándares de ROS) | <https://reps.openrobotics.org/> |
 | Mermaid (sintaxis de diagramas) | <https://mermaid.js.org/> |
 
-> **Nota sobre la documentación oficial.** La documentación de Rolling se reorganizó: las antiguas páginas `Tutorials.html` y `Concepts.html` ya no existen en el código fuente de la documentación (rama `rolling` de `ros2/ros2_documentation`). Sus contenidos están ahora en *First Steps*, *ROS Framework* y *Developer Tools*, y el curso enlaza siempre a las rutas nuevas. Los REP se publican ahora en `reps.openrobotics.org`.
+> **Nota sobre la documentación oficial.** La documentación oficial de ROS 2 se reorganizó: las antiguas páginas `Tutorials.html` y `Concepts.html` ya no existen en el código fuente de la documentación (rama `lyrical` de `ros2/ros2_documentation`). Sus contenidos están ahora en *First Steps*, *ROS Framework* y *Developer Tools*, y el curso enlaza siempre a las rutas nuevas. Los REP se publican ahora en `reps.openrobotics.org`.

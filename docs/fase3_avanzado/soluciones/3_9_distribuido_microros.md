@@ -73,13 +73,13 @@ Resultados reales (5 s por prueba):
 | `ROS_AUTOMATIC_DISCOVERY_RANGE=OFF` | No | No descubre a nadie, ni en la misma máquina |
 | `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` | Sí | El `talker` está en la misma máquina |
 
-Con `LOCALHOST`, un `talker` de **otra** máquina no se vería; para un robot concreto se añadiría su IP en `ROS_STATIC_PEERS`. En la tabla completa de combinaciones de la [guía de descubrimiento](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Improved-Dynamic-Discovery.html) se ve que las dos partes deben estar de acuerdo.
+Con `LOCALHOST`, un `talker` de **otra** máquina no se vería; para un robot concreto se añadiría su IP en `ROS_STATIC_PEERS`. En la tabla completa de combinaciones de la [guía de descubrimiento](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Improved-Dynamic-Discovery.html) se ve que las dos partes deben estar de acuerdo.
 
 ## Ejercicio 2
 
 **Cambiar a Zenoh.**
 
-En el equipo propio, tras `rosdep install --from-paths src --ignore-src -r -y` (que instala `ros-rolling-rmw-zenoh-cpp`, declarado en `m3_9_distributed_py` y `m3_9_distributed_cpp`):
+En el equipo propio, tras `rosdep install --from-paths src --ignore-src -r -y` (que instala `ros-lyrical-rmw-zenoh-cpp`, declarado en `m3_9_distributed_py` y `m3_9_distributed_cpp`):
 
 ```bash
 # Terminal 1: el router
@@ -91,7 +91,7 @@ ros2 run demo_nodes_cpp talker
 ros2 run demo_nodes_cpp listener
 ```
 
-La prueba se hizo primero en un contenedor de la imagen oficial `ros:rolling` (Ubuntu 26.04.1), actualizada con `apt-get dist-upgrade` e instalando `ros-rolling-rmw-zenoh-cpp` (versión 0.14.2) y `ros-rolling-demo-nodes-cpp`, y se repitió en el equipo de referencia con el paquete instalado por rosdep: mismos avisos sin router y los mismos mensajes con él. Lo único que cambia es la dirección que anuncia el router (la IP del contenedor o la de tu red). Salida real del contenedor:
+La prueba se hizo primero en un contenedor de la imagen oficial `ros:lyrical` (Ubuntu 26.04.1), actualizada con `apt-get dist-upgrade` e instalando `ros-lyrical-rmw-zenoh-cpp` (versión 0.14.2) y `ros-lyrical-demo-nodes-cpp`, y se repitió en el equipo de referencia con el paquete instalado por rosdep: mismos avisos sin router y los mismos mensajes con él. Lo único que cambia es la dirección que anuncia el router (la IP del contenedor o la de tu red). Salida real del contenedor:
 
 **Sin router** (talker y listener arrancados, ningún mensaje recibido):
 
@@ -121,16 +121,16 @@ Conclusiones:
 - Todos los procesos del sistema deben usar Zenoh: un nodo con Cyclone DDS no ve a uno con Zenoh. Para la simulación de dos robots, eso incluye los puentes `ros_gz_bridge` y `robot_state_publisher` (exporta `RMW_IMPLEMENTATION` antes del `ros2 launch`).
 - `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS` no se aplican a Zenoh; para conectar varias máquinas se configura el router ([rmw_zenoh](https://github.com/ros2/rmw_zenoh)).
 
-> **Imagen Docker antigua:** sin `apt-get dist-upgrade`, instalar solo `ros-rolling-rmw-zenoh-cpp` y `ros-rolling-demo-nodes-cpp` en la imagen `ros:rolling` falló con `symbol lookup error: ... undefined symbol: _ZN12class_loader4impl18closeLibraryHandle...`: los paquetes nuevos necesitaban un `class_loader` más reciente que el de la imagen. En Rolling, actualiza siempre todo el sistema antes de instalar paquetes sueltos.
+> **Imagen Docker antigua:** sin `apt-get dist-upgrade`, instalar solo `ros-lyrical-rmw-zenoh-cpp` y `ros-lyrical-demo-nodes-cpp` en la imagen `ros:lyrical` falló con `symbol lookup error: ... undefined symbol: _ZN12class_loader4impl18closeLibraryHandle...`: los paquetes nuevos necesitaban un `class_loader` más reciente que el de la imagen. En Lyrical, actualiza siempre todo el sistema antes de instalar paquetes sueltos.
 
 ## Ejercicio 3
 
 **Una IMU en un microcontrolador.**
 
-**El agente.** Con la imagen Docker oficial (el agente no está en apt para Rolling):
+**El agente.** Con la imagen Docker oficial (el agente no está en apt para Lyrical):
 
 ```bash
-docker run -it --rm --net=host microros/micro-ros-agent:rolling udp4 --port 8888 -v6
+docker run -it --rm --net=host microros/micro-ros-agent:lyrical udp4 --port 8888 -v6
 ```
 
 `--net=host` es necesario por dos motivos: la placa envía UDP al puerto 8888 **del PC**, y el lado ROS 2 del agente debe descubrir por DDS a los nodos del PC. Salida real al arrancar (sin placa conectada, el agente queda a la espera):
@@ -212,7 +212,7 @@ Node namespace: /
 
 Para ver la orientación girar: `ros2 topic echo /mcu/imu --qos-reliability best_effort --field orientation`.
 
-**Limpieza.** La imagen del agente ocupa unos 900 MB. Si no la vas a usar, bórrala con `docker rmi microros/micro-ros-agent:rolling`.
+**Limpieza.** La imagen del agente ocupa unos 900 MB. Si no la vas a usar, bórrala con `docker rmi microros/micro-ros-agent:lyrical`.
 
 ## Ejercicio 4
 
@@ -229,7 +229,7 @@ No hay una solución única. Un plan de trabajo:
 ## Para saber más
 
 - [Referencias del módulo «3.9 Sistemas distribuidos y micro-ROS»](../3_9_distribuido_microros.md#8-para-saber-más)
-- [About Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html)
-- [Improved Dynamic Discovery: `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)
+- [About Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html)
+- [Improved Dynamic Discovery: `ROS_AUTOMATIC_DISCOVERY_RANGE` y `ROS_STATIC_PEERS`](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Improved-Dynamic-Discovery.html)
 
 [⬅ Volver al módulo 3.9](../3_9_distribuido_microros.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

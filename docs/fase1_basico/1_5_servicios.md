@@ -24,7 +24,7 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar el modelo petición/respuesta de un [servicio](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html) y en qué se diferencia de un topic.
+- Explicar el modelo petición/respuesta de un [servicio](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html) y en qué se diferencia de un topic.
 - Escribir un servidor y un cliente de servicio en Python y en C++ con una interfaz propia (`.srv`).
 - Llamar a un servicio de forma **asíncrona** (future + `spin_until_future_complete` o callback de finalización) y explicar por qué una llamada síncrona dentro de un callback bloquea el nodo.
 - Inspeccionar y llamar a servicios desde la terminal con `ros2 service`.
@@ -108,7 +108,7 @@ flowchart LR
 | Comportamiento | Bloquea el hilo hasta que llega la respuesta | Vuelve **inmediatamente** con un *future* («resultado que llegará») |
 | ¿Quién recibe la respuesta? | El executor, en **otro** hilo que debe estar libre | El executor, cuando se hace `spin` |
 
-La respuesta siempre la recibe el **executor** del nodo cliente. De ahí sale la regla de oro: **nunca esperes una respuesta dentro de un callback** con el executor de un solo hilo. El callback ocupa el único hilo, el executor no puede procesar la respuesta y el nodo se queda bloqueado para siempre (*deadlock*), sin error ni aviso. La [guía oficial sobre llamadas síncronas y asíncronas](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html) desaconseja `call()` por este motivo.
+La respuesta siempre la recibe el **executor** del nodo cliente. De ahí sale la regla de oro: **nunca esperes una respuesta dentro de un callback** con el executor de un solo hilo. El callback ocupa el único hilo, el executor no puede procesar la respuesta y el nodo se queda bloqueado para siempre (*deadlock*), sin error ni aviso. La [guía oficial sobre llamadas síncronas y asíncronas](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html) desaconseja `call()` por este motivo.
 
 ```mermaid
 sequenceDiagram
@@ -281,7 +281,7 @@ Si lanzas el cliente sin servidor, espera avisando cada segundo y se rinde a los
 [ERROR] [...] [waypoint_client]: El servicio /get_waypoint no está disponible
 ```
 
-> **Nota de API (Rolling).** En rclpy de Rolling el logger ya **no tiene** el método `warn()`: `self.get_logger().warn(...)` lanza `AttributeError: 'RcutilsLogger' object has no attribute 'warn'`. Usa `warning()`. Muchos tutoriales antiguos usan `warn()`.
+> **Nota de API (Lyrical).** En rclpy de Lyrical el logger ya **no tiene** el método `warn()`: `self.get_logger().warn(...)` lanza `AttributeError: 'RcutilsLogger' object has no attribute 'warn'`. Usa `warning()`. Muchos tutoriales antiguos usan `warn()`.
 
 ### 3.2 C++
 
@@ -453,7 +453,7 @@ response:
 curso_interfaces.srv.GetWaypoint_Response(found=True, position=geometry_msgs.msg.Point(x=5.0, y=0.0, z=0.0), message='door está en (5.00, 0.00)')
 ```
 
-**Ver las peticiones que pasan** (como `ros2 topic echo`, pero para servicios). Requiere que el servidor o el cliente tengan activada la [introspección de servicios](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html), que por defecto está desactivada:
+**Ver las peticiones que pasan** (como `ros2 topic echo`, pero para servicios). Requiere que el servidor o el cliente tengan activada la [introspección de servicios](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html), que por defecto está desactivada:
 
 ```bash
 ros2 service echo /get_waypoint
@@ -475,7 +475,7 @@ ros2 service echo /get_waypoint
 | C++: `Node '/x' has already been added to an executor` | `spin_until_future_complete` dentro de un callback: el nodo ya está en el executor de `spin` | Callback de respuesta en `async_send_request(req, callback)` |
 | El cliente recibe una respuesta vacía (`found=False`, `message=''`) | Python: el callback no hace `return response` | Devuelve siempre la respuesta |
 | `TypeError: 'method' object does not support the context manager protocol` al crear el nodo | Has llamado `handle` a un método del nodo y sobrescribe el atributo interno `Node.handle` | Usa otro nombre (`handle_request`); evita también `context`, `executor`, `clock`… |
-| `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | `warn()` ya no existe en rclpy de Rolling | Usa `get_logger().warning(...)` |
+| `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | `warn()` ya no existe en rclpy de Lyrical | Usa `get_logger().warning(...)` |
 | Las peticiones se atienden con mucho retraso | El callback del servidor hace un trabajo largo y bloquea el nodo | Mantén los callbacks cortos; para tareas largas usa una acción ([1.6](1_6_acciones.md)) |
 | `waypoint_client --ros-args ...` toma `--ros-args` como nombre | Se leyó `sys.argv` / `argv` sin filtrar | `remove_ros_args` / `rclcpp::remove_ros_arguments` |
 
@@ -497,7 +497,7 @@ Mira el tipo con `ros2 interface show example_interfaces/srv/AddTwoInts` (campos
 
 <details><summary>Pista</summary>
 
-`ros2 service list -t` muestra los servicios con su tipo. En Rolling los tipos de turtlesim están en el paquete `turtlesim_msgs`. Para ver los campos de la petición: `ros2 interface show <tipo>`.
+`ros2 service list -t` muestra los servicios con su tipo. En Lyrical los tipos de turtlesim están en el paquete `turtlesim_msgs`. Para ver los campos de la petición: `ros2 interface show <tipo>`.
 
 </details>
 
@@ -525,12 +525,12 @@ Relee la [sección 2.2](#22-llamada-síncrona-frente-a-asíncrona). La versión 
 
 ## 8. Para saber más
 
-- [Servicios (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html)
-- [Entender los servicios con la CLI (turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html)
-- [Servicio y cliente en Python](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html)
-- [Servicio y cliente en C++](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html)
-- [Clientes síncronos frente a asíncronos](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html)
-- [Executors](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [Servicios (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html)
+- [Entender los servicios con la CLI (turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Understanding-ROS2-Services/Understanding-ROS2-Services.html)
+- [Servicio y cliente en Python](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html)
+- [Servicio y cliente en C++](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html)
+- [Clientes síncronos frente a asíncronos](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html)
+- [Executors](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
 - [`example_interfaces` en el índice de paquetes](https://index.ros.org/p/example_interfaces/)
 - [`std_srvs` en el índice de paquetes](https://index.ros.org/p/std_srvs/)
 

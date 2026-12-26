@@ -15,7 +15,7 @@ find_package(soluciones_interfaces REQUIRED)
 
 # --- Ejecutables ------------------------------------------------------------
 # Se enlaza con los targets exportados (${paquete}_TARGETS): es la forma
-# moderna; ament_target_dependencies está obsoleto en Rolling.
+# moderna; ament_target_dependencies está obsoleto en Lyrical.
 add_executable(battery_monitor src/battery_monitor.cpp)
 target_compile_features(battery_monitor PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(battery_monitor ${rclcpp_TARGETS} ${soluciones_interfaces_TARGETS})

@@ -10,7 +10,7 @@ CURSO=$(cd "$TOOLS/../.." && pwd)
 CAPS=${CAPTURAS_TMP:-${XDG_RUNTIME_DIR:-/tmp}/curso_capturas}
 WS=$CURSO/ros2_ws
 set +u +m
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 source $WS/install/setup.bash
 export GZ_PARTITION=curso_capturas ROS_DOMAIN_ID=${CAPTURAS_DOMAIN_ID:-46} QT_QPA_PLATFORM=xcb XDG_CONFIG_HOME=$CAPS/config RCUTILS_COLORIZED_OUTPUT=0
 mkdir -p $CAPS/config $CAPS/logs $CAPS/raw

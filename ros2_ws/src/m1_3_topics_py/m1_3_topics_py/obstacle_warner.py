@@ -22,7 +22,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Publicador y suscriptor en Python:
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html
 """  # noqa: E501
 
 import rclpy
@@ -61,7 +61,7 @@ class ObstacleWarner(Node):
             # warning() aparece en amarillo en la terminal y se puede filtrar
             # por nivel en rqt_console.
             # ERROR TÍPICO: copiar get_logger().warn(...) de tutoriales
-            # antiguos. En el rclpy de Rolling el método se llama warning();
+            # antiguos. En el rclpy de Lyrical el método se llama warning();
             # warn() ya no existe y lanza AttributeError al ejecutarse.
             self.get_logger().warning(f'¡Obstáculo cerca! {msg.range:.2f} m')
 

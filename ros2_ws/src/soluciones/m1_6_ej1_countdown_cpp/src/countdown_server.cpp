@@ -14,7 +14,7 @@
 //   ros2 run m1_6_ej1_countdown_cpp countdown_server
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
 
 #include <chrono>
 #include <memory>

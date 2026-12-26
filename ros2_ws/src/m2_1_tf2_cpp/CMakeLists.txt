@@ -16,7 +16,7 @@ find_package(geometry_msgs REQUIRED)
 
 # Cada paquete exporta sus objetivos en <paquete>_TARGETS. Enlazar con ellos
 # aporta cabeceras, bibliotecas y flags. (ament_target_dependencies está
-# obsoleto en Rolling: no lo uses.)
+# obsoleto en Lyrical: no lo uses.)
 add_executable(frame_broadcaster src/frame_broadcaster.cpp)
 target_compile_features(frame_broadcaster PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(frame_broadcaster

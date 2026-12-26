@@ -3,7 +3,7 @@ Tests unitarios de la lógica del filtro de seguridad (pytest).
 
 Son rápidos (milisegundos) y no necesitan ROS: prueban funciones puras con
 datos inventados. Por eso puede haber muchos.
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 import math

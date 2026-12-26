@@ -27,8 +27,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Leer un bag desde Python: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-Python.html
-- Grabar y reproducir: https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html
+- Leer un bag desde Python: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-Python.html
+- Grabar y reproducir: https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import argparse
@@ -84,7 +84,7 @@ def main(args: list[str] | None = None) -> int:
     while reader.has_next():
         # read_next_ext() -> (topic, datos_serializados, t_recepción, t_publicación),
         # con los tiempos en nanosegundos.
-        # ERROR TÍPICO: usar read_next(), de tutoriales antiguos. En Rolling
+        # ERROR TÍPICO: usar read_next(), de tutoriales antiguos. En Lyrical
         # está obsoleto y avisa con un DeprecationWarning.
         _topic, data, recv_ns, _send_ns = reader.read_next_ext()
         msg = deserialize_message(data, Range)

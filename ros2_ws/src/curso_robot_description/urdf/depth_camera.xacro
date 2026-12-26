@@ -53,7 +53,7 @@
              deja de ir en tiempo real y todo el sistema (TF, odometría) se
              ralentiza con ella. -->
         <!-- frame_id: depth_camera_link (X hacia delante), NO el óptico.
-             Gazebo Rotary calcula la nube de puntos (points) con la convención
+             Gazebo Jetty calcula la nube de puntos (points) con la convención
              del link (X delante, Z arriba) aunque se le dé el frame óptico: con
              depth_camera_optical_link, RViz la dibujaría girada 90°. Lo hemos
              comprobado midiendo la nube: el suelo sale en z = -0.16 m, la altura

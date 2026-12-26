@@ -15,7 +15,7 @@ Uso::
     ros2 launch m2_7_ej3_image_flipper_cpp flip_chain.launch.py intra_process:=false
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Launching-composable-nodes.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Launching-composable-nodes.html
 """
 
 from launch import LaunchDescription

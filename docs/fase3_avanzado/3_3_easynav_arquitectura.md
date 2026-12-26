@@ -64,8 +64,8 @@ flowchart LR
 
 EasyNav (Easy Navigation, del Intelligent Robotics Lab de la URJC) parte de otra idea: **todos los módulos viven en el mismo proceso y solo se comunican a través de una estructura de datos compartida**, el `NavState`, que funciona como una pizarra (*blackboard*). Cada módulo lee de la pizarra lo que necesita y escribe en ella lo que produce. Ninguno conoce a los demás.
 
-- **`system_main`** es el único ejecutable. Crea el **`SystemNode`** y, dentro de él, seis nodos de ROS 2 gestionados ([lifecycle](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)): `sensors_node`, `maps_manager_node`, `localizer_node`, `planner_node`, `controller_node` y `recovery_node`. El `SystemNode` los configura, los activa y los ejecuta en orden.
-- **Cada nodo carga un plugin** con [pluginlib](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html), elegido por parámetro: el `CostmapMapsManager` o el `NavMapMapsManager`, el `AMCLLocalizer`, el `CostmapPlanner`, el `RegulatedPurePursuitController`… El módulo 3.4 trata los plugins en detalle.
+- **`system_main`** es el único ejecutable. Crea el **`SystemNode`** y, dentro de él, seis nodos de ROS 2 gestionados ([lifecycle](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)): `sensors_node`, `maps_manager_node`, `localizer_node`, `planner_node`, `controller_node` y `recovery_node`. El `SystemNode` los configura, los activa y los ejecuta en orden.
+- **Cada nodo carga un plugin** con [pluginlib](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html), elegido por parámetro: el `CostmapMapsManager` o el `NavMapMapsManager`, el `AMCLLocalizer`, el `CostmapPlanner`, el `RegulatedPurePursuitController`… El módulo 3.4 trata los plugins en detalle.
 - **El [NavState](https://easynavigation.github.io/latest/developer_guide/blackboard.html)** es un mapa clave → valor de tipos arbitrarios (`"robot_pose"` es un `nav_msgs/msg/Odometry`, `"map"` un `Costmap2D`, `"path"` un `nav_msgs/msg/Path`…). Como todo está en el mismo proceso, leerlo no copia mensajes ni atraviesa DDS.
 - **Hacia fuera**, EasyNav sí usa ROS 2: se suscribe a los sensores (`/scan`), publica `/cmd_vel`, recibe órdenes por `/easynav_control` y publica para depurar el mapa, la ruta y las partículas.
 
@@ -93,7 +93,7 @@ flowchart TB
 
 La consecuencia es que un módulo nuevo **solo tiene que ponerse de acuerdo en las claves** que lee y escribe. Un planificador lee `goals`, `robot_pose` y `map` y escribe `path`; si lo cambias por otro que escriba `path`, el controlador no se entera. Y como un ciclo completo ocurre en un solo hilo de un solo proceso, se puede medir y reproducir paso a paso.
 
-> **Nota de Rolling:** en Ubuntu 26.04 no hay paquetes binarios de EasyNav para Rolling (tampoco de Nav2; ver el [módulo 3.1](3_1_slam_localizacion.md)). El curso lo compila desde el código fuente: [fase3.repos](../../ros2_ws/fase3.repos) descarga en `ros2_ws/src/externos`, todos en la rama `rolling`, los repositorios [EasyNavigation](https://github.com/EasyNavigation/EasyNavigation) (núcleo, `easynav_system`, herramientas), [easynav_plugins](https://github.com/EasyNavigation/easynav_plugins), [NavMap](https://github.com/EasyNavigation/NavMap), [easynav_playgrounds](https://github.com/EasyNavigation/easynav_playgrounds), [easynav_nav2_bridge](https://github.com/EasyNavigation/easynav_nav2_bridge) y yaets (trazas de tiempos). Sus dependencias se instalan, como siempre, con `rosdep install --from-paths src --ignore-src -r -y`. De los PlayGrounds solo se compila el del Kobuki, que es el que usa este módulo.
+> **Instalación:** EasyNav tiene paquetes binarios para Lyrical: el metapaquete `easynav` (núcleo, `easynav_system` y plugins), [NavMap](https://github.com/EasyNavigation/NavMap), el PlayGround del Kobuki (`easynav_playground_kobuki`), las herramientas de línea de comandos (`easynav_tools`) y el puente con Nav2 (`easynav_nav2_bridge`). Los paquetes de este módulo los declaran en su `package.xml`, así que `rosdep install --from-paths src --ignore-src -r -y` los instala con apt. El código de todos ellos está en la organización [EasyNavigation](https://github.com/EasyNavigation) de GitHub, rama `lyrical`.
 
 ### 2.2 Dos ciclos: tiempo real y no tiempo real
 
@@ -124,7 +124,7 @@ sequenceDiagram
     end
 ```
 
-> **Nota de Rolling:** un usuario normal de Linux no puede usar `SCHED_FIFO`. Sin permisos, EasyNav **arranca igualmente** con prioridad normal y lo dice al empezar:
+> **Nota de Lyrical:** un usuario normal de Linux no puede usar `SCHED_FIFO`. Sin permisos, EasyNav **arranca igualmente** con prioridad normal y lo dice al empezar:
 >
 > ```text
 > [system_main-5] [WARN]  [system_node]: Failed to set Real Time (SCHED_FIFO priority 80: Operation not permitted (check RLIMIT_RTPRIO, e.g. 'ulimit -r')). Running with normal priority.
@@ -199,7 +199,7 @@ Hay otras dos formas de mandar un objetivo:
 - **`/goal_pose`** (`geometry_msgs/msg/PoseStamped`): lo que publica la herramienta *2D Goal Pose* de RViz. EasyNav lo trata como un objetivo de un cliente interno (`easynav_system_initpose`).
 - **La acción `navigate_to_pose`** de Nav2, con el puente [`easynav_nav2_bridge`](https://github.com/EasyNavigation/easynav_nav2_bridge): un nodo que ofrece el servidor de `nav2_msgs/action/NavigateToPose` y lo traduce a `/easynav_control`. Así, cualquier herramienta escrita para Nav2 puede mandar objetivos a EasyNav. El [módulo 3.5](3_5_comparativa_nav2_easynav.md) lo usa para comparar los dos stacks con el mismo cliente.
 
-> **Nota de Rolling:** en la rama `rolling` de EasyNav, el `GoalManager` todavía no rellena dos campos del FEEDBACK: `distance_covered` y `estimated_time_remaining` llegan siempre a 0 (están marcados como *ToDo* en `GoalManager.cpp`). `distance_to_goal` es la distancia en línea recta hasta el objetivo, no la que falta por la ruta. Los clientes del curso calculan la distancia recorrida sumando los desplazamientos entre dos FEEDBACK seguidos.
+> **Nota de Lyrical:** en EasyNav 0.5.2, el `GoalManager` todavía no rellena dos campos del FEEDBACK: `distance_covered` y `estimated_time_remaining` llegan siempre a 0 (están marcados como *ToDo* en `GoalManager.cpp`). `distance_to_goal` es la distancia en línea recta hasta el objetivo, no la que falta por la ruta. Los clientes del curso calculan la distancia recorrida sumando los desplazamientos entre dos FEEDBACK seguidos.
 
 ### 2.5 EasyNav frente a Nav2
 
@@ -611,7 +611,7 @@ Goal finished with status: SUCCEEDED
 
 ![RViz con EasyNav navegando curso_robot hacia la sala este](assets/3_3_rviz_easynav.png)
 
-> **Nota de Rolling:** `ros2 easynav twist` escucha `cmd_vel` como `Twist` y `cmd_vel_stamped` como `TwistStamped`. Como el curso remapea `cmd_vel_stamped` a `/cmd_vel` (sección 2.6), la herramienta no ve nada y avisa de una QoS incompatible en `cmd_vel` (el tipo no coincide). Para ver los mandos, usa `ros2 topic echo /cmd_vel` o la clave `cmd_vel` de `ros2 easynav nav_state`.
+> **Nota de Lyrical:** `ros2 easynav twist` escucha `cmd_vel` como `Twist` y `cmd_vel_stamped` como `TwistStamped`. Como el curso remapea `cmd_vel_stamped` a `/cmd_vel` (sección 2.6), la herramienta no ve nada y avisa de una QoS incompatible en `cmd_vel` (el tipo no coincide). Para ver los mandos, usa `ros2 topic echo /cmd_vel` o la clave `cmd_vel` de `ros2 easynav nav_state`.
 
 ## 5. Errores frecuentes
 
@@ -624,8 +624,9 @@ Goal finished with status: SUCCEEDED
 | `std::bad_weak_ptr` al arrancar el cliente C++ | `shared_from_this()` en el constructor del nodo | Crear el `GoalManagerClient` después, en el primer ciclo de un timer |
 | El robot no se mueve aunque EasyNav acepta el objetivo | EasyNav publica `Twist` y el robot espera `TwistStamped` (o al revés) | `controller_node.use_cmd_vel_stamped: true` y remapear `cmd_vel_stamped` a `cmd_vel` |
 | Las TF parecen «del futuro» y AMCL no arranca | Algún nodo de EasyNav sin `use_sim_time: true` | Ponerlo en **todos** los bloques del YAML (cada nodo lee sus parámetros) |
-| `distance_covered` y `estimated_time_remaining` siempre a 0 | No están implementados en la rama `rolling` | Calcularlos en el cliente (como el ejemplo) |
+| `distance_covered` y `estimated_time_remaining` siempre a 0 | No están implementados en EasyNav 0.5.2 | Calcularlos en el cliente (como el ejemplo) |
 | `Goals frame is not 'map'` en el log del planificador | El objetivo se mandó en otro frame (`odom`, `base_link`) | Mandar los objetivos en `map` |
+| Con el PlayGround del Kobuki no se abre la ventana de Gazebo y el launch dice `FileNotFoundError: … libexec/gz/sim/gz-sim-gui-client` | `easynav_playground_kobuki_worlds` 0.5.1 busca la GUI de Gazebo en la ruta de Gazebo Rotary; en Lyrical, Gazebo Jetty la instala en `libexec/gz/sim10/` | Lanzar el PlayGround con `gui:=false` y abrir la ventana aparte con `gz sim -g`, que se conecta al servidor ya en marcha |
 
 ## 6. Ejercicios
 
@@ -635,7 +636,7 @@ Las soluciones están en [soluciones/3_3_easynav_arquitectura.md](soluciones/3_3
 
 <details><summary>Pista</summary>
 
-El launch es `easynav_costmap_rpp.launch.yaml` del paquete `easynav_playground_kobuki` y admite `gui:=false rviz:=false`. Sus parámetros están en `params/costmap.rpp.params.yaml` del mismo paquete (`ros2 pkg prefix easynav_playground_kobuki`).
+El launch es `easynav_costmap_rpp.launch.yaml` del paquete `easynav_playground_kobuki` y admite `gui:=false rviz:=false`. En Lyrical, la ventana de Gazebo se abre aparte con `gz sim -g` (lo explica la tabla de errores). Sus parámetros están en `params/costmap.rpp.params.yaml` del mismo paquete (`ros2 pkg prefix easynav_playground_kobuki`).
 
 </details>
 
@@ -693,7 +694,7 @@ Mira la tabla de la sección 2.3 y compara el NavState antes de mandar el objeti
 - [PlayGround del Kobuki](https://easynavigation.github.io/latest/playgrounds/kobuki.html)
 - [Navegar con la pila costmap](https://easynavigation.github.io/latest/howtos/costmap_navigating.html)
 - [Código de EasyNav](https://github.com/EasyNavigation/EasyNavigation) y [puente con Nav2](https://github.com/EasyNavigation/easynav_nav2_bridge)
-- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
-- [Documentación de Nav2](https://docs.nav2.org/rolling/)
+- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Documentación de Nav2](https://docs.nav2.org/lyrical/)
 
 [⬅ Anterior](3_2_nav2.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_4_easynav_plugins_mapas.md)

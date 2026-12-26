@@ -15,7 +15,7 @@
 //   ros2 run m1_2_ej1_heartbeat_cpp heartbeat
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html
 
 #include <chrono>
 #include <memory>

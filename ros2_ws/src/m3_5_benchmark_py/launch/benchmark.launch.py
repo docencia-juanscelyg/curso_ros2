@@ -29,7 +29,7 @@ Uso::
     ros2 run m3_5_benchmark_py analyze_benchmark bench_nav2_py bench_easynav_py --plot cmp.png
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html
 """
 
 from launch import LaunchDescription
@@ -63,7 +63,7 @@ def generate_launch_description() -> LaunchDescription:
 
     # GroupAction (con ámbito propio) alrededor de cada include: así sus argumentos
     # (rviz, gui...) no pisan los de este launch (ERROR TÍPICO de la fase 2).
-    # EqualsSubstitution en vez de LaunchConfigurationEquals, obsoleto en Rolling.
+    # EqualsSubstitution en vez de LaunchConfigurationEquals, obsoleto en Lyrical.
     nav2 = GroupAction(
         [IncludeLaunchDescription(
             PathJoinSubstitution([nav_launch, 'nav2.launch.py']), launch_arguments=common)],
@@ -92,7 +92,7 @@ def generate_launch_description() -> LaunchDescription:
 
     # ros2 bag record como proceso: --use-sim-time estampa los mensajes con el
     # reloj de Gazebo, y -o fija la carpeta (bench_<stack>_<language> por defecto).
-    # ERROR TÍPICO: olvidar --topics (obligatorio en Rolling para elegir topics).
+    # ERROR TÍPICO: olvidar --topics (obligatorio en Lyrical para elegir topics).
     record_cmd: list[SomeSubstitutionsType] = [
         'ros2', 'bag', 'record', '--use-sim-time', '-o', LaunchConfiguration('bag'), '--topics']
     record = ExecuteProcess(

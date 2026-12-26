@@ -18,7 +18,7 @@ Uso::
     ros2 launch curso_robot_description display.launch.py joint_states:=none rviz:=false
 
 Documentación:
-    https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
+    https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
 """
 
 from launch import LaunchDescription
@@ -68,7 +68,7 @@ def generate_launch_description() -> LaunchDescription:
         Node(
             package='joint_state_publisher_gui',
             executable='joint_state_publisher_gui',
-            # ERROR TÍPICO: usar LaunchConfigurationEquals, obsoleto en Rolling
+            # ERROR TÍPICO: usar LaunchConfigurationEquals, obsoleto en Lyrical
             # (UserWarning al lanzar); la forma actual es IfCondition + EqualsSubstitution.
             condition=IfCondition(EqualsSubstitution(joint_states, 'gui')),
         ),

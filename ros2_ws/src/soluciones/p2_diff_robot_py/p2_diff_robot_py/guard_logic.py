@@ -9,7 +9,7 @@ Convenios: ángulos en radianes, distancias en metros, el ángulo 0 del láser
 mira hacia delante (REP 103: X adelante, Y a la izquierda).
 
 Documentación oficial:
-  Tests con pytest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+  Tests con pytest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 from dataclasses import dataclass

@@ -35,9 +35,9 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - sensor_msgs/PointCloud2:
-  https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html
+  https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/PointCloud2.html
 - sensor_msgs_py:
-  https://docs.ros.org/en/rolling/p/sensor_msgs_py/
+  https://docs.ros.org/en/lyrical/p/sensor_msgs_py/
 """  # noqa: E501
 
 import numpy as np

@@ -9,7 +9,7 @@ endif()
 
 # --- Dependencias -----------------------------------------------------------
 # Cada find_package debe tener su <depend> en package.xml (rosdep lo instala).
-# nav2_msgs viene de src/externos (Nav2 no tiene binarios de Rolling en Ubuntu 26.04).
+# nav2_msgs viene del paquete binario de Nav2 (ros-lyrical-nav2-msgs).
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_action REQUIRED)
@@ -19,7 +19,7 @@ find_package(nav2_msgs REQUIRED)
 
 # --- Ejecutable -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS):
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(nav_goal_sender src/nav_goal_sender.cpp)
 target_include_directories(nav_goal_sender PRIVATE include)
 target_compile_features(nav_goal_sender PUBLIC c_std_17 cxx_std_20)

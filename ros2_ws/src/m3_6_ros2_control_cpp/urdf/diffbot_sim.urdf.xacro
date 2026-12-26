@@ -11,7 +11,7 @@
   Uso:
     xacro diffbot_sim.urdf.xacro > /tmp/diffbot.urdf
     ros2 launch m3_6_ros2_control_cpp diffbot_sim.launch.py
-  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+  Documentación: https://control.ros.org/lyrical/doc/getting_started/getting_started.html
 -->
 <robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 

@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <!--
   package.xml: manifiesto del paquete (formato 3, REP 149).
-  easynav_core y easynav_common vienen de EasyNav, que en Rolling se compila
-  desde src/externos (ver módulo 3.1): rosdep los encuentra en src/.
+  easynav_core y easynav_common vienen de EasyNav, que en Lyrical tiene
+  binarios: rosdep los instala con apt.
 -->
 <package format="3">
   <name>m3_4_easynav_plugins_cpp</name>

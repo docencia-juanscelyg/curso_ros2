@@ -200,7 +200,7 @@ Otras ideas para ampliar el reto: ignorar los nodos ocultos, cuyo nombre empieza
 ## Para saber más
 
 - [Referencias del módulo «1.2 Nodos y grafo»](../1_2_nodos_grafo.md#8-para-saber-más)
-- [Nodos (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html)
-- [Entender los nodos (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html)
+- [Nodos (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html)
+- [Entender los nodos (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html)
 
 [⬅ Volver al módulo 1.2](../1_2_nodos_grafo.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

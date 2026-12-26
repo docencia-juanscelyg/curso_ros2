@@ -39,7 +39,7 @@ Documentación oficial
 - Nodos gestionados:
   https://design.ros2.org/articles/node_lifecycle.html
 - NavigateToPose en Nav2:
-  https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
+  https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
 """
 
 import math

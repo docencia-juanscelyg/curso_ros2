@@ -102,7 +102,7 @@ data_files=[
 ],
 ```
 
-> **ERROR TÍPICO:** olvidar instalar la carpeta `urdf/`. El launch encuentra el paquete con `FindPackageShare`, pero `xacro` falla porque el archivo solo existe en el código fuente. Busca en la traza la línea `FileNotFoundError: [Errno 2] No such file or directory: '...'`. Con la versión de xacro de Rolling del equipo de referencia (2.1.1), la traza termina además en `AttributeError: module 'xml' has no attribute 'parsers'`: es un fallo del propio xacro al informar del error, no de tu paquete.
+> **ERROR TÍPICO:** olvidar instalar la carpeta `urdf/`. El launch encuentra el paquete con `FindPackageShare`, pero `xacro` falla porque el archivo solo existe en el código fuente. Busca en la traza la línea `FileNotFoundError: [Errno 2] No such file or directory: '...'`. Con la versión de xacro de Lyrical del equipo de referencia (2.1.1), la traza termina además en `AttributeError: module 'xml' has no attribute 'parsers'`: es un fallo del propio xacro al informar del error, no de tu paquete.
 
 Al escribirlo a mano se ve el problema que resuelve el ejercicio 2: las dos ruedas son 20 líneas casi idénticas, y cambiar el radio exige tocar al menos seis números en sitios distintos (dos geometrías por rueda, el `origin` de `base_joint` y el del caster), además de recalcular las inercias.
 
@@ -200,7 +200,7 @@ Node(
 ),
 ```
 
-`IfCondition(EqualsSubstitution(...))` es la forma recomendada en Rolling (la misma que usa el launch común del curso); `LaunchConfigurationEquals` está obsoleto.
+`IfCondition(EqualsSubstitution(...))` es la forma recomendada en Lyrical (la misma que usa el launch común del curso); `LaunchConfigurationEquals` está obsoleto.
 
 ```bash
 ros2 launch m2_2_ej1_simple_robot display.launch.py                                   # URDF + deslizadores
@@ -329,7 +329,7 @@ Otras ampliaciones posibles: una cámara con su `camera_optical_link` (copia el 
 ## Para saber más
 
 - [Referencias del módulo «2.2 URDF y xacro»](../2_2_urdf_xacro.md#8-para-saber-más)
-- [Tutoriales de URDF](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html)
-- [Construir un modelo visual desde cero](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html)
+- [Tutoriales de URDF](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/URDF-Main.html)
+- [Construir un modelo visual desde cero](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html)
 
 [⬅ Volver al módulo 2.2](../2_2_urdf_xacro.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

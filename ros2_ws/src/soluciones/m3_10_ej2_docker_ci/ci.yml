@@ -2,8 +2,8 @@
 #
 # Cópialo en la raíz de TU repositorio como .github/workflows/ci.yml. En cada
 # push y en cada pull request, GitHub Actions:
-#   1. arranca un contenedor Ubuntu 26.04 (resolute), la plataforma de Rolling;
-#   2. instala ROS 2 Rolling con ros-tooling/setup-ros;
+#   1. arranca un contenedor Ubuntu 26.04 (resolute), la plataforma de Lyrical;
+#   2. instala ROS 2 Lyrical con ros-tooling/setup-ros;
 #   3. con ros-tooling/action-ros-ci: rosdep install, colcon build y colcon test
 #      de los paquetes indicados;
 #   4. ejecuta un experimento de latencia corto y guarda el CSV como artefacto.
@@ -25,28 +25,28 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    # Rolling se publica para Ubuntu 26.04 (resolute): el trabajo corre en ese
+    # Lyrical se publica para Ubuntu 26.04 (resolute): el trabajo corre en ese
     # contenedor, no en el Ubuntu del runner de GitHub.
     container:
       image: ubuntu:resolute
     steps:
-      - name: Instalar ROS 2 Rolling
+      - name: Instalar ROS 2 Lyrical
         uses: ros-tooling/setup-ros@0.7.22
         with:
-          required-ros-distributions: rolling
+          required-ros-distributions: lyrical
 
       - name: Compilar y probar con colcon
         id: action_ros_ci
         uses: ros-tooling/action-ros-ci@0.4.8
         with:
-          target-ros2-distro: rolling
+          target-ros2-distro: lyrical
           # Solo los paquetes del experimento (y lo que necesiten).
           package-name: m3_10_performance_cpp m3_10_performance_py
 
       - name: Experimento de latencia corto
         shell: bash
         run: |
-          source /opt/ros/rolling/setup.bash
+          source /opt/ros/lyrical/setup.bash
           source ${{ steps.action_ros_ci.outputs.ros-workspace-directory-name }}/install/setup.bash
           ros2 launch m3_10_performance_cpp latency.launch.py samples:=300 csv_path:=$PWD/rtt_ci.csv
 

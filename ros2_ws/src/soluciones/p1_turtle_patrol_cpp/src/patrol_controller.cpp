@@ -20,8 +20,8 @@
 //
 // Documentación oficial
 //   - Cliente de acciones en C++:
-//     https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
-//   - Parámetros: https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//   - Parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html
 
 #include <chrono>
 #include <cmath>

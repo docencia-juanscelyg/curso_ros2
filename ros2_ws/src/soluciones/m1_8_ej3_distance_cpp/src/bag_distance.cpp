@@ -17,7 +17,7 @@
 //   ros2 run m1_8_ej3_distance_cpp bag_distance turtle_bag
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-CPP.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-CPP.html
 
 #include <cmath>
 #include <cstdint>

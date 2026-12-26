@@ -13,7 +13,7 @@ find_package(rclcpp REQUIRED)
 find_package(nav_msgs REQUIRED)
 
 # Enlazamos con los targets exportados (${paquete}_TARGETS):
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(map_listener src/map_listener.cpp)
 target_compile_features(map_listener PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(map_listener ${rclcpp_TARGETS} ${nav_msgs_TARGETS})

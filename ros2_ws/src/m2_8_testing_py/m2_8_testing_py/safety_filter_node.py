@@ -23,7 +23,7 @@ Cómo compilarlo y ejecutarlo
     ros2 launch m2_8_testing_py safety_sim.launch.py
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Testing.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Testing.html
 """
 
 import math

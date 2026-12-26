@@ -35,7 +35,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - cv_bridge (vision_opencv):
-  https://github.com/ros-perception/vision_opencv/tree/rolling/cv_bridge
+  https://github.com/ros-perception/vision_opencv/tree/lyrical/cv_bridge
 - vision_msgs:
   https://github.com/ros-perception/vision_msgs
 - Umbral de color en OpenCV (fuente del tutorial oficial):

@@ -20,7 +20,7 @@
 //   ros2 run m2_4_ej2_map_listener_cpp map_listener --ros-args -p durability:=volatile
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <algorithm>
 #include <chrono>

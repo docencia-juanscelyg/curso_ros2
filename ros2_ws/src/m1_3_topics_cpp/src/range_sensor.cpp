@@ -18,8 +18,8 @@
 //   ros2 run m1_3_topics_cpp range_sensor
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html
 
 #include <chrono>
 #include <cmath>

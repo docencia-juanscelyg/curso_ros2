@@ -21,7 +21,7 @@
 //   ros2 topic echo --once --qos-durability transient_local /map nav_msgs/msg/OccupancyGrid
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <algorithm>
 #include <cstdint>

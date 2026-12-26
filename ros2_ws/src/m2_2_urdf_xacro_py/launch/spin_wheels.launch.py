@@ -11,7 +11,7 @@ Uso::
     ros2 launch m2_2_urdf_xacro_py spin_wheels.launch.py rviz:=false
 
 Documentación:
-    https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
+    https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
 """
 
 from launch import LaunchDescription

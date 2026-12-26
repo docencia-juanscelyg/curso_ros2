@@ -37,9 +37,9 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Escribir un publicador y un suscriptor en Python:
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html
 - Calidad de servicio:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 import csv

@@ -22,7 +22,7 @@ Uso::
     ros2 service call /patrol_manager/pause std_srvs/srv/SetBool "{data: true}"
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

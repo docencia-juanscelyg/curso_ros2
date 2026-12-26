@@ -15,7 +15,7 @@
 //   ros2 run m1_4_ej2_battery_cpp battery_monitor
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
 
 #include <algorithm>
 #include <chrono>

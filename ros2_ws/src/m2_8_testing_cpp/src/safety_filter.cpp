@@ -2,7 +2,7 @@
 // Ver include/m2_8_testing_cpp/safety_filter.hpp.
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #include "m2_8_testing_cpp/safety_filter.hpp"
 

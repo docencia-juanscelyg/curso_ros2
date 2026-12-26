@@ -31,9 +31,9 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Acciones (conceptos): https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html
-- Tutorial: https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
-- Executors: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html
+- Acciones (conceptos): https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html
+- Tutorial: https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
+- Executors: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import threading

@@ -32,7 +32,7 @@ Cómo ejecutarlo
 
 Documentación oficial
 ---------------------
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import math

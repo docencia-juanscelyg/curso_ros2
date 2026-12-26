@@ -20,8 +20,8 @@ Uso::
     ros2 launch curso_navigation localization.launch.py x:=-2.0 y:=1.0
 
 Documentación:
-    https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/
-    https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/
+    https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_amcl/
+    https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/
 """
 
 from launch import LaunchDescription

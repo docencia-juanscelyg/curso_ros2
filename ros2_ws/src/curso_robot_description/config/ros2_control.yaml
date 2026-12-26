@@ -8,7 +8,7 @@
 # "/**/" delante de cada nodo: el bloque vale para ese nodo en CUALQUIER
 # namespace (/controller_manager, /robot1/controller_manager...).
 # Documentación:
-#   https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html
+#   https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html
 
 /**/controller_manager:
   ros__parameters:
@@ -45,7 +45,7 @@
     odom_frame_id: odom
     base_frame_id: base_footprint
     enable_odom_tf: true
-    # Rolling: publish_rate ya no existe; la odometría se publica en cada ciclo
+    # Lyrical: publish_rate ya no existe; la odometría se publica en cada ciclo
     # del controller_manager (update_rate).
     pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
     twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]

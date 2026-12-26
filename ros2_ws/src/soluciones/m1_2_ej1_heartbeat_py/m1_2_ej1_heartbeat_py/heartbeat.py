@@ -20,7 +20,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Nodos: https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html
+- Nodos: https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html
 """
 
 import rclpy

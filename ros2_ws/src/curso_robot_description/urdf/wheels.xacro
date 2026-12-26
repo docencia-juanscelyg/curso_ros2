@@ -6,7 +6,7 @@
   reflect) evitan copiar el mismo bloque para la rueda izquierda y la derecha.
   Las ruedas usan joints "continuous" (giran sin límite) con eje Y; los casters
   son esferas unidas con joints "fixed" y sin rozamiento en Gazebo.
-  Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html
+  Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 

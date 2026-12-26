@@ -10,7 +10,7 @@
 //   Se prueba con gtest sin ROS ni simulador (test/test_patrol_logic.cpp).
 //
 // Documentación oficial:
-//   Tests con gtest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   Tests con gtest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #ifndef P3_AUTONOMOUS_NAV_CPP__PATROL_LOGIC_HPP_
 #define P3_AUTONOMOUS_NAV_CPP__PATROL_LOGIC_HPP_

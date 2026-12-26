@@ -17,7 +17,7 @@
 //   ros2 run m1_3_ej2_turtle_circle_cpp turtle_circle
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
 
 #include <chrono>
 #include <memory>

@@ -27,7 +27,7 @@
 //
 // Documentación oficial
 //   https://design.ros2.org/articles/node_lifecycle.html
-//   https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
+//   https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
 
 #include <chrono>
 #include <cmath>
@@ -404,7 +404,7 @@ int main(int argc, char ** argv)
   rclcpp::init(argc, argv);
   auto node = std::make_shared<PatrolManager>();
   // Antes de que Ctrl+C invalide el contexto, se lleva el nodo a finalized con
-  // la transición shutdown (como en P2): sin esto, en Rolling el destructor de
+  // la transición shutdown (como en P2): sin esto, en Lyrical el destructor de
   // LifecycleNode avisa "LifecycleNode is not shut down".
   std::weak_ptr<PatrolManager> weak_node = node;
   rclcpp::contexts::get_global_default_context()->add_pre_shutdown_callback(

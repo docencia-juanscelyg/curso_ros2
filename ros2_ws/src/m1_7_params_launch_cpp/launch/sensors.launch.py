@@ -14,7 +14,7 @@ Uso::
     ros2 launch m1_7_params_launch_cpp sensors.launch.py robot:=robot2 use_warner:=false
     ros2 launch m1_7_params_launch_cpp sensors.launch.py --show-args
 
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

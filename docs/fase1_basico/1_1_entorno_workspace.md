@@ -24,18 +24,18 @@
 
 ## Objetivos de aprendizaje
 
-- Describir la estructura de un [workspace](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html) (`src/`, `build/`, `install/`, `log/`) y qué genera cada fase de la compilación.
-- Crear paquetes `ament_python` y `ament_cmake` con `ros2 pkg create` y compilarlos con [colcon](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html).
+- Describir la estructura de un [workspace](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html) (`src/`, `build/`, `install/`, `log/`) y qué genera cada fase de la compilación.
+- Crear paquetes `ament_python` y `ament_cmake` con `ros2 pkg create` y compilarlos con [colcon](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html).
 - Explicar el modelo **underlay/overlay**, la diferencia entre `setup.bash` y `local_setup.bash`, y comprobar qué capa aporta cada paquete.
 - Usar las opciones más habituales de colcon: `--packages-select`, `--packages-up-to`, `--symlink-install`, `colcon list` y `colcon graph`.
 
 ## 1. El problema
 
-Tu robot usa ROS 2 Rolling, instalado en `/opt/ros/rolling`, más tus propios paquetes, más un driver de un compañero que todavía no está publicado como binario. Si copias tu código dentro de `/opt/ros/rolling` (con `sudo`), la próxima actualización de apt lo borrará o lo mezclará con versiones incompatibles. Si cada persona compila «a su manera», nadie sabe qué versión de cada paquete está usando. Y si necesitas modificar un paquete de ROS para probar un arreglo, no quieres romper la instalación del sistema.
+Tu robot usa ROS 2 Lyrical, instalado en `/opt/ros/lyrical`, más tus propios paquetes, más un driver de un compañero que todavía no está publicado como binario. Si copias tu código dentro de `/opt/ros/lyrical` (con `sudo`), la próxima actualización de apt lo borrará o lo mezclará con versiones incompatibles. Si cada persona compila «a su manera», nadie sabe qué versión de cada paquete está usando. Y si necesitas modificar un paquete de ROS para probar un arreglo, no quieres romper la instalación del sistema.
 
 ```mermaid
 flowchart LR
-    YOU[Tu código] -->|sudo cp| OPT[("/opt/ros/rolling")]
+    YOU[Tu código] -->|sudo cp| OPT[("/opt/ros/lyrical")]
     MATE[Driver de un compañero] -->|sudo make install| OPT
     FIX[Parche a un paquete de ROS] -->|sobrescribe archivos| OPT
     APT[apt upgrade] -->|reinstala y borra| OPT
@@ -60,7 +60,7 @@ ROS 2 separa el código en **workspaces** que se apilan en **capas**. La instala
 - **colcon** recorre `src/`, ordena los paquetes según sus dependencias, compila cada uno con su herramienta (CMake o setuptools) y los instala en `install/`.
 - Cada workspace instalado es una **capa**. La primera capa (ROS) es el **underlay**; tu workspace, activado encima, es un **overlay**. Si un paquete existe en las dos, gana el overlay.
 
-**Cuándo usarlo:** siempre que escribas código para ROS 2. **Cuándo no:** para probar paquetes que ya existen como binarios (`apt install ros-rolling-...`) no hace falta un workspace; solo lo necesitas cuando compilas código.
+**Cuándo usarlo:** siempre que escribas código para ROS 2. **Cuándo no:** para probar paquetes que ya existen como binarios (`apt install ros-lyrical-...`) no hace falta un workspace; solo lo necesitas cuando compilas código.
 
 ### 2.1 Anatomía de un workspace
 
@@ -89,7 +89,7 @@ flowchart LR
 
 ```mermaid
 graph TD
-    OS["Ubuntu 26.04 (librerías del sistema)"] --> UNDER["Underlay: /opt/ros/rolling<br/>rclcpp, rclpy, std_msgs, turtlesim..."]
+    OS["Ubuntu 26.04 (librerías del sistema)"] --> UNDER["Underlay: /opt/ros/lyrical<br/>rclcpp, rclpy, std_msgs, turtlesim..."]
     UNDER --> OVER["Overlay: curso_ros2/ros2_ws/install<br/>m1_1_workspace_py, m1_1_workspace_cpp..."]
     OVER --> RES{"¿Dónde está el paquete X?"}
     RES -->|"1º busca en el overlay"| OVER
@@ -118,7 +118,7 @@ Cada `install/` contiene dos scripts de activación:
 
 ```mermaid
 flowchart TD
-    A["source install/setup.bash"] --> B["source /opt/ros/rolling/local_setup.bash<br/>(underlay con el que se compiló)"]
+    A["source install/setup.bash"] --> B["source /opt/ros/lyrical/local_setup.bash<br/>(underlay con el que se compiló)"]
     B --> C["source install/local_setup.bash<br/>(paquetes de este workspace)"]
     D["source install/local_setup.bash"] --> C
     class A,D tool
@@ -142,7 +142,7 @@ Todo paquete tiene un `package.xml` en **formato 3** ([REP 149](https://reps.ope
 | `<test_depend>` | Solo para `colcon test` | rosdep |
 | `<export><build_type>` | `ament_cmake` o `ament_python` | colcon |
 
-La forma recomendada de crear un paquete es `ros2 pkg create`, que genera la estructura y los archivos de configuración actuales de Rolling:
+La forma recomendada de crear un paquete es `ros2 pkg create`, que genera la estructura y los archivos de configuración actuales de Lyrical:
 
 ```bash
 cd curso_ros2/ros2_ws/src
@@ -263,7 +263,7 @@ Compilar y ejecutar:
 
 ```bash
 cd curso_ros2/ros2_ws
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 colcon build --symlink-install --packages-select m1_1_workspace_py
 source install/setup.bash
 ros2 run m1_1_workspace_py workspace_info
@@ -273,7 +273,7 @@ Salida esperada (salida real, con el workspace completo de los módulos 1.1 y 1.
 
 ```text
 [INFO] [1797710269.388373361] [workspace_info]: share de m1_1_workspace_py: <ruta>/curso_ros2/ros2_ws/install/m1_1_workspace_py/share/m1_1_workspace_py
-[INFO] [1797710269.388577605] [workspace_info]: share de std_msgs: /opt/ros/rolling/share/std_msgs
+[INFO] [1797710269.388577605] [workspace_info]: share de std_msgs: /opt/ros/lyrical/share/std_msgs
 [INFO] [1797710269.388680508] [workspace_info]: AMENT_PREFIX_PATH tiene 9 capas (se buscan en este orden):
 [INFO] [1797710269.388777756] [workspace_info]:   1. <ruta>/curso_ros2/ros2_ws/install/m1_2_nodes_py
 [INFO] [1797710269.388874670] [workspace_info]:   2. <ruta>/curso_ros2/ros2_ws/install/m1_2_nodes_cpp
@@ -281,10 +281,10 @@ Salida esperada (salida real, con el workspace completo de los módulos 1.1 y 1.
 [INFO] [1797710269.389147242] [workspace_info]:   5. <ruta>/curso_ros2/ros2_ws/install/m1_1_workspace_py
 [INFO] [1797710269.389232363] [workspace_info]:   6. <ruta>/curso_ros2/ros2_ws/install/m1_1_workspace_cpp
 ...
-[INFO] [1797710269.389488179] [workspace_info]:   9. /opt/ros/rolling
+[INFO] [1797710269.389488179] [workspace_info]:   9. /opt/ros/lyrical
 ```
 
-Fíjate en dos cosas: cada paquete del overlay es una capa propia (instalación aislada, la opción por defecto de colcon) y `/opt/ros/rolling` es **la última**. Por eso un paquete de tu workspace tiene prioridad sobre uno del underlay con el mismo nombre. El número de capas depende de cuántos paquetes hayas compilado.
+Fíjate en dos cosas: cada paquete del overlay es una capa propia (instalación aislada, la opción por defecto de colcon) y `/opt/ros/lyrical` es **la última**. Por eso un paquete de tu workspace tiene prioridad sobre uno del underlay con el mismo nombre. El número de capas depende de cuántos paquetes hayas compilado.
 
 ### 3.2 C++
 
@@ -329,7 +329,7 @@ int main(int argc, char ** argv)
 }
 ```
 
-> **Nota de API (Rolling).** La cabecera `ament_index_cpp/get_package_share_directory.hpp`, que aparece en muchos tutoriales, **ya no se instala** en Rolling. La API actual es `get_package_share_path()`, que devuelve un `std::filesystem::path`. Además, la excepción `PackageNotFoundError` se declara en `get_package_prefix.hpp`, que hay que incluir para poder capturarla.
+> **Nota de API (Lyrical).** La función `get_package_share_directory()` (cabecera `ament_index_cpp/get_package_share_directory.hpp`), que aparece en muchos tutoriales, está **obsoleta** en Lyrical: compila, pero da el aviso *«Use get_package_share_path(...) instead»*. La API actual es `get_package_share_path()`, que devuelve un `std::filesystem::path`. Además, la excepción `PackageNotFoundError` se declara en `get_package_prefix.hpp`, que hay que incluir para poder capturarla.
 
 En [`CMakeLists.txt`](../../ros2_ws/src/m1_1_workspace_cpp/CMakeLists.txt):
 
@@ -355,11 +355,11 @@ Salida esperada (real): idéntica a la de Python, salvo el nombre del paquete pr
 
 ```text
 [INFO] [1797710269.660246707] [workspace_info]: share de m1_1_workspace_cpp: <ruta>/curso_ros2/ros2_ws/install/m1_1_workspace_cpp/share/m1_1_workspace_cpp
-[INFO] [1797710269.660311028] [workspace_info]: share de std_msgs: /opt/ros/rolling/share/std_msgs
+[INFO] [1797710269.660311028] [workspace_info]: share de std_msgs: /opt/ros/lyrical/share/std_msgs
 [INFO] [1797710269.660325515] [workspace_info]: AMENT_PREFIX_PATH tiene 9 capas (se buscan en este orden):
 [INFO] [1797710269.660329967] [workspace_info]:   1. <ruta>/curso_ros2/ros2_ws/install/m1_2_nodes_py
 ...
-[INFO] [1797710269.660357099] [workspace_info]:   9. /opt/ros/rolling
+[INFO] [1797710269.660357099] [workspace_info]:   9. /opt/ros/lyrical
 ```
 
 ### 3.3 Comparativa Python vs C++
@@ -408,7 +408,7 @@ Para comprobar que `--symlink-install` funciona en Python: cambia el texto de un
 | Los cambios en C++ no tienen efecto | No se recompiló, o se ejecuta otra copia instalada | `colcon build --packages-select <pkg>` y comprueba con `ros2 pkg prefix <pkg>` |
 | `colcon build` ejecutado desde `src/` crea `src/build`, `src/install`... | colcon trabaja en el directorio actual | Ejecuta colcon siempre desde la raíz del workspace (`ros2_ws/`) y borra las carpetas creadas por error |
 | `Duplicate package names not supported` | Dos carpetas de `src/` contienen paquetes con el mismo `<name>` | Renombra uno o añade `COLCON_IGNORE` a la copia que no quieres compilar |
-| `fatal error: ament_index_cpp/get_package_share_directory.hpp: No such file or directory` | Cabecera antigua, ya no instalada en Rolling | Usa `get_package_share_path.hpp` y `get_package_share_path()` |
+| `warning: 'get_package_share_directory' is deprecated: Use get_package_share_path(...) instead` | Función antigua, obsoleta en Lyrical | Usa `get_package_share_path.hpp` y `get_package_share_path()` |
 | `could not find package configuration file provided by "xxx"` al compilar C++ | Dependencia no instalada o no declarada | Declárala en `package.xml` y ejecuta `rosdep install --from-paths src --ignore-src -r -y` |
 | Tras borrar un paquete de `src/`, `ros2 run` aún lo encuentra | Sigue en `install/` | Borra `install/<pkg>` y `build/<pkg>`, o limpia todo con `rm -rf build install log` |
 | Comportamiento extraño tras sobrescribir un paquete del underlay | Otros paquetes del underlay se compilaron contra la versión original | Sobrescribe también los paquetes que dependen de él, o no cambies su API |
@@ -437,11 +437,11 @@ Usa `--node-name my_first_node` y `--dependencies rclpy` (o `rclcpp`). Compila c
 
 [Ver solución](soluciones/1_1_entorno_workspace.md#ejercicio-2)
 
-**Ejercicio 3 (reto abierto): el entorno en un Dockerfile.** Escribe un `Dockerfile` que, partiendo de la imagen oficial `ros:rolling`, copie el workspace del curso, instale sus dependencias **solo con rosdep** y lo compile, de modo que `docker run ... ros2 run m1_2_nodes_cpp graph_explorer` funcione. Mejóralo como quieras: caché de capas, imagen de desarrollo frente a imagen de ejecución, usuario no root…
+**Ejercicio 3 (reto abierto): el entorno en un Dockerfile.** Escribe un `Dockerfile` que, partiendo de la imagen oficial `ros:lyrical`, copie el workspace del curso, instale sus dependencias **solo con rosdep** y lo compile, de modo que `docker run ... ros2 run m1_2_nodes_cpp graph_explorer` funcione. Mejóralo como quieras: caché de capas, imagen de desarrollo frente a imagen de ejecución, usuario no root…
 
 <details><summary>Pista</summary>
 
-La imagen `ros:rolling` ya trae `rosdep` y `colcon`. Haz `apt-get update`, `rosdep update` y `rosdep install` en la **misma** instrucción `RUN`. Para no enviar `build/` e `install/` a Docker, usa `ros2_ws/src` como contexto de construcción.
+La imagen `ros:lyrical` ya trae `rosdep` y `colcon`. Haz `apt-get update`, `rosdep update` y `rosdep install` en la **misma** instrucción `RUN`. Para no enviar `build/` e `install/` a Docker, usa `ros2_ws/src` como contexto de construcción.
 
 </details>
 
@@ -452,18 +452,18 @@ La imagen `ros:rolling` ya trae `rosdep` y `colcon`. Haz `apt-get update`, `rosd
 - Un **workspace** tiene `src/` (lo que editas) y genera `build/`, `install/` y `log/`, que se pueden borrar sin miedo.
 - Un **paquete** se define por su `package.xml` (formato 3) y su tipo de compilación: `ament_python` o `ament_cmake`. Se crea con `ros2 pkg create`.
 - **colcon** compila los paquetes en orden de dependencias. Las opciones clave son `--symlink-install`, `--packages-select` y `--packages-up-to`.
-- Las capas se apilan con `source`: el **overlay** (tu workspace) tiene prioridad sobre el **underlay** (`/opt/ros/rolling`).
+- Las capas se apilan con `source`: el **overlay** (tu workspace) tiene prioridad sobre el **underlay** (`/opt/ros/lyrical`).
 - `setup.bash` activa el workspace y su underlay; `local_setup.bash`, solo el workspace.
 - Los nodos localizan sus archivos instalados con el **ament index** (`get_package_share_path`), nunca con rutas absolutas.
-- En Rolling, `ament_index_cpp` ofrece `get_package_share_path()` (`std::filesystem::path`); la cabecera antigua `get_package_share_directory.hpp` ya no existe.
+- En Lyrical, `ament_index_cpp` ofrece `get_package_share_path()` (`std::filesystem::path`); la antigua `get_package_share_directory()` está obsoleta.
 
 ## 8. Para saber más
 
-- [Crear un workspace](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
-- [Usar colcon para compilar paquetes](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
-- [Crear tu primer paquete](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html)
-- [Configurar el entorno de ROS 2](https://docs.ros.org/en/rolling/Get-Started/Configuring-ROS2-Environment.html)
-- [Gestionar dependencias con rosdep](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
+- [Crear un workspace](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html)
+- [Usar colcon para compilar paquetes](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
+- [Crear tu primer paquete](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html)
+- [Configurar el entorno de ROS 2](https://docs.ros.org/en/lyrical/Get-Started/Configuring-ROS2-Environment.html)
+- [Gestionar dependencias con rosdep](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
 - [REP 149: formato 3 de package.xml](https://reps.openrobotics.org/rep-0149/)
 - [Documentación de colcon](https://colcon.readthedocs.io/en/released/)
 - [Imagen oficial de ROS en Docker Hub](https://hub.docker.com/_/ros)

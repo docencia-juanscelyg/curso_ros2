@@ -19,7 +19,7 @@ Uso::
     ros2 run m3_10_performance_py trace_callbacks ~/.ros/tracing/latency
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html
     https://github.com/ros2/ros2_tracing
 """  # noqa: E501
 

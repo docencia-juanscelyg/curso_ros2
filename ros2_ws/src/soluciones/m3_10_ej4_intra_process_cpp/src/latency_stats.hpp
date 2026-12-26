@@ -19,7 +19,7 @@
 // el test, sin necesidad de compilar una biblioteca.
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #ifndef LATENCY_STATS_HPP_
 #define LATENCY_STATS_HPP_

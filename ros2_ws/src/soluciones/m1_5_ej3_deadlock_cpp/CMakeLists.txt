@@ -14,7 +14,7 @@ find_package(std_srvs REQUIRED)
 
 # --- Ejecutables -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): es la forma moderna;
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(status_server src/status_server.cpp)
 target_compile_features(status_server PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(status_server ${rclcpp_TARGETS} ${std_srvs_TARGETS})

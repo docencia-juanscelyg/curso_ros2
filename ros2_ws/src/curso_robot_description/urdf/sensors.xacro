@@ -84,7 +84,7 @@
              <frame_id> (SDF 1.12) fija el frame_id de los mensajes: sin él,
              Gazebo usa su nombre interno (curso_robot::base_footprint::...).
              ERROR TÍPICO: copiar <gz_frame_id> de tutoriales antiguos; en
-             Gazebo Rotary está obsoleto y se sustituye por <frame_id>. -->
+             Gazebo Jetty está obsoleto y se sustituye por <frame_id>. -->
         <sensor name="lidar" type="gpu_lidar">
           <frame_id>laser_link</frame_id>
           <topic>${gz_ns}scan</topic>

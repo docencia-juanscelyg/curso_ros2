@@ -48,14 +48,14 @@ Para compilar y probar toda la fase:
 
 ```bash
 cd curso_ros2/ros2_ws
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 colcon test && colcon test-result --verbose
 source install/setup.bash
 ```
 
-> **Notas de Rolling que afectan a toda la fase** (cada módulo las explica en su contexto):
+> **Notas de Lyrical que afectan a toda la fase** (cada módulo las explica en su contexto):
 > - Los mensajes, servicios y acciones de turtlesim están en el paquete `turtlesim_msgs` (por ejemplo, `turtlesim_msgs/msg/Pose`).
 > - En rclpy, `get_logger().warn()` ya no existe: se usa `get_logger().warning()`.
 > - En CMake, `ament_target_dependencies` está obsoleto: se enlaza con `target_link_libraries(<target> ${<pkg>_TARGETS})`.
@@ -90,13 +90,13 @@ flowchart LR
 
 La referencia principal de cada módulo de esta fase:
 
-- [Crear un workspace](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html) (módulo [1.1](1_1_entorno_workspace.md))
-- [Nodos (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html) (módulo [1.2](1_2_nodos_grafo.md))
-- [Topics (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html) (módulo [1.3](1_3_topics.md))
-- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html) (módulo [1.4](1_4_interfaces.md))
-- [Servicios (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html) (módulo [1.5](1_5_servicios.md))
-- [Acciones (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html) (módulo [1.6](1_6_acciones.md))
-- [Parámetros (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html) (módulo [1.7](1_7_parametros_launch.md))
-- [Herramientas de línea de comandos](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html) (módulo [1.8](1_8_herramientas.md))
+- [Crear un workspace](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html) (módulo [1.1](1_1_entorno_workspace.md))
+- [Nodos (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html) (módulo [1.2](1_2_nodos_grafo.md))
+- [Topics (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html) (módulo [1.3](1_3_topics.md))
+- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html) (módulo [1.4](1_4_interfaces.md))
+- [Servicios (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html) (módulo [1.5](1_5_servicios.md))
+- [Acciones (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html) (módulo [1.6](1_6_acciones.md))
+- [Parámetros (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html) (módulo [1.7](1_7_parametros_launch.md))
+- [Herramientas de línea de comandos](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html) (módulo [1.8](1_8_herramientas.md))
 
 [⬅ Anterior](../00_preparacion/README.md) | [🏠 Índice](../../README.md) | **📂 Fase 1** | [Siguiente ➡](1_1_entorno_workspace.md)

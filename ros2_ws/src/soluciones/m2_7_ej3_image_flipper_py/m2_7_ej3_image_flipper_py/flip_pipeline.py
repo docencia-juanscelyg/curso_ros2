@@ -19,7 +19,7 @@ Cómo compilarlo y ejecutarlo
     ros2 run m2_7_ej3_image_flipper_py flip_pipeline
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Node-arguments.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Node-arguments.html
 """
 
 import sys

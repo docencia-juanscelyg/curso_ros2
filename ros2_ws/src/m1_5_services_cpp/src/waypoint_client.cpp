@@ -19,7 +19,7 @@
 //   ros2 run m1_5_services_cpp waypoint_client kitchen  (terminal 2)
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
 
 #include <chrono>
 #include <memory>

@@ -17,7 +17,7 @@
 //   colcon test --packages-select m2_8_testing_cpp && colcon test-result --verbose
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #ifndef M2_8_TESTING_CPP__SAFETY_FILTER_HPP_
 #define M2_8_TESTING_CPP__SAFETY_FILTER_HPP_

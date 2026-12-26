@@ -21,8 +21,8 @@
 //   ros2 launch m2_7_components_cpp composed.launch.py            # en un contenedor
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
 
 #include <chrono>
 #include <cstdint>

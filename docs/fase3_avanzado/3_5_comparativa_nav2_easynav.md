@@ -60,7 +60,7 @@ flowchart LR
 
 ## 2. La solución
 
-Un **benchmark**: el mismo robot, en el mismo mundo, con el mismo mapa, recorre la misma ruta varias veces con cada stack, enviada por el mismo cliente, que mide lo mismo y lo deja grabado en un [bag](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html). Lo único que cambia entre experimentos es el stack.
+Un **benchmark**: el mismo robot, en el mismo mundo, con el mismo mapa, recorre la misma ruta varias veces con cada stack, enviada por el mismo cliente, que mide lo mismo y lo deja grabado en un [bag](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html). Lo único que cambia entre experimentos es el stack.
 
 ### 2.1 Un experimento justo
 
@@ -78,7 +78,7 @@ Un **benchmark**: el mismo robot, en el mismo mundo, con el mismo mapa, recorre 
 
 ### 2.2 Un solo cliente para los dos stacks
 
-Nav2 ofrece la acción [`nav2_msgs/action/NavigateToPose`](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/). EasyNav se controla con su propio protocolo (`/easynav_control`, módulo [3.3](3_3_easynav_arquitectura.md)), pero el paquete [`easynav_nav2_bridge`](https://github.com/EasyNavigation/easynav_nav2_bridge) ofrece la misma acción `navigate_to_pose` y la traduce a ese protocolo. Gracias a esa interfaz común, el cliente del benchmark no sabe con qué stack habla.
+Nav2 ofrece la acción [`nav2_msgs/action/NavigateToPose`](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/). EasyNav se controla con su propio protocolo (`/easynav_control`, módulo [3.3](3_3_easynav_arquitectura.md)), pero el paquete [`easynav_nav2_bridge`](https://github.com/EasyNavigation/easynav_nav2_bridge) ofrece la misma acción `navigate_to_pose` y la traduce a ese protocolo. Gracias a esa interfaz común, el cliente del benchmark no sabe con qué stack habla.
 
 ```mermaid
 flowchart LR
@@ -294,7 +294,7 @@ shutdown_on_end = RegisterEventHandler(OnProcessExit(
 
 Ese cierre automático es la razón de un cambio en el launch común de Gazebo: con `ros_gz_sim/gz_sim.launch.py`, Gazebo se lanza a través de un shell y, cuando el launch se cierra solo, el servidor de Gazebo queda **huérfano** y el siguiente experimento arranca un segundo mundo junto a él. `curso_robot_gazebo/sim.launch.py` lanza `gz sim` sin shell (módulo [2.3](../fase2_intermedio/2_3_gazebo.md)).
 
-**Compilar y ejecutar.** Desde `ros2_ws/` (con los stacks de `src/externos` ya compilados, ver el [README de la fase](README.md#nav2-slam_toolbox-y-easynav-desde-el-código-fuente)):
+**Compilar y ejecutar.** Desde `ros2_ws/` (con las dependencias instaladas, ver el [README de la fase](README.md#instalar-nav2-slam_toolbox-easynav-y-el-resto-de-la-fase)):
 
 ```bash
 colcon build --symlink-install --packages-up-to m3_5_benchmark_py m3_5_benchmark_cpp
@@ -306,25 +306,25 @@ ros2 launch m3_5_benchmark_py benchmark.launch.py stack:=easynav language:=py ru
 Cada experimento tarda unos 4 minutos y no abre ventanas (`gui:=false` por defecto; `rviz:=true` abre RViz). La carpeta del bag no debe existir: bórrala antes de repetir, o elige otra con `bag:=<carpeta>`. Otros argumentos: `runs` (repeticiones), `label` (etiqueta de los resultados; por defecto, el nombre del stack) y, solo para EasyNav, `overrides_file` (parámetros que se aplican encima de los comunes). Salida resumida con Nav2:
 
 ```text
-[INFO] [nav_benchmark-21]: process started with pid [653304]
+[INFO] [nav_benchmark-21]: process started with pid [165213]
 [ros2-20] [INFO] [rosbag2_recorder]: Recording...
 [nav_benchmark-21] [INFO] [nav_benchmark]: nav_benchmark [nav2]: 3 objetivos x 3 repeticiones; esperando a la acción 'navigate_to_pose'...
 [ros2-20] [INFO] [rosbag2_recorder]: Sim time /clock found, starting recording.
-[INFO] [create-3]: process has finished cleanly [pid 653265]
+[INFO] [create-3]: process has finished cleanly [pid 165101]
 [nav_benchmark-21] [INFO] [nav_benchmark]: Servidor de acción disponible; primer objetivo en 10 s
 [nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 0: (3.50, -0.50, 0.00)
-[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 0: SUCCEEDED en 21.5 s, 7.72 m, error 0.18 m, reacción 0.03 s, periodo cmd 50/50 ms
+[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 0: SUCCEEDED en 21.0 s, 7.66 m, error 0.19 m, reacción 0.03 s, periodo cmd 50/50 ms
 [nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 1: (-3.50, 2.80, 3.14)
-[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 1: SUCCEEDED en 24.5 s, 8.25 m, error 0.19 m, reacción 0.03 s, periodo cmd 50/50 ms
+[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 1: SUCCEEDED en 24.1 s, 8.21 m, error 0.19 m, reacción 0.03 s, periodo cmd 50/51 ms
 [nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 2: (-3.00, 0.00, 0.00)
-[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 2: SUCCEEDED en 10.9 s, 2.90 m, error 0.18 m, reacción 0.03 s, periodo cmd 50/51 ms
+[nav_benchmark-21] [INFO] [nav_benchmark]: [run 0] objetivo 2: SUCCEEDED en 10.9 s, 2.90 m, error 0.18 m, reacción 0.03 s, periodo cmd 50/50 ms
 ...
-[nav_benchmark-21] [INFO] [nav_benchmark]: [run 2] objetivo 2: SUCCEEDED en 10.7 s, 2.89 m, error 0.16 m, reacción 0.03 s, periodo cmd 50/50 ms
-[nav_benchmark-21] [INFO] [nav_benchmark]: Fin [nav2]: 9/9 objetivos alcanzados (100 %), duración media 18.8 s
-[INFO] [nav_benchmark-21]: process has finished cleanly [pid 653304]
+[nav_benchmark-21] [INFO] [nav_benchmark]: [run 2] objetivo 2: SUCCEEDED en 10.8 s, 2.89 m, error 0.18 m, reacción 0.03 s, periodo cmd 50/50 ms
+[nav_benchmark-21] [INFO] [nav_benchmark]: Fin [nav2]: 9/9 objetivos alcanzados (100 %), duración media 18.7 s
+[INFO] [nav_benchmark-21]: process has finished cleanly [pid 165213]
 [ros2-20] [INFO] [rosbag2_recorder]: Recording stopped
-[INFO] [ros2-20]: process has finished cleanly [pid 653303]
-[INFO] [gazebo-1]: process has finished cleanly [pid 653263]
+[INFO] [ros2-20]: process has finished cleanly [pid 165208]
+[INFO] [gazebo-1]: process has finished cleanly [pid 165099]
 ...
 ```
 
@@ -379,7 +379,7 @@ En rclcpp, un objetivo rechazado llega como un `handle` nulo; en rclpy, como un 
 const auto tf = tf_buffer_->lookupTransform(global_frame_, robot_frame_, tf2::TimePointZero);
 ```
 
-En `CMakeLists.txt`, las dependencias se enlazan con `target_link_libraries(... ${nav2_msgs_TARGETS} ${m3_5_benchmark_interfaces_TARGETS} ...)` (`ament_target_dependencies` está obsoleto en Rolling), y el test de las métricas es un `ament_add_gtest` que no necesita ROS. El launch es el mismo: `language:=cpp` lanza este cliente.
+En `CMakeLists.txt`, las dependencias se enlazan con `target_link_libraries(... ${nav2_msgs_TARGETS} ${m3_5_benchmark_interfaces_TARGETS} ...)` (`ament_target_dependencies` está obsoleto en Lyrical), y el test de las métricas es un `ament_add_gtest` que no necesita ROS. El launch es el mismo: `language:=cpp` lanza este cliente.
 
 ```bash
 ros2 launch m3_5_benchmark_py benchmark.launch.py stack:=nav2 language:=cpp runs:=3
@@ -398,7 +398,7 @@ ros2 launch m3_5_benchmark_py benchmark.launch.py stack:=nav2 language:=cpp runs
 
 ### 3.4 Resultados del experimento
 
-Los cuatro experimentos (2 stacks × 2 clientes, 3 repeticiones de la ruta cada uno, 36 intentos en total) se ejecutaron en el equipo de referencia con:
+Los cuatro experimentos (2 stacks × 2 clientes, 3 repeticiones de la ruta cada uno, 36 intentos en total) se ejecutaron en el equipo de referencia, con Lyrical (Nav2 1.5.4 y EasyNav 0.5.2), con:
 
 ```bash
 for stack in nav2 easynav; do for lang in py cpp; do
@@ -411,23 +411,23 @@ ros2 run m3_5_benchmark_py analyze_benchmark bench_nav2_py bench_nav2_cpp \
 | Métrica | easynav (cpp) | easynav (py) | nav2 (cpp) | nav2 (py) |
 |---|---|---|---|---|
 | Éxito | 9/9 (100 %) | 9/9 (100 %) | 9/9 (100 %) | 9/9 (100 %) |
-| Tiempo hasta el objetivo [s] | 20.80 ± 6.69 | 20.75 ± 6.69 | 18.67 ± 6.01 | 18.82 ± 6.06 |
-| Distancia recorrida [m] | 6.42 ± 2.69 | 6.41 ± 2.67 | 6.28 ± 2.55 | 6.27 ± 2.55 |
-| Latencia de reacción [ms] | 24.78 ± 9.98 | 20.44 ± 11.30 | 33.89 ± 0.33 | 31.22 ± 1.30 |
-| Error final de posición [cm] | 5.64 ± 1.47 | 5.83 ± 1.48 | 17.82 ± 0.54 | 18.18 ± 1.11 |
-| Suavidad: \|Δv/Δt\| medio [m/s²] | 0.11 ± 0.01 | 0.11 ± 0.02 | 0.05 ± 0.02 | 0.05 ± 0.02 |
-| Suavidad: \|Δω/Δt\| medio [rad/s²] | 0.55 ± 0.12 | 0.53 ± 0.12 | 0.26 ± 0.03 | 0.27 ± 0.04 |
-| Periodo medio de /cmd_vel [ms] | 13.85 ± 0.61 | 13.84 ± 0.71 | 50.00 ± 0.00 | 50.00 ± 0.00 |
-| Periodo máximo de /cmd_vel [ms] | 33.67 ± 1.94 | 27.67 ± 1.12 | 50.44 ± 0.53 | 50.22 ± 0.44 |
+| Tiempo hasta el objetivo [s] | 20.77 ± 6.56 | 20.72 ± 6.68 | 18.76 ± 5.99 | 18.74 ± 5.99 |
+| Distancia recorrida [m] | 6.42 ± 2.69 | 6.42 ± 2.68 | 6.29 ± 2.54 | 6.27 ± 2.54 |
+| Latencia de reacción [ms] | 15.67 ± 7.19 | 15.78 ± 8.23 | 48.00 ± 0.00 | 30.22 ± 1.30 |
+| Error final de posición [cm] | 5.63 ± 1.40 | 5.83 ± 1.49 | 18.04 ± 0.89 | 18.51 ± 0.54 |
+| Suavidad: \|Δv/Δt\| medio [m/s²] | 0.11 ± 0.02 | 0.12 ± 0.01 | 0.05 ± 0.02 | 0.05 ± 0.02 |
+| Suavidad: \|Δω/Δt\| medio [rad/s²] | 0.54 ± 0.15 | 0.55 ± 0.12 | 0.27 ± 0.02 | 0.26 ± 0.04 |
+| Periodo medio de /cmd_vel [ms] | 13.67 ± 0.77 | 13.45 ± 0.62 | 50.00 ± 0.00 | 50.00 ± 0.00 |
+| Periodo máximo de /cmd_vel [ms] | 26.22 ± 1.48 | 26.56 ± 1.67 | 50.56 ± 0.53 | 50.33 ± 0.71 |
 
 La tabla da media ± desviación típica de los 9 intentos de cada grupo. En tiempo y distancia, esa desviación es grande porque mezcla tres objetivos de longitud muy distinta; por objetivo, la variación entre repeticiones es de décimas de segundo:
 
 | Objetivo | Nav2: tiempo [s] | EasyNav: tiempo [s] | Nav2: distancia [m] | EasyNav: distancia [m] |
 |---|---|---|---|---|
-| 1: (3.5, -0.5), sala este | 21.4 ± 0.2 | 23.7 ± 0.2 | 7.75 | 8.03 |
-| 2: (-3.5, 2.8), esquina noroeste | 24.0 ± 0.4 | 26.6 ± 0.1 | 8.19 | 8.37 |
-| 3: (-3.0, 0.0), salida | 10.8 ± 0.1 | 12.0 ± 0.1 | 2.89 | 2.85 |
-| Ruta completa | 56.2 | 62.3 | | |
+| 1: (3.5, -0.5), sala este | 21.5 ± 0.3 | 23.7 ± 0.1 | 7.77 | 8.04 |
+| 2: (-3.5, 2.8), esquina noroeste | 23.9 ± 0.4 | 26.5 ± 0.1 | 8.17 | 8.38 |
+| 3: (-3.0, 0.0), salida | 10.9 ± 0.2 | 12.1 ± 0.1 | 2.90 | 2.84 |
+| Ruta completa | 56.3 | 62.2 | | |
 
 (6 intentos por celda: los clientes Python y C++ juntos.)
 
@@ -437,10 +437,10 @@ La tabla da media ± desviación típica de los 9 intentos de cada grupo. En tie
 
 - **Fiabilidad**: empate. Los dos stacks alcanzan los 18 objetivos sin un solo fallo. En un mundo despejado y con buena localización, la tasa de éxito no distingue; para eso hace falta un escenario más difícil (ejercicio 4).
 - **Rapidez**: Nav2 es un 10 % más rápido en cada objetivo (56 s frente a 62 s por ruta), con caminos parecidos (EasyNav recorre hasta 0.3 m más). La diferencia es mucho mayor que la variación entre repeticiones, así que es real **para esta configuración**. Una hipótesis razonable sale del apartado 2.4: Nav2 gira más deprisa (1.5 y 1.2 rad/s frente a 1.0 y 0.8) y acelera algo más. El ejercicio 3 la pone a prueba.
-- **Precisión de llegada**: EasyNav deja el robot a 3.5–7 cm del objetivo; Nav2, a 16–19.5 cm, siempre justo dentro de la tolerancia de 0.2 m: da el objetivo por alcanzado en cuanto entra en el círculo y solo corrige la orientación. Con la misma tolerancia de sistema, el controlador de EasyNav sigue acercándose (tiene su propia tolerancia, `rpp.xy_goal_tolerance: 0.15`, y frena al aproximarse). El error de orientación es parecido en los dos (entre 0.23 y 0.30 rad, en el límite de la tolerancia de 0.3 rad).
-- **Reacción**: los dos empiezan a moverse entre 10 y 41 ms después de aceptar el objetivo. Nav2 es muy regular (28–34 ms); EasyNav, más variable, porque depende de en qué momento de su ciclo llega el objetivo.
-- **Suavidad del mando**: Nav2 cambia la velocidad la mitad de bruscamente (0.05 frente a 0.11 m/s² y 0.27 frente a 0.54 rad/s² de media). Ojo al leer esta métrica: compara órdenes consecutivas, y los dos stacks publican a ritmos muy distintos (Nav2 cada 50 ms; EasyNav cada 14 ms de media, con huecos de hasta 36 ms, porque publica en cada ciclo de su sistema). Es una medida de cómo de «nervioso» es el mando publicado, no de la aceleración real del robot, que se vería en `/odom`.
-- **El cliente no influye**: Python y C++ dan los mismos resultados dentro de la variación entre intentos (por ejemplo, 18.8 frente a 18.7 s con Nav2). Es lo esperado: miden con el reloj de la simulación y solo esperan respuestas. Es también una comprobación de que el benchmark mide al stack y no a sí mismo.
+- **Precisión de llegada**: EasyNav deja el robot a 3.4–7.1 cm del objetivo; Nav2, a 17–20 cm, siempre justo dentro de la tolerancia de 0.2 m: da el objetivo por alcanzado en cuanto entra en el círculo y solo corrige la orientación. Con la misma tolerancia de sistema, el controlador de EasyNav sigue acercándose (tiene su propia tolerancia, `rpp.xy_goal_tolerance: 0.15`, y frena al aproximarse). El error de orientación es parecido en los dos (entre 0.22 y 0.30 rad, en el límite de la tolerancia de 0.3 rad).
+- **Reacción**: los dos empiezan a moverse entre 8 y 48 ms después de aceptar el objetivo. EasyNav reacciona antes pero es más variable (8–31 ms), porque depende de en qué momento de su ciclo llega el objetivo. Nav2 es muy regular: 28–32 ms con el cliente Python y 48 ms exactos en los 9 intentos con el de C++. Esa diferencia entre clientes (que con Rolling no aparecía) indica que la medida incluye también cuándo atiende cada cliente sus callbacks: compara la reacción solo entre stacks medidos con el mismo cliente.
+- **Suavidad del mando**: Nav2 cambia la velocidad la mitad de bruscamente (0.05 frente a 0.11–0.12 m/s² y 0.26–0.27 frente a 0.54–0.55 rad/s² de media). Ojo al leer esta métrica: compara órdenes consecutivas, y los dos stacks publican a ritmos muy distintos (Nav2 cada 50 ms; EasyNav cada 14 ms de media, con huecos de hasta 31 ms, porque publica en cada ciclo de su sistema). Es una medida de cómo de «nervioso» es el mando publicado, no de la aceleración real del robot, que se vería en `/odom`.
+- **El cliente no influye** en lo que mide el stack: Python y C++ dan el mismo tiempo, distancia y error dentro de la variación entre intentos (por ejemplo, 18.74 frente a 18.76 s con Nav2). La excepción es la latencia de reacción, como se ha visto arriba. Es lo esperado: miden con el reloj de la simulación y solo esperan respuestas. Es también una comprobación de que el benchmark mide al stack y no a sí mismo.
 
 **Qué no dicen**: cuál es «mejor». Con otra configuración (por ejemplo, los límites de giro igualados, o la tolerancia del controlador de EasyNav subida a 0.2 m) los números cambian, y en otro mundo pueden invertirse. Lo que sí deja el experimento es un procedimiento para responder a esa pregunta con tu robot y tus requisitos, y unos bags con los que cualquiera puede rehacer estas tablas.
 
@@ -453,7 +453,7 @@ $ ros2 bag info bench_nav2_py
 Files:             0_bench_nav2_py_2026_12_20-01_56_51.mcap
 Bag size:          17.0 MiB
 Storage id:        mcap
-ROS Distro:        rolling
+ROS Distro:        lyrical
 Duration:          188.190000000s
 Start:             Jan  1 1970 01:00:00.003000000 (0.003000000)
 End:               Jan  1 1970 01:03:08.193000000 (188.193000000)
@@ -466,7 +466,7 @@ Topic information: Topic: /benchmark/trials | Type: m3_5_benchmark_interfaces/ms
                    Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
 ```
 
-Tres detalles: las fechas son de 1970 porque el bag se grabó con `--use-sim-time` (el reloj de Gazebo empieza en 0); el formato es MCAP, el predeterminado en Rolling; y `/clock` (a 1 kHz) es el 90 % de los mensajes. Se graba para poder reproducir el bag con su reloj (`ros2 bag play --clock`), pero si solo te interesan los resultados basta con `/benchmark/trials`.
+Tres detalles: las fechas son de 1970 porque el bag se grabó con `--use-sim-time` (el reloj de Gazebo empieza en 0); el formato es MCAP, el predeterminado en Lyrical; y `/clock` (a 1 kHz) es el 90 % de los mensajes. Se graba para poder reproducir el bag con su reloj (`ros2 bag play --clock`), pero si solo te interesan los resultados basta con `/benchmark/trials`.
 
 **Ver los intentos grabados** sin el analizador:
 
@@ -557,12 +557,12 @@ Puedes añadir obstáculos en marcha con `ros2 run ros_gz_sim create` (módulo [
 
 ## 8. Para saber más
 
-- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
-- [Guía de ajuste de Nav2](https://docs.nav2.org/rolling/configuration_and_development/tuning_guide/)
+- [Configuración de `bt_navigator` y la acción `NavigateToPose` (Nav2)](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
+- [Guía de ajuste de Nav2](https://docs.nav2.org/lyrical/configuration_and_development/tuning_guide/)
 - [Documentación de EasyNav](https://easynavigation.github.io/latest/) y [cómo dar órdenes a EasyNav](https://easynavigation.github.io/latest/developer_guide/commanding.html)
 - [Repositorio de `easynav_nav2_bridge`](https://github.com/EasyNavigation/easynav_nav2_bridge)
-- [Grabar y reproducir datos con `ros2 bag`](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
-- [Escribir un cliente de acción en C++](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
-- [Tests en Python](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html) y [en C++](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html)
+- [Grabar y reproducir datos con `ros2 bag`](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
+- [Escribir un cliente de acción en C++](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html)
+- [Tests en Python](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html) y [en C++](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html)
 
 [⬅ Anterior](3_4_easynav_plugins_mapas.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_6_ros2_control.md)

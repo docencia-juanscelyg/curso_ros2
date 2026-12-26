@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <!--
   package.xml: manifiesto del paquete (formato 3, REP 149).
-  easynav_interfaces viene de EasyNav (src/externos en Rolling, ver módulo 3.1).
+  easynav_interfaces viene de EasyNav (binario de Lyrical, lo instala rosdep).
 -->
 <package format="3">
   <name>m3_4_easynav_plugins_py</name>

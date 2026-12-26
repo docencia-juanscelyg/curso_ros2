@@ -191,12 +191,12 @@ Comprobación: con el robot del curso en Gazebo (`use_ros2_control:=true`), avan
 3. Si la comunicación es lenta (más de 1 ms), no bloquees el bucle: usa un hilo propio o el modo asíncrono del componente (`is_async`, visible en `ros2 control list_hardware_components`).
 4. Usa el **mismo** `ros2_control.yaml` que en simulación: si la odometría no cuadra, el problema está en `wheel_radius`/`wheel_separation` o en las unidades de los encoders, no en el controlador.
 
-Material de referencia: [Writing a new controller](https://control.ros.org/rolling/doc/ros2_controllers/doc/writing_new_controller.html), [Writing a Hardware Component](https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html) y los [ejemplos de ros2_control_demos](https://control.ros.org/rolling/doc/ros2_control_demos/doc/index.html) (el ejemplo 2 es un robot diferencial).
+Material de referencia: [Writing a new controller](https://control.ros.org/lyrical/doc/ros2_controllers/doc/writing_new_controller.html), [Writing a Hardware Component](https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html) y los [ejemplos de ros2_control_demos](https://control.ros.org/lyrical/doc/ros2_control_demos/doc/index.html) (el ejemplo 2 es un robot diferencial).
 
 ## Para saber más
 
 - [Referencias del módulo «3.6 ros2_control»](../3_6_ros2_control.md#8-para-saber-más)
-- [ros2_control: Getting Started](https://control.ros.org/rolling/doc/getting_started/getting_started.html)
-- [Writing a Hardware Component](https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html)
+- [ros2_control: Getting Started](https://control.ros.org/lyrical/doc/getting_started/getting_started.html)
+- [Writing a Hardware Component](https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html)
 
 [⬅ Volver al módulo 3.6](../3_6_ros2_control.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

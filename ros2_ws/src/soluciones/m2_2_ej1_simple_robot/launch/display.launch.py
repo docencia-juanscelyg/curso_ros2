@@ -12,7 +12,7 @@ Qué arranca:
 
 Conceptos: Command + xacro, PythonExpression para elegir un archivo,
 IfCondition + EqualsSubstitution (la alternativa no obsoleta a
-LaunchConfigurationEquals en Rolling).
+LaunchConfigurationEquals en Lyrical).
 
 Uso::
 
@@ -20,7 +20,7 @@ Uso::
     ros2 launch m2_2_ej1_simple_robot display.launch.py model:=xacro joint_states:=spinner
 
 Documentación:
-    https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
+    https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
 """
 
 from launch import LaunchDescription

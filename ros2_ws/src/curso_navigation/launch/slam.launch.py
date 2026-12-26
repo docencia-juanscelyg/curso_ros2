@@ -25,7 +25,7 @@ Uso::
 
 Documentación:
     https://github.com/SteveMacenski/slam_toolbox
-    https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/
+    https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/
 """
 
 from launch import LaunchDescription

@@ -60,7 +60,7 @@ ROS 2 permite definir **interfaces propias** en archivos de texto muy sencillos:
 | `.srv` | [Servicios](1_5_servicios.md) | Petición `---` respuesta |
 | `.action` | [Acciones](1_6_acciones.md) | Objetivo `---` resultado `---` feedback |
 
-La interfaz es el **contrato** entre nodos: nombres, tipos, unidades y significado de cada campo. A partir de ella, ROS 2 **genera el código** para cada lenguaje, de modo que un nodo en Python y otro en C++ intercambian exactamente la misma estructura, y el compilador (o el tipado de Python) te avisa si te equivocas de campo. Consulta la [especificación de interfaces](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html).
+La interfaz es el **contrato** entre nodos: nombres, tipos, unidades y significado de cada campo. A partir de ella, ROS 2 **genera el código** para cada lenguaje, de modo que un nodo en Python y otro en C++ intercambian exactamente la misma estructura, y el compilador (o el tipado de Python) te avisa si te equivocas de campo. Consulta la [especificación de interfaces](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html).
 
 ### 2.1 Sintaxis de `.msg`, `.srv` y `.action`
 
@@ -226,7 +226,7 @@ ament_export_dependencies(rosidl_default_runtime)
 
 Cada tipo anidado debe aparecer en **tres sitios**: en el archivo de la interfaz (`std_msgs/Header`), en `DEPENDENCIES` y en el `package.xml`.
 
-> **Novedad de Rolling: `rosidl_auto_generate_interfaces()`.** Rolling incluye una macro que descubre sola los archivos de `msg/`, `srv/` y `action/` y toma las dependencias del `package.xml`. El curso usa la forma explícita (`rosidl_generate_interfaces`), que funciona en todas las distribuciones y deja claro qué se genera. Si quieres probar la nueva, consulta su documentación en `/opt/ros/rolling/share/rosidl_cmake/cmake/rosidl_auto_generate_interfaces.cmake`.
+> **Novedad de Lyrical: `rosidl_auto_generate_interfaces()`.** Lyrical incluye una macro que descubre sola los archivos de `msg/`, `srv/` y `action/` y toma las dependencias del `package.xml`. El curso usa la forma explícita (`rosidl_generate_interfaces`), que funciona en todas las distribuciones y deja claro qué se genera. Si quieres probar la nueva, consulta su documentación en `/opt/ros/lyrical/share/rosidl_cmake/cmake/rosidl_auto_generate_interfaces.cmake`.
 
 ### 2.5 Cuándo crear una interfaz propia y cuándo no
 
@@ -294,7 +294,7 @@ class ObstacleDetector(Node):
         self.publisher_.publish(obstacle)
 ```
 
-> **Comprobación de tipos en Python (Rolling).** Por rendimiento, los mensajes de Python **no comprueban** el tipo ni el rango de los campos al asignarlos. `obstacle.level = 2.0` (un `float` en un `uint8`) no da error al asignarlo, pero al publicar **el proceso aborta** con `Assertion 'PyLong_Check(field)' failed`. Mientras desarrollas, ejecuta tus nodos con `ROS_PYTHON_CHECK_FIELDS=1`: el error aparece en la línea exacta de la asignación (`AssertionError: The 'level' field must be of type 'int'`).
+> **Comprobación de tipos en Python (Lyrical).** Por rendimiento, los mensajes de Python **no comprueban** el tipo ni el rango de los campos al asignarlos. `obstacle.level = 2.0` (un `float` en un `uint8`) no da error al asignarlo, pero al publicar **el proceso aborta** con `Assertion 'PyLong_Check(field)' failed`. Mientras desarrollas, ejecuta tus nodos con `ROS_PYTHON_CHECK_FIELDS=1`: el error aparece en la línea exacta de la asignación (`AssertionError: The 'level' field must be of type 'int'`).
 
 En [`obstacle_logger.py`](../../ros2_ws/src/m1_4_interfaces_py/m1_4_interfaces_py/obstacle_logger.py), las constantes también sirven para comparar:
 
@@ -607,15 +607,15 @@ Un mensaje puede contener un array de otro mensaje (`Obstacle[] obstacles`). Ant
 - Las interfaces van en un **paquete `ament_cmake` propio** con `rosidl_default_generators`, `rosidl_default_runtime` y `<member_of_group>rosidl_interface_packages</member_of_group>`.
 - Cada tipo anidado se declara en la interfaz, en `DEPENDENCIES` y en el `package.xml`.
 - En Python: `from pkg.msg import Tipo`. En C++: `#include "pkg/msg/tipo_snake.hpp"` y enlazar con `${pkg_TARGETS}`.
-- En Rolling, Python no comprueba los tipos de los campos por defecto: usa `ROS_PYTHON_CHECK_FIELDS=1` al desarrollar.
+- En Lyrical, Python no comprueba los tipos de los campos por defecto: usa `ROS_PYTHON_CHECK_FIELDS=1` al desarrollar.
 - Reutiliza los tipos estándar siempre que puedas y crea interfaces propias solo cuando aportan significado.
 
 ## 8. Para saber más
 
-- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html)
-- [Crear interfaces propias (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html)
-- [Definir y usar una interfaz en el mismo paquete](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Single-Package-Define-And-Use-Interface.html)
-- [Topics, servicios y acciones](https://docs.ros.org/en/rolling/ROS-Framework/Interfaces-Topics-Services-Actions.html)
+- [Especificación de interfaces (tipos, arrays, constantes)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Interface-specifications.html)
+- [Crear interfaces propias (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html)
+- [Definir y usar una interfaz en el mismo paquete](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Single-Package-Define-And-Use-Interface.html)
+- [Topics, servicios y acciones](https://docs.ros.org/en/lyrical/ROS-Framework/Interfaces-Topics-Services-Actions.html)
 - [Definición de interfaces (artículo de diseño)](https://design.ros2.org/articles/interface_definition.html)
 - [`rosidl_default_generators` en el índice de paquetes](https://index.ros.org/p/rosidl_default_generators/)
 - [REP 103: unidades y convenciones de coordenadas](https://reps.openrobotics.org/rep-0103/)

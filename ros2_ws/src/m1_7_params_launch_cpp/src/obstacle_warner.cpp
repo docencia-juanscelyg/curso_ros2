@@ -18,8 +18,8 @@
 //   ros2 run m1_7_params_launch_cpp obstacle_warner --ros-args -p threshold:=0.8
 //
 // Documentación oficial
-//   - Parámetros: https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html
-//   - Logging: https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Logging/About-Logging.html
+//   - Parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html
+//   - Logging: https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Logging/About-Logging.html
 
 #include <memory>
 
@@ -48,7 +48,7 @@ public:
     // Recibimos el mensaje por referencia constante: no se copia y no
     // podemos modificarlo por error.
     // ERROR TÍPICO: copiar firmas de tutoriales antiguos como
-    // void(std::shared_ptr<Range> msg). En Rolling esa firma (shared_ptr a
+    // void(std::shared_ptr<Range> msg). En Lyrical esa firma (shared_ptr a
     // mensaje NO constante) está marcada como obsoleta y da un warning.
     subscription_ = this->create_subscription<sensor_msgs::msg::Range>(
       "range", 10,

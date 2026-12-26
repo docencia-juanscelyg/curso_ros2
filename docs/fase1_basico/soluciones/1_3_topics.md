@@ -33,7 +33,7 @@ ros2 topic list -t
 /turtle1/pose [turtlesim_msgs/msg/Pose]
 ```
 
-> En Rolling, los mensajes propios de turtlesim (`Pose`, `Color`) están en el paquete **`turtlesim_msgs`**, no en `turtlesim`. Los tutoriales antiguos que escriben `turtlesim/msg/Pose` fallan con `The passed message type is invalid`.
+> En Lyrical, los mensajes propios de turtlesim (`Pose`, `Color`) están en el paquete **`turtlesim_msgs`**, no en `turtlesim`. Los tutoriales antiguos que escriben `turtlesim/msg/Pose` fallan con `The passed message type is invalid`.
 
 **2. Frecuencia de la pose:**
 
@@ -216,7 +216,7 @@ Ideas para ampliar el reto:
 ## Para saber más
 
 - [Referencias del módulo «1.3 Topics: publicar y suscribirse»](../1_3_topics.md#8-para-saber-más)
-- [Topics (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html)
-- [Entender los topics (tutorial con turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)
+- [Topics (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html)
+- [Entender los topics (tutorial con turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)
 
 [⬅ Volver al módulo 1.3](../1_3_topics.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

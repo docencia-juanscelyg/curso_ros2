@@ -21,9 +21,9 @@
 //   # En otra terminal: ros2 run turtlesim turtlesim_node
 //
 // Documentación oficial
-//   - Nodos: https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html
+//   - Nodos: https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html
 //   - Entender los nodos:
-//     https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html
 
 #include <algorithm>
 #include <chrono>

@@ -282,8 +282,8 @@ on: [push, pull_request]
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
-    # Imagen oficial de ROS 2 Rolling: ya trae ROS base, colcon y rosdep.
-    container: ros:rolling
+    # Imagen oficial de ROS 2 Lyrical: ya trae ROS base, colcon y rosdep.
+    container: ros:lyrical
     defaults:
       run:
         shell: bash
@@ -299,12 +299,12 @@ jobs:
 
       - name: Compilar
         run: |
-          source /opt/ros/rolling/setup.bash
+          source /opt/ros/lyrical/setup.bash
           colcon build --symlink-install --event-handlers console_cohesion+
 
       - name: Tests
         run: |
-          source /opt/ros/rolling/setup.bash
+          source /opt/ros/lyrical/setup.bash
           source install/setup.bash
           colcon test --event-handlers console_cohesion+
           # colcon test no falla aunque fallen tests; test-result sí (código 1).
@@ -316,18 +316,18 @@ Decisiones y respuestas a las preguntas:
 - **Por qué `colcon test-result --verbose` al final**: `colcon test` devuelve 0 aunque fallen tests; `colcon test-result` devuelve 1 si hay algún fallo o error, y eso hace fallar el paso.
 - **Aislamiento**: en la CI, `colcon test` ejecuta paquetes en paralelo igual que en tu equipo; los tests de integración del curso ya usan `EnableRmwIsolation()` o el ejecutor aislado, así que no se interfieren.
 - **Qué dejar fuera**: nada de lo que hay en `test/` necesita Gazebo ni pantalla, así que todos los tests pueden ir a la CI. Lo que **no** se ejecuta en CI son los launch de simulación (`safety_sim.launch.py`): son lentos, necesitan renderizado y su resultado depende de la carga de la máquina. Para ellos está el test de regresión con un bag grabado.
-- **No descargar todo cada vez**: (a) una imagen Docker propia con las dependencias ya instaladas (`FROM ros:rolling` + `rosdep install`), publicada en un registro y usada como `container:`; (b) `actions/cache` para `~/.ros/rosdep` y para `build/` e `install/`; (c) `--packages-up-to` o `--packages-select` con los paquetes cambiados.
+- **No descargar todo cada vez**: (a) una imagen Docker propia con las dependencias ya instaladas (`FROM ros:lyrical` + `rosdep install`), publicada en un registro y usada como `container:`; (b) `actions/cache` para `~/.ros/rosdep` y para `build/` e `install/`; (c) `--packages-up-to` o `--packages-select` con los paquetes cambiados.
 - **Alternativa**: las acciones mantenidas por ROS Tooling, [`setup-ros`](https://github.com/ros-tooling/setup-ros) y [`action-ros-ci`](https://github.com/ros-tooling/action-ros-ci), hacen estos pasos (y la caché) con pocas líneas.
 - **Ojo**: instalar las dependencias de todos los paquetes del curso incluye Gazebo (por `curso_robot_gazebo`), que pesa mucho. Si solo quieres probar algunos paquetes, limita `rosdep install` a sus carpetas.
 
-> **El CI del propio curso.** El repositorio tiene su CI en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), que lleva esta propuesta más lejos: clona los stacks de la fase 3, resuelve todo con rosdep, falla si un paquete del curso compila con avisos (APIs obsoletas) y se ejecuta también cada lunes para detectar los cambios de Rolling. Los pasos están en [`tools/ci.sh`](../../../tools/ci.sh), que puedes ejecutar en tu equipo con Docker.
+> **El CI del propio curso.** El repositorio tiene su CI en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml), que lleva esta propuesta más lejos: resuelve todo con rosdep, falla si un paquete del curso compila con avisos (APIs obsoletas), avisa cuando Nav2, EasyNav, ros2_control o MoveIt publican una versión distinta de la documentada y se ejecuta también cada lunes para detectar esas actualizaciones. Los pasos están en [`tools/ci.sh`](../../../tools/ci.sh), que puedes ejecutar en tu equipo con Docker.
 
-Documentación: [GitHub Actions](https://docs.github.com/en/actions), [imagen `ros` en Docker Hub](https://hub.docker.com/_/ros), [tests desde la línea de órdenes](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/CLI.html).
+Documentación: [GitHub Actions](https://docs.github.com/en/actions), [imagen `ros` en Docker Hub](https://hub.docker.com/_/ros), [tests desde la línea de órdenes](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/CLI.html).
 
 ## Para saber más
 
 - [Referencias del módulo «2.8 Testing: unitarios, integración y regresión con bags»](../2_8_testing.md#8-para-saber-más)
-- [Testing (tutorial general)](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/About-testing.html)
-- [Tests en Python con pytest](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html)
+- [Testing (tutorial general)](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/About-testing.html)
+- [Tests en Python con pytest](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html)
 
 [⬅ Volver al módulo 2.8](../2_8_testing.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

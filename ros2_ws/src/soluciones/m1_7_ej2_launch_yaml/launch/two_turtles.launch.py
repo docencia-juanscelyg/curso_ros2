@@ -12,7 +12,7 @@ Uso::
     # en otra terminal, mueve la tortuga 1:
     ros2 run turtlesim turtle_teleop_key --ros-args -r __ns:=/turtlesim1
 
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

@@ -27,9 +27,9 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar la arquitectura de [ros2_control](https://control.ros.org/rolling/doc/getting_started/getting_started.html): *controller manager*, controladores, *resource manager*, componentes de hardware e interfaces de mando y de estado.
+- Explicar la arquitectura de [ros2_control](https://control.ros.org/lyrical/doc/getting_started/getting_started.html): *controller manager*, controladores, *resource manager*, componentes de hardware e interfaces de mando y de estado.
 - Describir el hardware de un robot con el bloque `<ros2_control>` del URDF y cargar los controladores desde un YAML.
-- Mover el robot del curso con [`diff_drive_controller`](https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html), tanto en Gazebo como sobre un hardware simulado, sin cambiar ni una línea del controlador.
+- Mover el robot del curso con [`diff_drive_controller`](https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html), tanto en Gazebo como sobre un hardware simulado, sin cambiar ni una línea del controlador.
 - Escribir en C++ un componente de hardware (`SystemInterface`) y exportarlo con pluginlib.
 - Listar, activar y desactivar controladores desde la línea de comandos y desde un nodo propio (Python y C++).
 
@@ -60,7 +60,7 @@ Tres implementaciones de lo mismo, que se comportan distinto: lo que funciona en
 
 ## 2. La solución
 
-[**ros2_control**](https://control.ros.org/rolling/) separa el problema en dos mitades que se comunican por una interfaz fija:
+[**ros2_control**](https://control.ros.org/lyrical/) separa el problema en dos mitades que se comunican por una interfaz fija:
 
 - **Controladores**: algoritmos genéricos (un controlador diferencial, uno de trayectorias para un brazo, un *broadcaster* de estados…). No saben qué hardware hay debajo. Son *plugins* que se cargan en marcha.
 - **Componentes de hardware**: el código que habla con los motores (o con Gazebo, o con una simulación sencilla). No saben qué controlador hay encima. También son *plugins*.
@@ -105,7 +105,7 @@ flowchart TB
 | **Controlador** | *Plugin* con un método `update()` que lee estados y escribe mandos. Suele tener también topics propios | `diff_drive_controller`, `joint_state_broadcaster` |
 | **spawner** | Programa que pide al controller_manager que cargue, configure y active un controlador, y termina | Uno por controlador en los launch |
 
-Los controladores disponibles están en el paquete [`ros2_controllers`](https://control.ros.org/rolling/doc/ros2_controllers/doc/controllers_index.html): diferencial, Ackermann, trayectorias de articulaciones, PID, *broadcasters* de IMU y de fuerza…
+Los controladores disponibles están en el paquete [`ros2_controllers`](https://control.ros.org/lyrical/doc/ros2_controllers/doc/controllers_index.html): diferencial, Ackermann, trayectorias de articulaciones, PID, *broadcasters* de IMU y de fuerza…
 
 ### 2.2 El bucle de control: read, update, write
 
@@ -131,7 +131,7 @@ sequenceDiagram
 
 Como todo ocurre en el mismo proceso y en el mismo hilo, no hay mensajes de ROS entre controlador y hardware: las interfaces son variables compartidas en memoria. Eso permite bucles de cientos o miles de Hz con retardo predecible, algo imposible con topics.
 
-> **Tiempo real:** el hilo del bucle pide al sistema operativo la política de planificación `SCHED_FIFO`. Sin permisos de tiempo real verás el aviso `Could not enable FIFO RT scheduling policy ... (Operation not permitted)`. Para aprender y simular no importa; con un robot real conviene configurar los permisos como explica la [guía del controller_manager](https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html).
+> **Tiempo real:** el hilo del bucle pide al sistema operativo la política de planificación `SCHED_FIFO`. Sin permisos de tiempo real verás el aviso `Could not enable FIFO RT scheduling policy ... (Operation not permitted)`. Para aprender y simular no importa; con un robot real conviene configurar los permisos como explica la [guía del controller_manager](https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/userdoc.html).
 
 ### 2.3 Ciclo de vida del hardware y de los controladores
 
@@ -202,7 +202,7 @@ Y los controladores, en un YAML (`curso_robot_description/config/ros2_control.ya
     angular.z.max_acceleration: 2.0
 ```
 
-> **Nota de Rolling:** los parámetros de `diff_drive_controller` han cambiado respecto a tutoriales antiguos. `publish_rate` **ya no existe** (la odometría se publica en cada ciclo, a `update_rate`: 100 Hz aquí) y tampoco `linear.x.min_acceleration`; los límites de frenada y de marcha atrás tienen parámetros propios (`linear.x.max_deceleration`, `linear.x.max_acceleration_reverse`…). Comprueba siempre la [página del controlador](https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html) de Rolling.
+> **Nota de Lyrical:** los parámetros de `diff_drive_controller` han cambiado respecto a tutoriales antiguos. `publish_rate` **ya no existe** (la odometría se publica en cada ciclo, a `update_rate`: 100 Hz aquí) y tampoco `linear.x.min_acceleration`; los límites de frenada y de marcha atrás tienen parámetros propios (`linear.x.max_deceleration`, `linear.x.max_acceleration_reverse`…). Comprueba siempre la [página del controlador](https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html) de Lyrical.
 
 ### 2.5 El robot del curso con ros2_control
 
@@ -393,7 +393,7 @@ PLUGINLIB_EXPORT_CLASS(
   m3_6_ros2_control_cpp::DiffBotSimHardware, hardware_interface::SystemInterface)
 ```
 
-> **Nota de Rolling:** muchos tutoriales usan la firma antigua `on_init(const hardware_interface::HardwareInfo &)` e implementan `export_state_interfaces()` y `export_command_interfaces()` con punteros a variables propias. En Rolling, `on_init` recibe `HardwareComponentInterfaceParams`, la clase base crea las interfaces declaradas en el URDF y se accede a ellas con `set_state()`, `get_state()`, `set_command()` y `get_command()`. El ejemplo usa la forma actual, la que describe la guía [Writing a Hardware Component](https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html).
+> **Nota de Lyrical:** muchos tutoriales usan la firma antigua `on_init(const hardware_interface::HardwareInfo &)` e implementan `export_state_interfaces()` y `export_command_interfaces()` con punteros a variables propias. En Lyrical, `on_init` recibe `HardwareComponentInterfaceParams`, la clase base crea las interfaces declaradas en el URDF y se accede a ellas con `set_state()`, `get_state()`, `set_command()` y `get_command()`. El ejemplo usa la forma actual, la que describe la guía [Writing a Hardware Component](https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html).
 
 **pluginlib.** Tres piezas hacen que el controller_manager encuentre la clase por su nombre:
 
@@ -414,7 +414,7 @@ PLUGINLIB_EXPORT_CLASS(
 
    ```cmake
    add_library(${PROJECT_NAME} SHARED src/diffbot_sim_hardware.cpp)
-   # ament_target_dependencies está obsoleto en Rolling: enlazamos con los targets.
+   # ament_target_dependencies está obsoleto en Lyrical: enlazamos con los targets.
    target_link_libraries(${PROJECT_NAME} PUBLIC
      ${hardware_interface_TARGETS} ${rclcpp_TARGETS} ${rclcpp_lifecycle_TARGETS}
      pluginlib::pluginlib)
@@ -519,7 +519,7 @@ Tras 5 s con la orden (0.2 m/s, 0.5 rad/s), los valores medidos con `ros2 topic 
 
 ## 4. Inspección y depuración
 
-La CLI `ros2 control` (paquete [`ros2controlcli`](https://control.ros.org/rolling/doc/ros2_control/ros2controlcli/doc/userdoc.html)) habla con los servicios del controller_manager. Salida real con `diffbot_sim.launch.py` en marcha:
+La CLI `ros2 control` (paquete [`ros2controlcli`](https://control.ros.org/lyrical/doc/ros2_control/ros2controlcli/doc/userdoc.html)) habla con los servicios del controller_manager. Salida real con `diffbot_sim.launch.py` en marcha:
 
 ```text
 $ ros2 control list_controllers
@@ -559,22 +559,12 @@ Otras órdenes útiles:
 |---|---|
 | `ros2 control switch_controllers --deactivate diff_drive_controller` | Lo mismo que el `controller_client` del ejemplo |
 | `ros2 control list_controller_types` | Controladores instalados que se pueden cargar |
-| `ros2 node list` | Además de los controladores, en Rolling aparece un nodo por componente de hardware (`/curso_robot_system`) |
+| `ros2 node list` | Además de los controladores, en Lyrical aparece un nodo por componente de hardware (`/curso_robot_system`) |
 | `ros2 topic hz /odom` | 100 Hz: la odometría se publica en cada ciclo |
 | `ros2 param get /diff_drive_controller wheel_separation` | Los parámetros de cada controlador son parámetros de su nodo |
 | `ros2 run rqt_controller_manager rqt_controller_manager` | Interfaz gráfica para ver y cambiar el estado de los controladores |
 
-> **Nota de Rolling: `rqt_controller_manager` no tiene binario.** El paquete forma parte de la release de ros2_control para Rolling (6.14.0), pero el buildfarm solo genera su paquete de fuentes: no hay trabajo binario para Ubuntu 26.04 y `apt-cache policy ros-rolling-rqt-controller-manager` no da ningún candidato, ni en el repositorio principal ni en el de pruebas. Sus dependencias sí se resuelven con rosdep, así que se compila desde el código, en la misma versión que el resto de ros2_control instalado. Para no compilar otra vez todo ros2_control (y tapar a los binarios), se clona **solo esa carpeta** con un *sparse checkout*:
->
-> ```bash
-> cd ~/ws/ros_ws/src/curso_ros2/ros2_ws/src/externos
-> dpkg -s ros-rolling-controller-manager | grep Version     # 6.14.0-1resolute...: usa ese tag
-> git clone --filter=blob:none --sparse --depth 1 --branch 6.14.0 \
->     https://github.com/ros-controls/ros2_control.git
-> git -C ros2_control sparse-checkout set rqt_controller_manager
-> cd ../.. && rosdep install --from-paths src --ignore-src -r -y
-> colcon build --symlink-install --packages-select rqt_controller_manager
-> ```
+> `rqt_controller_manager` se instala con apt (`ros-lyrical-rqt-controller-manager`); el paquete del módulo lo declara, así que rosdep lo instala.
 >
 > Al abrirlo, el desplegable **namespace** aparece vacío aunque el `controller_manager` esté en marcha: el plugin lo ha encontrado, pero no lo selecciona. Elige `/controller_manager` en la lista.
 
@@ -619,7 +609,7 @@ Los parámetros de `<hardware><param name="...">` llegan en `get_hardware_info()
 
 <details><summary>Pista</summary>
 
-Para (a), parte del tutorial [Writing a new controller](https://control.ros.org/rolling/doc/ros2_controllers/doc/writing_new_controller.html) y recuerda que `update()` corre en el hilo de tiempo real: recibe el láser con un buffer de tiempo real (`realtime_tools`), no con una cola sin límite. Para (b), lo más delicado es `on_activate`: lee la posición actual de los motores antes de aceptar órdenes.
+Para (a), parte del tutorial [Writing a new controller](https://control.ros.org/lyrical/doc/ros2_controllers/doc/writing_new_controller.html) y recuerda que `update()` corre en el hilo de tiempo real: recibe el láser con un buffer de tiempo real (`realtime_tools`), no con una cola sin límite. Para (b), lo más delicado es `on_activate`: lee la posición actual de los motores antes de aceptar órdenes.
 
 </details>
 
@@ -637,16 +627,16 @@ Para (a), parte del tutorial [Writing a new controller](https://control.ros.org/
 
 ## 8. Para saber más
 
-- [ros2_control: Getting Started](https://control.ros.org/rolling/doc/getting_started/getting_started.html)
-- [Writing a Hardware Component](https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html)
-- [controller_manager](https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html)
-- [diff_drive_controller](https://control.ros.org/rolling/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html)
-- [joint_state_broadcaster](https://control.ros.org/rolling/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html)
-- [Lista de controladores de ros2_controllers](https://control.ros.org/rolling/doc/ros2_controllers/doc/controllers_index.html)
-- [Writing a new controller](https://control.ros.org/rolling/doc/ros2_controllers/doc/writing_new_controller.html)
-- [ros2controlcli (`ros2 control`)](https://control.ros.org/rolling/doc/ros2_control/ros2controlcli/doc/userdoc.html)
-- [gz_ros2_control: ros2_control en Gazebo](https://control.ros.org/rolling/doc/gz_ros2_control/doc/index.html)
-- [ros2_control_demos: ejemplos oficiales](https://control.ros.org/rolling/doc/ros2_control_demos/doc/index.html)
-- [pluginlib: crear y usar plugins](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
+- [ros2_control: Getting Started](https://control.ros.org/lyrical/doc/getting_started/getting_started.html)
+- [Writing a Hardware Component](https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html)
+- [controller_manager](https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/userdoc.html)
+- [diff_drive_controller](https://control.ros.org/lyrical/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html)
+- [joint_state_broadcaster](https://control.ros.org/lyrical/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html)
+- [Lista de controladores de ros2_controllers](https://control.ros.org/lyrical/doc/ros2_controllers/doc/controllers_index.html)
+- [Writing a new controller](https://control.ros.org/lyrical/doc/ros2_controllers/doc/writing_new_controller.html)
+- [ros2controlcli (`ros2 control`)](https://control.ros.org/lyrical/doc/ros2_control/ros2controlcli/doc/userdoc.html)
+- [gz_ros2_control: ros2_control en Gazebo](https://control.ros.org/lyrical/doc/gz_ros2_control/doc/index.html)
+- [ros2_control_demos: ejemplos oficiales](https://control.ros.org/lyrical/doc/ros2_control_demos/doc/index.html)
+- [pluginlib: crear y usar plugins](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
 
 [⬅ Anterior](3_5_comparativa_nav2_easynav.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_7_percepcion.md)

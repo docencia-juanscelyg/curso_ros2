@@ -40,7 +40,7 @@
 
 | Comando | Qué hace |
 |---|---|
-| `source /opt/ros/rolling/setup.bash` | Activa ROS 2 Rolling (underlay) en esta terminal (0) |
+| `source /opt/ros/lyrical/setup.bash` | Activa ROS 2 Lyrical (underlay) en esta terminal (0) |
 | `source install/setup.bash` | Activa el workspace compilado (overlay) y su underlay; se ejecuta desde `ros2_ws/` (0, 1.1) |
 | `source install/local_setup.bash` | Activa solo este workspace, sin su underlay (1.1) |
 | `echo $AMENT_PREFIX_PATH \| tr ':' '\n'` | Muestra las capas activas en orden de búsqueda (1.1) |
@@ -172,7 +172,7 @@
 | `ros2 run tf2_ros tf2_echo <destino> <origen>` | Imprime cada segundo la transformación entre dos frames (2.1) |
 | `ros2 run tf2_ros tf2_monitor <destino> <origen>` | Mide la cadena, la frecuencia y el retraso de las TF (2.1) |
 | `ros2 run tf2_tools view_frames` | Escucha 5 s y genera `frames_<fecha>.pdf/.gv` con el árbol (2.1) |
-| `ros2 run tf2_ros static_transform_publisher --x X --z Z --yaw Y --frame-id P --child-frame-id H` | Publica una TF estática (en Rolling, solo con argumentos con nombre) (2.1) |
+| `ros2 run tf2_ros static_transform_publisher --x X --z Z --yaw Y --frame-id P --child-frame-id H` | Publica una TF estática (en Lyrical, solo con argumentos con nombre) (2.1) |
 | `ros2 topic info /tf_static -v` | Publicadores y QoS (`TRANSIENT_LOCAL`) de las TF estáticas (2.1) |
 
 ## URDF y xacro
@@ -230,7 +230,7 @@
 
 ## Navegación: SLAM y Nav2
 
-Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/externos < fase3.repos`, en `ros2_ws/`).
+Nav2 y slam_toolbox se instalan con rosdep desde apt, como el resto de dependencias.
 
 | Comando | Qué hace |
 |---|---|
@@ -250,7 +250,7 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 |---|---|
 | `ros2 launch curso_navigation easynav.launch.py` | Simulación + EasyNav para curso_robot (3.3) |
 | `ros2 launch curso_navigation easynav.launch.py nav2_bridge:=true` | Lo mismo, con el puente `NavigateToPose` (3.5) |
-| `ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml` | PlayGround del Kobuki (3.3) |
+| `ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml gui:=false` + `gz sim -g` | PlayGround del Kobuki (3.3); en Lyrical, la ventana de Gazebo se abre aparte |
 | `ros2 easynav nav_state --duration 3` | Contenido del NavState (3.3) |
 | `ros2 easynav goal_info --duration 3` | Objetivo activo y distancias (3.3) |
 | `ros2 easynav navigation_control --duration 3` | Mensajes del protocolo `/easynav_control` (3.3) |
@@ -270,7 +270,7 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 | `ros2 service call /patrol_manager/pause std_srvs/srv/SetBool "{data: true}"` | Pausa la patrulla (`false` la reanuda) (P3) |
 | `ros2 launch p3_autonomous_nav_py p3.launch.py patrol_file:=$PWD/ruta.yaml record:=true` | Patrulla con otra ruta, grabando la misión en un bag (P3) |
 | `ros2 lifecycle set /patrol_manager deactivate` | Detiene la misión entera; `activate` la reanuda por el mismo waypoint (P3) |
-| `vcs export --exact src/externos > fase3_exacto.repos` | Fija los commits exactos de los repositorios clonados (P3) |
+| `dpkg-query -W -f='${Package} ${Version}\n' 'ros-lyrical-*'` | Lista las versiones de ROS instaladas, para guardarlas con los resultados (P3) |
 
 ## ros2_control
 
@@ -283,7 +283,6 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 | `ros2 control switch_controllers --deactivate <c> --activate <c>` | Activa o desactiva controladores (3.6) |
 | `ros2 control list_controller_types` | Tipos de controlador disponibles (plugins) (3.6) |
 | `ros2 run rqt_controller_manager rqt_controller_manager` | Interfaz gráfica del controller_manager; elige `/controller_manager` en el desplegable (3.6) |
-| `git -C src/externos clone --filter=blob:none --sparse --depth 1 --branch 6.14.0 https://github.com/ros-controls/ros2_control.git` y `git -C src/externos/ros2_control sparse-checkout set rqt_controller_manager` | Clona solo `rqt_controller_manager`, que no tiene binario para Ubuntu 26.04 (3.6) |
 
 ## Percepción
 
@@ -302,7 +301,7 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 | `ros2 run <pkg> <exe> --ros-args -r __ns:=/robot2` | Ejecuta un nodo en un namespace (3.9) |
 | `ros2 launch curso_robot_gazebo multi_robot.launch.py` | Dos robots con namespaces en Gazebo (3.9) |
 | `RMW_IMPLEMENTATION=rmw_zenoh_cpp ros2 run rmw_zenoh_cpp rmw_zenohd` | Router de Zenoh (los nodos también necesitan `RMW_IMPLEMENTATION=rmw_zenoh_cpp`) (3.9) |
-| `docker run -it --rm --net=host microros/micro-ros-agent:rolling udp4 --port 8888` | Agente de micro-ROS en Docker (3.9) |
+| `docker run -it --rm --net=host microros/micro-ros-agent:lyrical udp4 --port 8888` | Agente de micro-ROS en Docker (3.9) |
 
 ## MoveIt
 
@@ -329,7 +328,7 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 
 | Comando | Qué hace |
 |---|---|
-| `ros2 bag record -o <bag> --topics /a /b` | Graba esos topics (en Rolling, los topics van tras `--topics`) (1.8) |
+| `ros2 bag record -o <bag> --topics /a /b` | Graba esos topics (en Lyrical, los topics van tras `--topics`) (1.8) |
 | `ros2 bag record -o <bag> -a` | Graba todos los topics (1.8) |
 | `ros2 bag info <bag>` | Duración, número de mensajes y topics de un bag (1.8) |
 | `ros2 bag play <bag>` | Reproduce un bag (1.8) |
@@ -338,7 +337,7 @@ Nav2 y slam_toolbox se compilan desde `src/externos` (`vcs import --shallow src/
 
 ## Herramientas gráficas
 
-En Rolling, los plugins de rqt **no están en el PATH**: se lanzan con `ros2 run` o desde `rqt` → *Plugins*.
+En Lyrical, los plugins de rqt **no están en el PATH**: se lanzan con `ros2 run` o desde `rqt` → *Plugins*.
 
 | Comando | Qué hace |
 |---|---|
@@ -366,23 +365,23 @@ En Rolling, los plugins de rqt **no están en el PATH**: se lanzan con `ros2 run
 
 | Comando | Qué hace |
 |---|---|
-| `docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:rolling src` | Construye la imagen del curso (desde `ros2_ws/`) (1.1) |
-| `docker image inspect ros:rolling --format '{{index .RepoDigests 0}}'` | Digest para fijar exactamente la imagen base (3.10) |
+| `docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:lyrical src` | Construye la imagen del curso (desde `ros2_ws/`) (1.1) |
+| `docker image inspect ros:lyrical --format '{{index .RepoDigests 0}}'` | Digest para fijar exactamente la imagen base (3.10) |
 
 ## Para saber más
 
-- [Herramientas de línea de comandos](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
-- [Usar colcon](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
-- [rosdep](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
-- [Escribir un listener de tf2 (Python)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html)
-- [Usar xacro para simplificar un URDF](https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
-- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
-- [Ejecutar tests en un dominio aislado](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
+- [Herramientas de línea de comandos](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
+- [Usar colcon](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
+- [rosdep](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
+- [Escribir un listener de tf2 (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html)
+- [Usar xacro para simplificar un URDF](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
+- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Ejecutar tests en un dominio aislado](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
 - [Integración de Gazebo con ROS 2](https://gazebosim.org/docs/latest/ros2_integration/)
-- [Grabar y reproducir datos](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
-- [Nav2](https://docs.nav2.org/rolling/)
+- [Grabar y reproducir datos](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
+- [Nav2](https://docs.nav2.org/lyrical/)
 - [EasyNav](https://easynavigation.github.io/latest/)
-- [ros2_control](https://control.ros.org/rolling/)
+- [ros2_control](https://control.ros.org/lyrical/)
 - [MoveIt 2](https://moveit.picknik.ai/main/)
 - [micro-ROS](https://micro.ros.org/)
 - [ros2_tracing](https://github.com/ros2/ros2_tracing)

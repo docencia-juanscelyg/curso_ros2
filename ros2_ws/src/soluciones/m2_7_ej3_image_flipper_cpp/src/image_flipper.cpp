@@ -18,7 +18,7 @@
 //   ros2 launch m2_7_ej3_image_flipper_cpp flip_chain.launch.py
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
 
 #include <cstdint>
 #include <memory>

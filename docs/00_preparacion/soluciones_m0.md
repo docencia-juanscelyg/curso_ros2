@@ -17,7 +17,7 @@
 **Radiografía de la instalación.**
 
 ```bash
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 ros2 doctor --report | grep -A4 'ROS 2 INFORMATION'
 ros2 doctor --report | grep -A1 'RMW MIDDLEWARE'
 printenv | grep -E '^(ROS|RMW)_'
@@ -27,19 +27,19 @@ Salida en el equipo de referencia:
 
 ```text
    ROS 2 INFORMATION
-distribution name      : rolling
+distribution name      : lyrical
 distribution type      : ros2
-distribution status    : rolling
-release platforms      : {'debian': ['trixie'], 'fedora': ['44', '45'], 'rhel': ['10'], 'ubuntu': ['resolute']}
+distribution status    : active
+release platforms      : {'debian': ['trixie'], 'fedora': ['43', '45'], 'rhel': ['10'], 'ubuntu': ['resolute']}
    RMW MIDDLEWARE
 middleware name    : rmw_cyclonedds_cpp
-ROS_DISTRO=rolling
+ROS_DISTRO=lyrical
 ROS_DOMAIN_ID=32
 RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 ...
 ```
 
-- **Distribución:** `rolling`.
+- **Distribución:** `lyrical`, con estado `active` (una distribución publicada y con soporte).
 - **Plataformas de Ubuntu:** `resolute` (26.04).
 - **Middleware:** el que indique `RMW MIDDLEWARE`. Si `RMW_IMPLEMENTATION` no está definida, será el predeterminado, Fast DDS (`rmw_fastrtps_cpp`).
 - **`ROS_DOMAIN_ID`:** si no aparece en `printenv`, vale `0` (el predeterminado).
@@ -62,7 +62,7 @@ El `listener` no muestra ningún mensaje. El *domain ID* separa los nodos en «r
 ROS_DOMAIN_ID=5 ros2 run demo_nodes_py listener
 ```
 
-La documentación recomienda elegir un domain ID entre **0 y 101** (ambos incluidos) para no chocar con los puertos efímeros del sistema operativo. Más detalles en [About Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html).
+La documentación recomienda elegir un domain ID entre **0 y 101** (ambos incluidos) para no chocar con los puertos efímeros del sistema operativo. Más detalles en [About Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html).
 
 ## Ejercicio 3
 
@@ -77,7 +77,7 @@ La documentación recomienda elegir un domain ID entre **0 y 101** (ambos inclui
 La línea `self.count_ += 1` aún no se había ejecutado cuando cambiaste el valor, así que el siguiente saludo es el **101**:
 
 ```text
-[INFO] [...] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 101
+[INFO] [...] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 101
 ```
 
 ## Ejercicio 4
@@ -109,7 +109,7 @@ ros2 run --prefix 'gdb --args' m0_0_hello_cpp hello_node
   "label": "ros2: run",
   "detail": "Activa el workspace y ejecuta un nodo",
   "type": "shell",
-  "command": "source /opt/ros/rolling/setup.bash && source install/setup.bash && ros2 run ${input:runPackage} ${input:runExecutable}",
+  "command": "source /opt/ros/lyrical/setup.bash && source install/setup.bash && ros2 run ${input:runPackage} ${input:runExecutable}",
   "isBackground": false,
   "problemMatcher": []
 }
@@ -142,8 +142,8 @@ Mejoras posibles:
 ## Para saber más
 
 - [Referencias del módulo 0](README.md#8-para-saber-más)
-- [IDEs y depuración con VS Code](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html)
-- [Obtener backtraces con gdb](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html)
+- [IDEs y depuración con VS Code](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html)
+- [Obtener backtraces con gdb](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html)
 - [Extensión Robot Developer Extensions for ROS 2](https://marketplace.visualstudio.com/items?itemName=Ranch-Hand-Robotics.rde-ros-2)
 
 [⬅ Volver al módulo 0](README.md) | [🏠 Índice](../../README.md)

@@ -22,7 +22,7 @@
 //   ros2 launch m3_6_ros2_control_cpp diffbot_sim.launch.py
 //
 // Documentación oficial
-//   https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
+//   https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html
 
 #ifndef M3_6_ROS2_CONTROL_CPP__DIFFBOT_SIM_HARDWARE_HPP_
 #define M3_6_ROS2_CONTROL_CPP__DIFFBOT_SIM_HARDWARE_HPP_

@@ -24,9 +24,9 @@
 //   ros2 action send_goal --feedback /charge_battery curso_interfaces/action/ChargeBattery "{target_percentage: 50.0}"
 //
 // Documentación oficial
-//   - Acciones (conceptos): https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html
+//   - Acciones (conceptos): https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html
 //   - Tutorial:
-//     https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
 
 #include <algorithm>
 #include <chrono>

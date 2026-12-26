@@ -16,10 +16,10 @@ find_package(rclcpp REQUIRED)
 
 # --- Ejecutable --------------------------------------------------------------
 add_executable(hello_node src/hello_node.cpp)
-# Rolling compila con C++20 (lo que genera `ros2 pkg create`).
+# Lyrical compila con C++20 (lo que genera `ros2 pkg create`).
 target_compile_features(hello_node PUBLIC c_std_17 cxx_std_20)
 # Enlazamos contra los targets exportados por rclcpp (forma moderna, sin
-# ament_target_dependencies, que está obsoleto en Rolling).
+# ament_target_dependencies, que está obsoleto en Lyrical).
 target_link_libraries(hello_node ${rclcpp_TARGETS})
 
 # Instalamos el ejecutable en lib/<paquete>, que es donde lo busca `ros2 run`.

@@ -26,7 +26,7 @@
 //   ros2 launch m2_6_lifecycle_cpp lidar_driver.launch.py   # todo automático
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 //   https://design.ros2.org/articles/node_lifecycle.html
 
 #include <chrono>

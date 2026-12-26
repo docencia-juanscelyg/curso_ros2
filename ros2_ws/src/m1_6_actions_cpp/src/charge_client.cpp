@@ -17,7 +17,7 @@
 //   ros2 run m1_6_actions_cpp charge_client 60       (terminal 2)
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Cpp.html
 
 #include <chrono>
 #include <cstdio>

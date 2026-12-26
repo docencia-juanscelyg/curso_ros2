@@ -24,9 +24,9 @@
 //
 // Documentación oficial
 //   - Broadcaster estático:
-//     https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Static-Broadcaster-Cpp.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Static-Broadcaster-Cpp.html
 //   - Broadcaster dinámico:
-//     https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html
 
 #include <chrono>
 #include <cmath>
@@ -60,8 +60,8 @@ public:
     // nodo por referencia (*this): el constructor recibe sus "interfaces"
     // (parámetros y topics) y crea con ellas el publicador.
     // ERROR TÍPICO: copiar `make_shared<StaticTransformBroadcaster>(this)` de
-    // tutoriales antiguos. En Rolling solo existe el constructor con
-    // NodeInterfaces y el puntero `this` no compila.
+    // tutoriales antiguos. En Lyrical el constructor con puntero está obsoleto
+    // (dentro de make_shared ni siquiera se ve el aviso): usa NodeInterfaces.
     // ERROR TÍPICO: publicar una TF fija con TransformBroadcaster en un timer.
     // Llena /tf de mensajes repetidos y caduca si el nodo se detiene.
     static_broadcaster_ = std::make_unique<tf2_ros::StaticTransformBroadcaster>(*this);

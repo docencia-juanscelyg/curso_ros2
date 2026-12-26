@@ -22,7 +22,7 @@ Cómo usarlo (solo si se cambia el comportamiento A PROPÓSITO)
     cp -r src/m2_8_testing_py/test/data/safety_regression src/m2_8_testing_cpp/test/data/
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html
 """
 
 import math

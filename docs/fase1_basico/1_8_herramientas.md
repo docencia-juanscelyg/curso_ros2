@@ -74,7 +74,7 @@ flowchart LR
 
 ### 2.1 La CLI `ros2`
 
-La [herramienta de línea de comandos `ros2`](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html) agrupa todo en subcomandos. `ros2 -h` los lista; en Rolling, con la instalación de escritorio, son estos:
+La [herramienta de línea de comandos `ros2`](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html) agrupa todo en subcomandos. `ros2 -h` los lista; en Lyrical, con la instalación de escritorio, son estos:
 
 | Comando | Para qué sirve | Módulo del curso |
 |---|---|---|
@@ -103,7 +103,7 @@ Los que más se usan para depurar son los de `topic`. `hz`, `bw` y `delay` miden
 
 ### 2.2 rqt
 
-[rqt](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/About-RQt.html) es un marco de interfaces gráficas hechas de *plugins*. Cada plugin se puede abrir dentro de la ventana `rqt` (menú *Plugins*) o por separado con su propio ejecutable:
+[rqt](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/About-RQt.html) es un marco de interfaces gráficas hechas de *plugins*. Cada plugin se puede abrir dentro de la ventana `rqt` (menú *Plugins*) o por separado con su propio ejecutable:
 
 | Plugin | Ejecutable | Qué muestra |
 |---|---|---|
@@ -116,13 +116,13 @@ En `rqt_plot`, cada serie se escribe como **topic + ruta del campo**: `/range/ra
 
 ### 2.3 RViz
 
-[RViz](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html) dibuja en 3D los datos de los sensores, el modelo del robot y sus transformaciones. Cada tipo de dato se muestra con un *display*. Para `sensor_msgs/msg/Range` existe el display **Range**, que dibuja el cono de detección del sensor con la longitud medida.
+[RViz](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html) dibuja en 3D los datos de los sensores, el modelo del robot y sus transformaciones. Cada tipo de dato se muestra con un *display*. Para `sensor_msgs/msg/Range` existe el display **Range**, que dibuja el cono de detección del sensor con la longitud medida.
 
 RViz dibuja todo respecto a un ***Fixed Frame***. El mensaje del sensor dice en qué frame se midió (`header.frame_id`, aquí `range_link`). Si el *Fixed Frame* es otro, RViz necesita una transformación entre ambos (módulo 2.1). Mientras no tengamos TF, la solución es poner como *Fixed Frame* el propio `range_link`.
 
 ### 2.4 rosbag2
 
-[rosbag2](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) graba en un **bag** los mensajes de los topics que elijas, con su instante de recepción. Al reproducirlo, vuelve a publicarlos con el mismo ritmo, y el resto del sistema no distingue si los datos vienen del sensor o del bag. Así un experimento se convierte en un **dataset** que se puede repetir, compartir y analizar.
+[rosbag2](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) graba en un **bag** los mensajes de los topics que elijas, con su instante de recepción. Al reproducirlo, vuelve a publicarlos con el mismo ritmo, y el resto del sistema no distingue si los datos vienen del sensor o del bag. Así un experimento se convierte en un **dataset** que se puede repetir, compartir y analizar.
 
 ```mermaid
 flowchart LR
@@ -151,7 +151,7 @@ Hay **tres formas de usar un bag**:
 2. **Inspeccionarlo** (`ros2 bag info`) para ver qué topics, cuántos mensajes y qué duración contiene.
 3. **Leerlo desde un programa** (`rosbag2_py`, `rosbag2_cpp`) para analizar los datos sin publicar nada. Es lo que hace el ejemplo de este módulo.
 
-Un bag es una **carpeta** con un `metadata.yaml`, que describe su contenido, y uno o varios archivos de datos. En Rolling, el formato de almacenamiento por defecto es **MCAP** (`.mcap`); también existe **sqlite3** (`.db3`), que se elige con `ros2 bag record -s sqlite3`. Los mensajes se guardan **serializados** (formato CDR), igual que viajan por la red: para usarlos hay que deserializarlos con su tipo.
+Un bag es una **carpeta** con un `metadata.yaml`, que describe su contenido, y uno o varios archivos de datos. En Lyrical, el formato de almacenamiento por defecto es **MCAP** (`.mcap`); también existe **sqlite3** (`.db3`), que se elige con `ros2 bag record -s sqlite3`. Los mensajes se guardan **serializados** (formato CDR), igual que viajan por la red: para usarlos hay que deserializarlos con su tipo.
 
 ```mermaid
 graph TD
@@ -228,7 +228,7 @@ ros2 bag record -o range_bag --topics /range
 
 El aviso `No input serialization format specified` es normal: indica que se usa el formato CDR del middleware.
 
-> ⚠️ **Cambio en Rolling:** los topics se indican con `--topics`. La forma antigua, `ros2 bag record -o range_bag /range`, que aparece en muchos tutoriales, ahora da `ros2: error: unrecognized arguments: /range`. Para grabarlo todo, usa `-a` (`--all`).
+> ⚠️ **Cambio en Lyrical:** los topics se indican con `--topics`. La forma antigua, `ros2 bag record -o range_bag /range`, que aparece en muchos tutoriales, ahora da `ros2: error: unrecognized arguments: /range`. Para grabarlo todo, usa `-a` (`--all`).
 
 **Inspeccionar:**
 
@@ -240,7 +240,7 @@ ros2 bag info range_bag
 Files:             0_range_bag_2026_12_19-21_03_45.mcap
 Bag size:          15.0 KiB
 Storage id:        mcap
-ROS Distro:        rolling
+ROS Distro:        lyrical
 Duration:          9.400066057s
 Start:             Dec 19 2026 21:03:45.248304389 (1797710625.248304389)
 End:               Dec 19 2026 21:03:54.648370446 (1797710634.648370446)
@@ -323,7 +323,7 @@ reader.set_filter(rosbag2_py.StorageFilter(topics=[opts.topic]))
 while reader.has_next():
     # read_next_ext() -> (topic, datos_serializados, t_recepción, t_publicación),
     # con los tiempos en nanosegundos.
-    # ERROR TÍPICO: usar read_next(), de tutoriales antiguos. En Rolling
+    # ERROR TÍPICO: usar read_next(), de tutoriales antiguos. En Lyrical
     # está obsoleto y avisa con un DeprecationWarning.
     _topic, data, recv_ns, _send_ns = reader.read_next_ext()
     msg = deserialize_message(data, Range)
@@ -423,7 +423,7 @@ while (reader.has_next()) {
 }
 ```
 
-**`CMakeLists.txt`.** Igual que en el resto del curso, se enlazan los *targets* de cada dependencia con `target_link_libraries`. Los nombres de los *targets* los da la variable `${paquete_TARGETS}`. `ament_target_dependencies` está obsoleto en Rolling.
+**`CMakeLists.txt`.** Igual que en el resto del curso, se enlazan los *targets* de cada dependencia con `target_link_libraries`. Los nombres de los *targets* los da la variable `${paquete_TARGETS}`. `ament_target_dependencies` está obsoleto en Lyrical.
 
 ```cmake
 find_package(rclcpp REQUIRED)
@@ -584,20 +584,20 @@ Parte de `bag_stats`: cambia el tipo esperado a `turtlesim_msgs/msg/Pose` y acum
 - `ros2 node/topic/service/param ...` responden a casi cualquier pregunta sobre el sistema. `topic hz`, `bw`, `echo --field` e `info -v` son los más útiles para depurar.
 - `rqt_graph` muestra el grafo, `rqt_console` los logs y `rqt_plot` la evolución de campos numéricos (`/topic/campo`).
 - RViz dibuja los datos respecto a un *Fixed Frame*. Sin TF, usa el frame del propio sensor.
-- `ros2 bag record --topics ...` graba en una carpeta (MCAP por defecto en Rolling); `info` la describe y `play` la reproduce (`-r`, `-l`, `--topics`).
+- `ros2 bag record --topics ...` graba en una carpeta (MCAP por defecto en Lyrical); `info` la describe y `play` la reproduce (`-r`, `-l`, `--topics`).
 - Un bag convierte un experimento en un dataset repetible: se puede reproducir para alimentar el sistema o leer desde un programa para medir.
 - Para leer un bag: `rosbag2_py.SequentialReader` + `read_next_ext()` en Python, `rosbag2_cpp::Reader` + `read_next()` en C++, y deserializar con el tipo correcto tras comprobarlo.
 
 ## 8. Para saber más
 
-- [Herramientas de línea de comandos](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
-- [Introspección y análisis](https://docs.ros.org/en/rolling/Developer-Tools/About-introspection-and-analysis.html)
-- [Grabar y reproducir datos](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
-- [Leer un bag desde Python](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-Python.html) · [desde C++](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-CPP.html)
-- [Grabar un bag desde un nodo propio (Python)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html) · [(C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html)
-- [Introducción a rqt](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/About-RQt.html) · [Usar rqt_console](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-Rqt-Console/Using-Rqt-Console.html)
-- [Guía de usuario de RViz](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
-- [Primeros pasos con ros2doctor](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Getting-Started-With-Ros2doctor.html)
+- [Herramientas de línea de comandos](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/About-Command-Line-Tools.html)
+- [Introspección y análisis](https://docs.ros.org/en/lyrical/Developer-Tools/About-introspection-and-analysis.html)
+- [Grabar y reproducir datos](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
+- [Leer un bag desde Python](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-Python.html) · [desde C++](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Reading-From-A-Bag-File-CPP.html)
+- [Grabar un bag desde un nodo propio (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html) · [(C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html)
+- [Introducción a rqt](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/About-RQt.html) · [Usar rqt_console](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-Rqt-Console/Using-Rqt-Console.html)
+- [Guía de usuario de RViz](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
+- [Primeros pasos con ros2doctor](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Getting-Started-With-Ros2doctor.html)
 - Código fuente: [rosbag2](https://github.com/ros2/rosbag2) · [ros2cli](https://github.com/ros2/ros2cli) · [RViz](https://github.com/ros2/rviz) · [rqt_plot](https://github.com/ros-visualization/rqt_plot)
 - [rosbag2 en el índice de paquetes](https://index.ros.org/p/rosbag2/)
 

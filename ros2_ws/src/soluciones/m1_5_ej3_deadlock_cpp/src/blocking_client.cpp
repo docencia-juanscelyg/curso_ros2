@@ -21,7 +21,7 @@
 //   ros2 run m1_5_ej3_deadlock_cpp blocking_client    (terminal 2: se queda colgado)
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html
 
 #include <chrono>
 #include <memory>

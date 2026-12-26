@@ -21,7 +21,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
+https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import time

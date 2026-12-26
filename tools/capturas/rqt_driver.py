@@ -104,6 +104,9 @@ def setup_plot():
     from rqt_plot.data_plot import DataPlot
     for dp in main_window().findChildren(DataPlot):
         dp.set_xlim([0.0, float(opts.get('xwidth', '25'))])
+        # rqt guarda los límites del eje Y de la gráfica anterior: sin esto, una
+        # señal entre 0 y 2 se dibuja con el eje de -2 a 10 de otra captura.
+        dp.set_autoscale(y=DataPlot.SCALE_ALL)
 
 
 def setup_console():

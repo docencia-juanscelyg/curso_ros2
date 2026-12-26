@@ -33,7 +33,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- sensor_msgs/Imu: https://docs.ros.org/en/rolling/p/sensor_msgs/msg/Imu.html
+- sensor_msgs/Imu: https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/Imu.html
 - micro-ROS: https://micro.ros.org/
 """
 

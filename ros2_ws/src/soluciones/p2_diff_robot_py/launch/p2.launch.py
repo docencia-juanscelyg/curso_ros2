@@ -20,7 +20,7 @@ Uso::
     ros2 launch p2_diff_robot_py p2.launch.py gui:=false rviz:=false autostart:=false
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

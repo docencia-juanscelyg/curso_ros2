@@ -23,7 +23,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Topics con turtlesim:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html
 """  # noqa: E501
 
 from geometry_msgs.msg import Twist

@@ -3,7 +3,7 @@
 // Función sin dependencias de ROS: así se prueba con un gtest rápido
 // (test/test_flip.cpp) y el componente solo la llama.
 // Documentación (formato de sensor_msgs/msg/Image, campos height y step):
-//   https://github.com/ros2/common_interfaces/blob/rolling/sensor_msgs/msg/Image.msg
+//   https://github.com/ros2/common_interfaces/blob/lyrical/sensor_msgs/msg/Image.msg
 
 #ifndef M2_7_EJ3_IMAGE_FLIPPER_CPP__FLIP_HPP_
 #define M2_7_EJ3_IMAGE_FLIPPER_CPP__FLIP_HPP_

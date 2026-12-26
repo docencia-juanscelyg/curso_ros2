@@ -41,9 +41,9 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Acciones (concepto):
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html
 - Navegar a una pose con Nav2:
-  https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
+  https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
 - Puente NavigateToPose de EasyNav:
   https://easynavigation.github.io/latest/developer_guide/commanding.html
 """  # noqa: E501

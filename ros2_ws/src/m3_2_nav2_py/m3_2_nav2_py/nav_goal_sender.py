@@ -35,8 +35,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Acciones: https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
-- NavigateToPose: https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
+- Acciones: https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
+- NavigateToPose: https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/
 """  # noqa: E501
 
 import math

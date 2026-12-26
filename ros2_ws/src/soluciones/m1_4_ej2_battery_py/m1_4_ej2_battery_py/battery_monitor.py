@@ -24,7 +24,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Interfaces propias:
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
 """  # noqa: E501
 
 import rclpy

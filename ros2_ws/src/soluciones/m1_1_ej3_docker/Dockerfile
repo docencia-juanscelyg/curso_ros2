@@ -1,20 +1,20 @@
 # Dockerfile del entorno del curso (solución del reto del módulo 1.1).
 #
-# Construye una imagen con ROS 2 Rolling y el workspace del curso compilado.
+# Construye una imagen con ROS 2 Lyrical y el workspace del curso compilado.
 # El contexto de construcción es la carpeta ros2_ws/src (solo código fuente:
 # así no se envían a Docker los directorios build/ e install/):
 #
 #   cd curso_ros2/ros2_ws
-#   docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:rolling src
-#   docker run --rm -it curso_ros2:rolling ros2 run m1_2_nodes_cpp graph_explorer
+#   docker build -f src/soluciones/m1_1_ej3_docker/Dockerfile -t curso_ros2:lyrical src
+#   docker run --rm -it curso_ros2:lyrical ros2 run m1_2_nodes_cpp graph_explorer
 #
 # Reglas del curso que respeta: dependencias SOLO con rosdep (que usa apt por
 # debajo), nada de pip, conda ni pixi.
 
 # --- Imagen base ---------------------------------------------------------------
 # Imagen oficial de ROS en Docker Hub (https://hub.docker.com/_/ros), etiqueta
-# "rolling": trae ROS 2 Rolling (ros-base), rosdep y colcon ya configurados.
-FROM ros:rolling
+# "lyrical": trae ROS 2 Lyrical (ros-base), rosdep y colcon ya configurados.
+FROM ros:lyrical
 
 # Evita que apt haga preguntas interactivas durante el build.
 ARG DEBIAN_FRONTEND=noninteractive

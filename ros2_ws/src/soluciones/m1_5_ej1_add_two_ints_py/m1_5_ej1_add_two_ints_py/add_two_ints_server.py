@@ -19,7 +19,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
+https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 # example_interfaces contiene interfaces de ejemplo pensadas para tutoriales.

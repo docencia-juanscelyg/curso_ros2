@@ -256,7 +256,7 @@ La ruta del A\* de NavMap es algo más corta (7.96 frente a 8.14 m) y gira la mi
 
 En RViz (`rviz/navmap.rviz` del paquete), el display `NavMapDisplay` muestra la capa `inflated_obstacles` del NavMap (ver la [captura pendiente del módulo](../3_4_easynav_plugins_mapas.md#4-inspección-y-depuración)).
 
-> **Nota de Rolling:** el servicio `/maps_manager_node/navmap/savemap` (`std_srvs/srv/Trigger`) del `NavMapMapsManager` guarda siempre en `/tmp/map.navmap` y no rellena la respuesta (está marcado como *ToDo* en el código de la rama `rolling`). Para generar archivos `.navmap`, usa las herramientas de `navmap_tools`.
+> **Nota de Lyrical:** el servicio `/maps_manager_node/navmap/savemap` (`std_srvs/srv/Trigger`) del `NavMapMapsManager` guarda siempre en `/tmp/map.navmap` y no rellena la respuesta (está marcado como *ToDo* en el código de `easynav_navmap_maps_manager` 0.5.1). Para generar archivos `.navmap`, usa las herramientas de `navmap_tools`.
 
 ## Ejercicio 4
 
@@ -343,7 +343,7 @@ Ideas para seguir: una caja de vigilancia que crezca con la velocidad, mirar tam
 ## Para saber más
 
 - [Referencias del módulo «3.4 EasyNav: plugins y mapas»](../3_4_easynav_plugins_mapas.md#8-para-saber-más)
-- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
+- [Escribir y usar plugins con pluginlib (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html)
 - [Diseño de EasyNav: nodos, plugins y reconfiguración en marcha](https://easynavigation.github.io/latest/developer_guide/design.html)
 
 [⬅ Volver al módulo 3.4](../3_4_easynav_plugins_mapas.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

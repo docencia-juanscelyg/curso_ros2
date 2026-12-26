@@ -3,7 +3,7 @@
 // Qué hace
 //   Crea un nodo llamado "hello_node" que, una vez por segundo, escribe en el
 //   log un saludo con un contador. No publica ni se suscribe a nada: sirve para
-//   comprobar que el entorno (ROS 2 Rolling + colcon + VS Code) compila, que
+//   comprobar que el entorno (ROS 2 Lyrical + colcon + VS Code) compila, que
 //   IntelliSense encuentra las cabeceras y que se puede depurar con gdb.
 //
 // Conceptos de ROS 2 que demuestra
@@ -23,10 +23,10 @@
 //
 // Documentación oficial
 //   - Crear un paquete:
-//     https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
 //   - Depurar (gdb):
-//     https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html
-//   - API de rclcpp: https://docs.ros.org/en/rolling/p/rclcpp/
+//     https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html
+//   - API de rclcpp: https://docs.ros.org/en/lyrical/p/rclcpp/
 
 // --- Cabeceras ---------------------------------------------------------------
 // <chrono> aporta los literales de tiempo (1s, 500ms...). Usarlos evita errores
@@ -77,7 +77,7 @@ private:
     // (se ve en rqt_console). Usa formato estilo printf.
     // ERROR TÍPICO: usar std::cout. No llega a /rosout, no tiene nivel de
     // severidad y no se puede filtrar.
-    RCLCPP_INFO(this->get_logger(), "¡Hola, ROS 2 Rolling! Saludo número %zu", count_);
+    RCLCPP_INFO(this->get_logger(), "¡Hola, ROS 2 Lyrical! Saludo número %zu", count_);
   }
 
   // --- Miembros ------------------------------------------------------------

@@ -12,7 +12,7 @@ Uso::
         reliability:=best_effort samples:=2000 csv_path:=/tmp/rtt_cpp.csv
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html
 """
 
 from launch import LaunchDescription

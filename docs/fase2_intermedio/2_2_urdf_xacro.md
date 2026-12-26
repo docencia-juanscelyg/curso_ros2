@@ -57,7 +57,7 @@ flowchart LR
 
 ## 2. La solución
 
-El robot se describe **una sola vez**, en un archivo [URDF](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html) (*Unified Robot Description Format*, XML). De esa descripción salen las TF (con `robot_state_publisher`), el dibujo de RViz, el modelo físico de Gazebo ([módulo 2.3](2_3_gazebo.md)) y la huella para la navegación. Como el XML de URDF es muy repetitivo, se escribe con [xacro](https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html), un lenguaje de macros que genera el URDF.
+El robot se describe **una sola vez**, en un archivo [URDF](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/URDF-Main.html) (*Unified Robot Description Format*, XML). De esa descripción salen las TF (con `robot_state_publisher`), el dibujo de RViz, el modelo físico de Gazebo ([módulo 2.3](2_3_gazebo.md)) y la huella para la navegación. Como el XML de URDF es muy repetitivo, se escribe con [xacro](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html), un lenguaje de macros que genera el URDF.
 
 ### 2.1 URDF: links y joints
 
@@ -115,7 +115,7 @@ flowchart LR
     classDef topic fill:#2e7d32,stroke:#1b5e20,color:#ffffff
 ```
 
-[`robot_state_publisher`](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html) recibe el URDF como parámetro `robot_description` y:
+[`robot_state_publisher`](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html) recibe el URDF como parámetro `robot_description` y:
 
 1. Publica en `/tf_static` las TF de todos los joints `fixed` (una vez).
 2. Se suscribe a `/joint_states` (`sensor_msgs/msg/JointState`: nombres, posiciones, velocidades y esfuerzos) y, por cada mensaje, publica en `/tf` las TF de los joints móviles con su posición actual.
@@ -360,7 +360,7 @@ Salida esperada:
 [wheel_spinner-2] [INFO] [...] [wheel_spinner]: wheel_spinner: rueda izquierda a 2.00 rad/s, derecha a 1.00 rad/s (30.0 Hz)
 ```
 
-`display.launch.py` elige la fuente de `/joint_states` con `IfCondition(EqualsSubstitution(joint_states, 'gui'))`. En Rolling, la condición `LaunchConfigurationEquals` que aparece en muchos tutoriales está obsoleta: funciona, pero emite `UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are deprecated`.
+`display.launch.py` elige la fuente de `/joint_states` con `IfCondition(EqualsSubstitution(joint_states, 'gui'))`. En Lyrical, la condición `LaunchConfigurationEquals` que aparece en muchos tutoriales está obsoleta: funciona, pero emite `UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are deprecated`.
 
 ![RViz con curso_robot y sus frames; las ruedas giran a distinta velocidad](assets/2_2_rviz_curso_robot.png)
 
@@ -524,7 +524,7 @@ ros2 topic info /robot_description -v                               # Durability
 
 <details><summary>Pista</summary>
 
-Empieza por `base_footprint → base_link` (z = radio de la rueda). Copia la estructura de una rueda del [tutorial oficial](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html) y recuerda girar el cilindro. La rueda loca debe tocar el suelo: su centro está a (radio_caster − radio_rueda) en z respecto a `base_link`. Para las inercias, usa las fórmulas de `common.xacro`. Un paquete `ament_python` con `packages=[]` puede instalar solo archivos de datos.
+Empieza por `base_footprint → base_link` (z = radio de la rueda). Copia la estructura de una rueda del [tutorial oficial](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html) y recuerda girar el cilindro. La rueda loca debe tocar el suelo: su centro está a (radio_caster − radio_rueda) en z respecto a `base_link`. Para las inercias, usa las fórmulas de `common.xacro`. Un paquete `ament_python` con `packages=[]` puede instalar solo archivos de datos.
 
 </details>
 
@@ -568,18 +568,18 @@ Para el sensor, imita `sensors.xacro` de `curso_robot_description`. Para el braz
 - Tu código solo publica el **estado de los joints**; las TF de las piezas las calcula `robot_state_publisher`.
 - `base_footprint` (en el suelo) y `base_link` (en el robot), el giro del cilindro de las ruedas y el frame óptico de la cámara son convenciones que conviene respetar.
 - `check_urdf` y `urdf_to_graphviz` validan y dibujan el modelo; RViz (RobotModel + TF) lo muestra en directo.
-- En Rolling, `LaunchConfigurationEquals` está obsoleto: usa `IfCondition(EqualsSubstitution(...))`.
+- En Lyrical, `LaunchConfigurationEquals` está obsoleto: usa `IfCondition(EqualsSubstitution(...))`.
 
 ## 8. Para saber más
 
-- [Tutoriales de URDF](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html)
-- [Construir un modelo visual desde cero](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html)
-- [Construir un modelo con articulaciones](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Building-a-Movable-Robot-Model-with-URDF.html)
-- [Añadir propiedades físicas y de colisión](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html)
-- [Usar xacro para limpiar un URDF](https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
-- [URDF con robot_state_publisher (Python)](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html) · [(C++)](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html)
-- [Exportar un URDF desde CAD](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Exporting-an-URDF-File.html)
-- [Guía de usuario de RViz](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
+- [Tutoriales de URDF](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/URDF-Main.html)
+- [Construir un modelo visual desde cero](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html)
+- [Construir un modelo con articulaciones](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Movable-Robot-Model-with-URDF.html)
+- [Añadir propiedades físicas y de colisión](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html)
+- [Usar xacro para limpiar un URDF](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
+- [URDF con robot_state_publisher (Python)](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html) · [(C++)](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html)
+- [Exportar un URDF desde CAD](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Exporting-an-URDF-File.html)
+- [Guía de usuario de RViz](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)
 - [Referencia XML de URDF](https://wiki.ros.org/urdf/XML)
 - [REP 103: unidades, ejes y frames ópticos](https://reps.openrobotics.org/rep-0103/) · [REP 105: frames de robots móviles](https://reps.openrobotics.org/rep-0105/) · [REP 120: frames de humanoides (define base_footprint)](https://reps.openrobotics.org/rep-0120/)
 - Paquetes en el índice de ROS: [urdf](https://index.ros.org/p/urdf/), [xacro](https://index.ros.org/p/xacro/), [robot_state_publisher](https://index.ros.org/p/robot_state_publisher/), [joint_state_publisher_gui](https://index.ros.org/p/joint_state_publisher_gui/)

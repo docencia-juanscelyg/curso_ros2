@@ -340,6 +340,6 @@ Ideas para ampliarlo: elegir el lado del giro al azar cuando ambos están igual 
 
 - [Referencias del módulo «2.3 Simulación con Gazebo»](../2_3_gazebo.md#8-para-saber-más)
 - [Instalación de Gazebo con ROS (tabla de versiones)](https://gazebosim.org/docs/latest/ros_installation/)
-- [Gazebo en la documentación de ROS 2 Rolling](https://docs.ros.org/en/rolling/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
+- [Gazebo en la documentación de ROS 2 Lyrical](https://docs.ros.org/en/lyrical/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
 
 [⬅ Volver al módulo 2.3](../2_3_gazebo.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

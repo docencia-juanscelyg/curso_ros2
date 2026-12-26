@@ -18,7 +18,7 @@
 //   colcon test-result --verbose
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #include <gtest/gtest.h>
 

@@ -6,7 +6,7 @@
 // salida de referencia. Como la referencia la calculó la versión Python, este
 // test comprueba además que las dos implementaciones se comportan igual.
 // Documentación:
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html
 
 #include <gtest/gtest.h>
 

@@ -12,7 +12,7 @@ Uso::
     ros2 launch m2_1_ej1_static_tf static_laser.launch.py language:=cpp
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html
 """
 
 from launch import LaunchDescription

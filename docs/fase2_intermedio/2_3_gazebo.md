@@ -7,7 +7,7 @@
 - [Objetivos de aprendizaje](#objetivos-de-aprendizaje)
 - [1. El problema](#1-el-problema)
 - [2. La solución](#2-la-solución)
-  - [2.1 Qué versión de Gazebo usar con Rolling](#21-qué-versión-de-gazebo-usar-con-rolling)
+  - [2.1 Qué versión de Gazebo usar con Lyrical](#21-qué-versión-de-gazebo-usar-con-lyrical)
   - [2.2 Las piezas: mundo SDF, modelos, sistemas y sensores](#22-las-piezas-mundo-sdf-modelos-sistemas-y-sensores)
   - [2.3 El puente Gazebo ↔ ROS 2](#23-el-puente-gazebo--ros-2)
   - [2.4 El tiempo de simulación](#24-el-tiempo-de-simulación)
@@ -27,7 +27,7 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar qué versión de Gazebo corresponde a ROS 2 Rolling y cómo se instala con rosdep a través de los paquetes *vendor*.
+- Explicar qué versión de Gazebo corresponde a ROS 2 Lyrical y cómo se instala con rosdep a través de los paquetes *vendor*.
 - Describir las piezas de una simulación: mundo SDF, modelos, sistemas (*plugins*) y sensores.
 - Configurar `ros_gz_bridge` para cruzar topics entre Gazebo y ROS 2, indicando el tipo y la dirección de cada uno.
 - Usar el tiempo de simulación (`/clock` y `use_sim_time`) en tus propios nodos.
@@ -56,20 +56,20 @@ flowchart LR
 
 Un **simulador** calcula la física del robot y del entorno y genera los datos que darían sus sensores. [**Gazebo**](https://gazebosim.org/docs/latest/getstarted/) es el simulador de referencia en ROS: simula la dinámica (motores, rozamiento, colisiones), los sensores (lidar, cámara, IMU…) y publica todo por su propio sistema de mensajería, *gz-transport*. Un nodo puente, [`ros_gz_bridge`](https://index.ros.org/p/ros_gz_bridge/), traduce esos mensajes a topics de ROS 2. Tus nodos no saben si los datos vienen de un robot real o de Gazebo: si el código funciona en simulación con los mismos topics y tipos, funcionará igual con el robot real (salvo por las diferencias físicas, que siempre existen).
 
-### 2.1 Qué versión de Gazebo usar con Rolling
+### 2.1 Qué versión de Gazebo usar con Lyrical
 
 Gazebo publica una versión con nombre cada año, y cada distribución de ROS 2 tiene una **versión recomendada**. La tabla de [instalación de Gazebo con ROS](https://gazebosim.org/docs/latest/ros_installation/) (consultada al escribir este módulo) dice:
 
 | ROS 2 | Gazebo recomendado |
 |---|---|
-| **Rolling** | **Gazebo Rotary** (versión en desarrollo) |
-| Lyrical (LTS) | Gazebo Jetty |
+| Rolling | Gazebo Rotary (versión en desarrollo) |
+| **Lyrical (LTS)** | **Gazebo Jetty** |
 | Kilted | Gazebo Ionic |
 | Jazzy (LTS) | Gazebo Harmonic |
 
-La propia tabla aclara que Rolling **sigue el desarrollo de la próxima versión de Gazebo**: sus paquetes *vendor* contienen **versiones previas** (*prereleases*) de las bibliotecas de Gazebo, compiladas desde las ramas principales, que son el mismo código que acabará siendo Gazebo Rotary. En el equipo de referencia, `gz sim --version` responde `11.0.0~pre3`. Por su parte, la [página de Gazebo de la documentación de Rolling](https://docs.ros.org/en/rolling/Integrations-and-related/Simulators/Gazebo/Gazebo.html) remite a la [REP 2000](https://reps.openrobotics.org/rep-2000/) (plataformas y versiones de cada distribución) y a la guía de gazebosim.org.
+Para Lyrical, la combinación recomendada es **Gazebo Jetty**, y así lo recoge también la tabla de [plataformas de Lyrical](https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html). En el equipo de referencia, `gz sim --version` responde `10.7.0`. Por su parte, la [página de Gazebo de la documentación de Lyrical](https://docs.ros.org/en/lyrical/Integrations-and-related/Simulators/Gazebo/Gazebo.html) remite a la [REP 2000](https://reps.openrobotics.org/rep-2000/) (plataformas y versiones de cada distribución) y a la guía de gazebosim.org.
 
-**Cómo se instala.** No instales Gazebo por separado (ni con el instalador de gazebosim.org ni con `pip`): con ROS 2 se usan los **paquetes *vendor*** (`gz_sim_vendor`, `sdformat_vendor`, `gz_transport_vendor`…), que empaquetan Gazebo dentro de `/opt/ros/rolling/opt/`. Basta con declarar en tu `package.xml` los paquetes de integración que usas y dejar que **rosdep** instale el resto:
+**Cómo se instala.** No instales Gazebo por separado (ni con el instalador de gazebosim.org ni con `pip`): con ROS 2 se usan los **paquetes *vendor*** (`gz_sim_vendor`, `sdformat_vendor`, `gz_transport_vendor`…), que empaquetan Gazebo dentro de `/opt/ros/lyrical/opt/`. Basta con declarar en tu `package.xml` los paquetes de integración que usas y dejar que **rosdep** instale el resto:
 
 ```xml
 <exec_depend>ros_gz_sim</exec_depend>      <!-- arranca Gazebo e inserta modelos -->
@@ -81,7 +81,7 @@ cd ros2_ws
 rosdep install --from-paths src --ignore-src -r -y
 ```
 
-> **Rolling:** el metapaquete `ros-rolling-ros-gz` **no existe** en apt para Rolling (otras guías lo instalan con `apt install ros-<distro>-ros-gz`). No lo necesitas: rosdep instala `ros_gz_sim`, `ros_gz_bridge` y, con ellos, los *vendor* de Gazebo.
+> **¿Y el metapaquete `ros-lyrical-ros-gz`?** Existe en apt y lo instalan muchas guías (`sudo apt install ros-lyrical-ros-gz`), pero trae todo `ros_gz`, también lo que el curso no usa. Declarando solo `ros_gz_sim` y `ros_gz_bridge`, rosdep instala lo justo y, con ellos, los *vendor* de Gazebo.
 
 ### 2.2 Las piezas: mundo SDF, modelos, sistemas y sensores
 
@@ -117,7 +117,7 @@ Así se declara un sensor dentro del URDF (fragmento de `curso_robot_description
 </gazebo>
 ```
 
-> **Rolling (Gazebo Rotary, SDF 1.12):**
+> **Lyrical (Gazebo Jetty, SDF 1.12):**
 >
 > - La etiqueta `<gz_frame_id>` de los tutoriales antiguos está **obsoleta**: se usa `<frame_id>`. Sin ella, el `frame_id` de los mensajes sería el nombre con ámbito de Gazebo (`curso_robot::...`), que no existe en el árbol TF.
 > - El sistema `JointStatePublisher` publica **en cada paso de física (1000 Hz)** si no se le pone `<update_rate>`. El robot del curso lo limita a 50 Hz.
@@ -142,7 +142,7 @@ Gazebo y ROS 2 usan sistemas de mensajería distintos: `gz topic -l` y `ros2 top
 
 ```mermaid
 flowchart LR
-    subgraph GZ ["Gazebo Rotary (gz-transport)"]
+    subgraph GZ ["Gazebo Jetty (gz-transport)"]
         DD[DiffDrive]
         JSP[JointStatePublisher]
         LID[gpu_lidar]
@@ -185,7 +185,7 @@ flowchart LR
 
 El puente solo traduce lo que figura en el YAML. Si un sensor nuevo «no aparece en ROS», lo primero es comprobar que su topic está en el puente.
 
-`/cmd_vel` es de tipo **`geometry_msgs/msg/TwistStamped`** (con cabecera), no `Twist`: es lo que esperan Nav2 y ros2_control en Rolling, y el curso lo usa desde ahora para que el robot sirva sin cambios en la fase 3.
+`/cmd_vel` es de tipo **`geometry_msgs/msg/TwistStamped`** (con cabecera), no `Twist`: es lo que esperan Nav2 y ros2_control en Lyrical, y el curso lo usa desde ahora para que el robot sirva sin cambios en la fase 3.
 
 ### 2.4 El tiempo de simulación
 
@@ -455,7 +455,7 @@ RCLCPP_WARN_THROTTLE(
 
 **Estado opcional.** «Todavía no ha llegado ningún scan» se representa con `std::optional<rclcpp::Time>` (en Python, `Time | None`).
 
-**`CMakeLists.txt`.** Se enlaza con `target_link_libraries(safety_stop ${rclcpp_TARGETS} ${sensor_msgs_TARGETS} ${geometry_msgs_TARGETS})` (`ament_target_dependencies` está obsoleto en Rolling) y el launch se instala con `install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})`.
+**`CMakeLists.txt`.** Se enlaza con `target_link_libraries(safety_stop ${rclcpp_TARGETS} ${sensor_msgs_TARGETS} ${geometry_msgs_TARGETS})` (`ament_target_dependencies` está obsoleto en Lyrical) y el launch se instala con `install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})`.
 
 **Compilar y ejecutar:**
 
@@ -615,7 +615,7 @@ ros2 run rqt_image_view rqt_image_view /camera/image_raw
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `E: Unable to locate package ros-rolling-ros-gz` | El metapaquete `ros_gz` no se publica para Rolling | Declara `ros_gz_sim` y `ros_gz_bridge` en el `package.xml` y usa `rosdep install` |
+| `[ros_gz_bridge]: ... package 'ros_gz_bridge' not found` al lanzar | No se instalaron las dependencias del paquete | Declara `ros_gz_sim` y `ros_gz_bridge` en el `package.xml` y ejecuta `rosdep install --from-paths src --ignore-src -r -y` |
 | `Package 'ros_gz_sim' not found` al lanzar | Falta instalar las dependencias | `rosdep install --from-paths src --ignore-src -r -y` |
 | El robot no se mueve con `ros2 topic pub /cmd_vel geometry_msgs/msg/Twist ...` | El puente espera `TwistStamped`; ROS no conecta tipos distintos (`ros2 topic list -t` muestra los dos tipos en `/cmd_vel`) | Publica `geometry_msgs/msg/TwistStamped` |
 | `teleop_twist_keyboard` no mueve el robot | Por defecto publica `Twist` | Añade `-p stamped:=true` |
@@ -681,7 +681,7 @@ Una máquina de dos estados (`FORWARD` y `TURN`) con **histéresis**: empieza a 
 
 ## 7. Resumen
 
-- Gazebo simula la física y los sensores del robot; con ROS 2 Rolling se usa **Gazebo Rotary**, distribuido como versión previa en los paquetes *vendor* e instalado con **rosdep** (no existe `ros-rolling-ros-gz`).
+- Gazebo simula la física y los sensores del robot; con ROS 2 Lyrical se usa **Gazebo Jetty**, distribuido en los paquetes *vendor* de ROS e instalado con **rosdep**.
 - Un mundo **SDF** contiene modelos; los **sistemas** (*plugins*) añaden física, sensores y control; los **sensores** publican en topics de Gazebo.
 - **`ros_gz_bridge`** traduce los topics que declares en su YAML, con su tipo y su dirección (`GZ_TO_ROS` o `ROS_TO_GZ`).
 - `/clock` + **`use_sim_time: true`** en todos los nodos: todos comparten el reloj de la simulación.
@@ -693,7 +693,7 @@ Una máquina de dos estados (`FORWARD` y `TURN`) con **histéresis**: empieza a 
 ## 8. Para saber más
 
 - [Instalación de Gazebo con ROS (tabla de versiones)](https://gazebosim.org/docs/latest/ros_installation/)
-- [Gazebo en la documentación de ROS 2 Rolling](https://docs.ros.org/en/rolling/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
+- [Gazebo en la documentación de ROS 2 Lyrical](https://docs.ros.org/en/lyrical/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
 - [REP 2000: plataformas y versiones de cada distribución](https://reps.openrobotics.org/rep-2000/)
 - [Primeros pasos con Gazebo](https://gazebosim.org/docs/latest/getstarted/)
 - [Mundos SDF](https://gazebosim.org/docs/latest/sdf_worlds/)
@@ -703,7 +703,7 @@ Una máquina de dos estados (`FORWARD` y `TURN`) con **histéresis**: empieza a 
 - [Insertar un modelo desde ROS 2](https://gazebosim.org/docs/latest/ros2_spawn_model/)
 - [Especificación SDF](http://sdformat.org/spec)
 - [Paquete `ros_gz_bridge`](https://index.ros.org/p/ros_gz_bridge/) y [paquete `ros_gz_sim`](https://index.ros.org/p/ros_gz_sim/)
-- [Launch para proyectos grandes (incluir launch files)](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html)
+- [Launch para proyectos grandes (incluir launch files)](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html)
 - [Paquete `teleop_twist_keyboard`](https://index.ros.org/p/teleop_twist_keyboard/)
 
 [⬅ Anterior](2_2_urdf_xacro.md) | [🏠 Índice](../../README.md) | [📂 Fase 2](README.md) | [Siguiente ➡](2_4_qos_dds.md)

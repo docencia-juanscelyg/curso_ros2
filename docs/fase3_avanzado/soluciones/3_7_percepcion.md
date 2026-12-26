@@ -144,7 +144,7 @@ La última línea es una lección importante: cuando el robot llega **más cerca
 
 **Reto abierto: un detector de *deep learning* con OpenCV DNN.**
 
-No hay una solución única. Esto es lo que se ha **comprobado** en el equipo de referencia (Ubuntu 26.04, Rolling):
+No hay una solución única. Esto es lo que se ha **comprobado** en el equipo de referencia (Ubuntu 26.04, con Rolling, antes de migrar el curso a Lyrical):
 
 - `python3-opencv` (4.10.0) incluye el módulo DNN (`cv2.dnn.readNetFromONNX`) y `libopencv-dev` incluye `opencv2/dnn.hpp`: no hay que instalar nada con pip.
 - El modelo YOLOX-S del *model zoo* de OpenCV ([página del modelo](https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_yolox)) se descarga desde Hugging Face como un archivo ONNX de unos 36 MB y se carga sin errores:
@@ -177,14 +177,14 @@ Lo que **no** se ha comprobado: la calidad de las detecciones. El modelo reconoc
 2. Las 8 400 filas de salida son predicciones sobre tres rejillas (*strides* 8, 16 y 32). Cada fila trae (cx, cy, w, h), la confianza del objeto y 80 puntuaciones de clase; las coordenadas hay que decodificarlas con la rejilla y el *stride*, como hace la función de posprocesado del [ejemplo `yolox.py` del *model zoo*](https://github.com/opencv/opencv_zoo/blob/main/models/object_detection_yolox/yolox.py). Después aplica `cv2.dnn.NMSBoxes` para quitar cajas repetidas y deshaz el redimensionado a 640x640.
 3. Publica cada caja como un `Detection2D` con `class_id` (el nombre de la clase de COCO) y `score` (la confianza): el resto del sistema no cambia.
 4. A 10 Hz en CPU, el detector no va al ritmo de la cámara (15 Hz). Con QoS *best effort* y profundidad 1 se procesará siempre la imagen más reciente y se descartarán las antiguas, en lugar de acumular retraso.
-5. Para probarlo con objetos reales, alimenta el detector con una cámara USB (paquete `v4l2_camera`) o con una foto (paquete `image_publisher`). Los dos existen en apt para Rolling: decláralos en el `package.xml` y resuélvelos con rosdep.
+5. Para probarlo con objetos reales, alimenta el detector con una cámara USB (paquete `v4l2_camera`) o con una foto (paquete `image_publisher`). Los dos existen en apt para Lyrical: decláralos en el `package.xml` y resuélvelos con rosdep.
 
 Medida para el informe: `ros2 topic hz /detections` y la diferencia entre `header.stamp` de la detección y la hora de publicación (latencia del detector), comparadas con el detector por color.
 
 ## Para saber más
 
 - [Referencias del módulo «3.7 Percepción»](../3_7_percepcion.md#8-para-saber-más)
-- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/rolling/cv_bridge)
+- [cv_bridge (código y tutoriales)](https://github.com/ros-perception/vision_opencv/tree/lyrical/cv_bridge)
 - [image_common: image_transport y camera_info_manager](https://github.com/ros-perception/image_common)
 
 [⬅ Volver al módulo 3.7](../3_7_percepcion.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

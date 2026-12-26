@@ -17,7 +17,7 @@ find_package(nav_msgs REQUIRED)
 # --- Ejecutables ------------------------------------------------------------
 # qos_talker y qos_listener comparten src/qos_utils.hpp (solo cabecera), así que
 # no hace falta una biblioteca. Enlazamos con los targets exportados
-# (${paquete}_TARGETS): ament_target_dependencies está obsoleto en Rolling.
+# (${paquete}_TARGETS): ament_target_dependencies está obsoleto en Lyrical.
 foreach(node qos_talker qos_listener)
   add_executable(${node} src/${node}.cpp)
   target_compile_features(${node} PUBLIC c_std_17 cxx_std_20)

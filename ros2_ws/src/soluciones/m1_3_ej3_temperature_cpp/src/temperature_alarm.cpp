@@ -16,7 +16,7 @@
 //   ros2 run m1_3_ej3_temperature_cpp temperature_alarm
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html
 
 #include <memory>
 

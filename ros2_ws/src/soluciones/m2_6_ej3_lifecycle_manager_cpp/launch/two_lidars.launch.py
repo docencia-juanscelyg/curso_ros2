@@ -16,7 +16,7 @@ Uso::
     ros2 launch m2_6_ej3_lifecycle_manager_cpp two_lidars.launch.py
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

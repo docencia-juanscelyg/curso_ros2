@@ -21,7 +21,7 @@ find_package(moveit_ros_planning_interface REQUIRED)
 add_executable(moveit_demo src/moveit_demo.cpp)
 target_compile_features(moveit_demo PUBLIC c_std_17 cxx_std_20)
 # Enlazamos con los targets exportados. ament_target_dependencies está
-# obsoleto en Rolling. MoveIt exporta un target por biblioteca:
+# obsoleto en Lyrical. MoveIt exporta un target por biblioteca:
 # moveit_ros_planning_interface::moveit_move_group_interface, etc.
 target_link_libraries(moveit_demo
   rclcpp::rclcpp

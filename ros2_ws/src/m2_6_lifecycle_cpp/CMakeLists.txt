@@ -16,7 +16,7 @@ find_package(sensor_msgs REQUIRED)
 
 # --- Ejecutables -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): es la forma moderna;
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(lidar_driver src/lidar_driver.cpp)
 target_compile_features(lidar_driver PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(lidar_driver ${rclcpp_TARGETS} ${rclcpp_lifecycle_TARGETS} ${lifecycle_msgs_TARGETS} ${sensor_msgs_TARGETS})

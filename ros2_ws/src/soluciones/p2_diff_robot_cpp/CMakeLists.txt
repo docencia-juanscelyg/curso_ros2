@@ -26,7 +26,7 @@ target_compile_features(guard_logic PUBLIC c_std_17 cxx_std_20)
 
 add_executable(collision_guard src/collision_guard.cpp)
 # target_link_libraries con los targets exportados (${pkg_TARGETS});
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 target_link_libraries(collision_guard
   guard_logic
   rclcpp::rclcpp

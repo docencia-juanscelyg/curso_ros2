@@ -12,7 +12,7 @@
     - m3_6_ros2_control_cpp/DiffBotSimHardware: un hardware simulado sin
       Gazebo escrito en el módulo 3.6.
     - Un driver de motores real: el mismo bloque con otro plugin.
-  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+  Documentación: https://control.ros.org/lyrical/doc/getting_started/getting_started.html
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 

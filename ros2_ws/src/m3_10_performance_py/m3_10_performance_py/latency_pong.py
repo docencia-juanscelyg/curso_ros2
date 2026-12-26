@@ -27,7 +27,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Calidad de servicio:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 from m3_10_performance_py.latency_stats import format_summary, qos_from_parameters, summarize

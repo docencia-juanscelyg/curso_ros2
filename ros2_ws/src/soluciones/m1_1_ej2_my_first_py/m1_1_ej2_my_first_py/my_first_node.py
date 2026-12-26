@@ -20,7 +20,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Crear un paquete: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
+- Crear un paquete: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import rclpy

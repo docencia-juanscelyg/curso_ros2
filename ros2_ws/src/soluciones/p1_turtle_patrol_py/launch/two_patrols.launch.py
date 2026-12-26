@@ -12,7 +12,7 @@ Uso:
     ros2 launch p1_turtle_patrol_py two_patrols.launch.py
     ros2 service call /robot2/patrol_controller/pause std_srvs/srv/SetBool "{data: true}"
 
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 import os

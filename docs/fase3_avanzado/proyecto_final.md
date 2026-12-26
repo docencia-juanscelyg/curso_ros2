@@ -301,7 +301,7 @@ Fíjate en los nombres de los argumentos: `patrol_file` y `patrol_autostart`, no
 
 Argumentos: `stack` (`nav2` o `easynav`), `gui` y `rviz` (`true`), `patrol_autostart` (`true`), `patrol_file` (la ruta), `record` (`false`) y `bag` (`p3_<stack>`).
 
-**Compilar y ejecutar** (con los stacks de `src/externos` ya compilados):
+**Compilar y ejecutar** (con las dependencias de la fase instaladas):
 
 ```bash
 colcon build --symlink-install --packages-up-to p3_autonomous_nav_py p3_autonomous_nav_cpp
@@ -318,28 +318,27 @@ ros2 service call /patrol_manager/pause std_srvs/srv/SetBool "{data: true}"    #
 ros2 service call /patrol_manager/pause std_srvs/srv/SetBool "{data: false}"   # reanuda
 ```
 
-Salida del gestor con Nav2, sin ventanas (`gui:=false rviz:=false record:=true`), con una pausa de 10 s en el último tramo de la primera vuelta. Fíjate en que el primer objetivo espera a que el stack esté listo y aun así Nav2 lo rechaza una vez: AMCL publica la TF antes de que `bt_navigator` se active.
+Salida del gestor con Nav2, sin ventanas (`gui:=false rviz:=false record:=true`), con una pausa de 11 s en el último tramo de la primera vuelta. Fíjate en que el primer objetivo espera a que el stack esté listo y aun así Nav2 lo rechaza una vez: AMCL publica la TF antes de que `bt_navigator` se active.
 
 ```text
-[patrol_manager-21] [INFO] [1797730338.041141128] [patrol_manager]: Configurado: puerta_oeste -> sala_este_sur -> sala_este_norte -> puerta_este -> esquina_noroeste -> inicio (2 vueltas)
-[patrol_manager-21] [INFO] [1797730338.043282062] [patrol_manager]: Activo: patrullando
-[patrol_manager-21] [INFO] [1797730341.308967677] [patrol_manager]: Stack listo (acción y TF map -> base_footprint); primer objetivo en 2 s
-[patrol_manager-21] [INFO] [1797730343.332573245] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
-[patrol_manager-21] [INFO] [1797730343.334559931] [patrol_manager]: Objetivo rechazado: el stack aún no está activo; reintento en 2 s
-[patrol_manager-21] [INFO] [1797730345.433883037] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
-[patrol_manager-21] [INFO] [1797730355.430905808] [patrol_manager]: puerta_oeste alcanzado
-[patrol_manager-21] [INFO] [1797730355.437375053] [patrol_manager]: Hacia sala_este_sur (4.00, -3.00)
-[patrol_manager-21] [INFO] [1797730375.082226360] [patrol_manager]: sala_este_sur alcanzado
+[patrol_manager-21] [INFO] [1798316398.855468350] [patrol_manager]: Configurado: puerta_oeste -> sala_este_sur -> sala_este_norte -> puerta_este -> esquina_noroeste -> inicio (2 vueltas)
+[patrol_manager-21] [INFO] [1798316398.857929910] [patrol_manager]: Activo: patrullando
+[patrol_manager-21] [INFO] [1798316401.661862128] [patrol_manager]: Stack listo (acción y TF map -> base_footprint); primer objetivo en 2 s
+[patrol_manager-21] [INFO] [1798316403.663992418] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
+[patrol_manager-21] [INFO] [1798316403.666058665] [patrol_manager]: Objetivo rechazado: el stack aún no está activo; reintento en 2 s
+[patrol_manager-21] [INFO] [1798316405.761733037] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
+[patrol_manager-21] [INFO] [1798316415.954623384] [patrol_manager]: puerta_oeste alcanzado
+[patrol_manager-21] [INFO] [1798316415.963584238] [patrol_manager]: Hacia sala_este_sur (4.00, -3.00)
+[patrol_manager-21] [INFO] [1798316435.509621640] [patrol_manager]: sala_este_sur alcanzado
 ...
-[patrol_manager-21] [INFO] [1797730412.498729045] [patrol_manager]: Hacia inicio (-3.00, 0.00)
-[patrol_manager-21] [INFO] [1797730413.462333185] [patrol_manager]: ~/pause(True): patrulla en pausa
-[patrol_manager-21] [INFO] [1797730423.504373693] [patrol_manager]: ~/pause(False): patrulla reanudada
-[patrol_manager-21] [INFO] [1797730423.573389403] [patrol_manager]: Hacia inicio (-3.00, 0.00)
-[patrol_manager-21] [INFO] [1797730434.840677010] [patrol_manager]: inicio alcanzado
+[patrol_manager-21] [INFO] [1798316472.573743372] [patrol_manager]: Hacia inicio (-3.00, 0.00)
+[patrol_manager-21] [INFO] [1798316474.565447591] [patrol_manager]: ~/pause(True): patrulla en pausa
+[patrol_manager-21] [INFO] [1798316485.493121494] [patrol_manager]: ~/pause(False): patrulla reanudada
+[patrol_manager-21] [INFO] [1798316485.594892635] [patrol_manager]: Hacia inicio (-3.00, 0.00)
+[patrol_manager-21] [INFO] [1798316495.286257517] [patrol_manager]: inicio alcanzado
 ...
-[patrol_manager-21] [INFO] [1797730514.290996621] [patrol_manager]: inicio alcanzado
-[patrol_manager-21] [INFO] [1797730514.291271058] [patrol_manager]: Patrulla terminada: 2 vueltas, 0 objetivos abandonados
-[INFO] [patrol_manager-21]: process has finished cleanly [pid 692166]
+[patrol_manager-21] [INFO] [1798316574.300754259] [patrol_manager]: inicio alcanzado
+[patrol_manager-21] [INFO] [1798316574.301434968] [patrol_manager]: Patrulla terminada: 2 vueltas, 0 objetivos abandonados
 ```
 
 `/patrol_status` antes de la pausa, durante la pausa y al terminar:
@@ -347,13 +346,13 @@ Salida del gestor con Nav2, sin ventanas (`gui:=false rviz:=false record:=true`)
 ```text
 # antes de la pausa                      # en pausa                               # al terminar
 stamp:                                   stamp:                                   stamp:
-  sec: 72                                  sec: 81                                  sec: 179
-  nanosec: 500000000                       nanosec: 0                               nanosec: 500000000
+  sec: 74                                  sec: 83                                  sec: 176
+  nanosec: 0                               nanosec: 0                               nanosec: 500000000
 state: 1                                 state: 2                                 state: 3
 current_waypoint: 5                      current_waypoint: 5                      current_waypoint: 0
 total_waypoints: 6                       total_waypoints: 6                       total_waypoints: 6
 laps_completed: 0                        laps_completed: 0                        laps_completed: 2
-distance_to_waypoint: 3.126314640045166  distance_to_waypoint: 3.126314640045166  distance_to_waypoint: 0.2560660243034363
+distance_to_waypoint: 3.173823356628418  distance_to_waypoint: 3.173823356628418  distance_to_waypoint: 0.2560660243034363
 ```
 
 ![Patrulla en RViz con Nav2: mapa, costmaps, camino planificado y robot](assets/p3_patrulla_rviz.png)
@@ -393,7 +392,7 @@ options.result_callback = [this, seq](const GoalHandle::WrappedResult & result) 
 client_->async_send_goal(goal, options);
 ```
 
-`main` registra la transición `shutdown` como *pre-shutdown callback*, como en el proyecto P2. Así el nodo llega a `finalized` antes de que Ctrl+C invalide el contexto; si no, en Rolling el destructor avisa con `LifecycleNode is not shut down`. Un `LifecycleNode` no es un `rclcpp::Node`, así que se pasa su interfaz base a `spin`:
+`main` registra la transición `shutdown` como *pre-shutdown callback*, como en el proyecto P2. Así el nodo llega a `finalized` antes de que Ctrl+C invalide el contexto; si no, en Lyrical el destructor avisa con `LifecycleNode is not shut down`. Un `LifecycleNode` no es un `rclcpp::Node`, así que se pasa su interfaz base a `spin`:
 
 ```cpp
 std::weak_ptr<PatrolManager> weak_node = node;
@@ -413,22 +412,21 @@ ros2 launch p3_autonomous_nav_cpp p3.launch.py stack:=easynav gui:=false rviz:=f
 Salida con EasyNav, con una desactivación y reactivación del nodo gestionado a mitad (ejercicio 2):
 
 ```text
-[patrol_manager-6] [INFO] [1797730337.453078966] [patrol_manager]: Configurado: puerta_oeste -> sala_este_sur -> sala_este_norte -> puerta_este -> esquina_noroeste -> inicio (2 vueltas)
-[patrol_manager-6] [INFO] [1797730337.457889451] [patrol_manager]: Activo: patrullando
-[patrol_manager-6] [INFO] [1797730342.640734205] [patrol_manager]: Stack listo (acción y TF map -> base_footprint); primer objetivo en 2 s
-[patrol_manager-6] [INFO] [1797730344.640772130] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
-[patrol_manager-6] [INFO] [1797730356.688323976] [patrol_manager]: puerta_oeste alcanzado
+[patrol_manager-6] [INFO] [1798316593.630615502] [patrol_manager]: Configurado: puerta_oeste -> sala_este_sur -> sala_este_norte -> puerta_este -> esquina_noroeste -> inicio (2 vueltas)
+[patrol_manager-6] [INFO] [1798316593.631761515] [patrol_manager]: Activo: patrullando
+[patrol_manager-6] [INFO] [1798316598.821179820] [patrol_manager]: Stack listo (acción y TF map -> base_footprint); primer objetivo en 2 s
+[patrol_manager-6] [INFO] [1798316600.820993618] [patrol_manager]: Hacia puerta_oeste (0.30, 1.60)
+[patrol_manager-6] [INFO] [1798316612.821508756] [patrol_manager]: puerta_oeste alcanzado
 ...
-[patrol_manager-6] [INFO] [1797730399.343380134] [patrol_manager]: Hacia esquina_noroeste (-3.80, 3.00)
-[patrol_manager-6] [INFO] [1797730414.010876227] [patrol_manager]: Inactivo: patrulla detenida
-[patrol_manager-6] [INFO] [1797730428.130597402] [patrol_manager]: ~/pause(True): nada que hacer en este estado
-[patrol_manager-6] [INFO] [1797730429.596218806] [patrol_manager]: Activo: patrullando
-[patrol_manager-6] [INFO] [1797730429.696179116] [patrol_manager]: Hacia esquina_noroeste (-3.80, 3.00)
-[patrol_manager-6] [INFO] [1797730432.760888179] [patrol_manager]: esquina_noroeste alcanzado
+[patrol_manager-6] [INFO] [1798316655.824002504] [patrol_manager]: Hacia esquina_noroeste (-3.80, 3.00)
+[patrol_manager-6] [INFO] [1798316672.553748847] [patrol_manager]: Inactivo: patrulla detenida
+[patrol_manager-6] [INFO] [1798316687.279407808] [patrol_manager]: ~/pause(True): nada que hacer en este estado
+[patrol_manager-6] [INFO] [1798316690.075822121] [patrol_manager]: Activo: patrullando
+[patrol_manager-6] [INFO] [1798316690.176185944] [patrol_manager]: Hacia esquina_noroeste (-3.80, 3.00)
+[patrol_manager-6] [INFO] [1798316691.144162353] [patrol_manager]: esquina_noroeste alcanzado
 ...
-[patrol_manager-6] [INFO] [1797730530.981792358] [patrol_manager]: inicio alcanzado
-[patrol_manager-6] [INFO] [1797730530.981882808] [patrol_manager]: Patrulla terminada: 2 vueltas, 0 objetivos abandonados
-[INFO] [patrol_manager-6]: process has finished cleanly [pid 692073]
+[patrol_manager-6] [INFO] [1798316788.856572185] [patrol_manager]: inicio alcanzado
+[patrol_manager-6] [INFO] [1798316788.856677610] [patrol_manager]: Patrulla terminada: 2 vueltas, 0 objetivos abandonados
 ```
 
 ### 3.3 Comparativa Python vs C++
@@ -449,14 +447,13 @@ Salida con EasyNav, con una desactivación y reactivación del nodo gestionado a
 
 Que la misión funcione en tu ordenador no basta. Para que otra persona la repita y obtenga lo mismo hacen falta tres cosas, que el curso ya te ha dado:
 
-1. **El mismo código y las mismas dependencias.** El repositorio del curso más [`fase3.repos`](../../ros2_ws/fase3.repos) fija la rama de Nav2, slam_toolbox y EasyNav, pero una rama avanza. Para fijar el commit exacto de cada uno, genera un `.repos` con los hashes. El curso incluye [`fase3_exacto.repos`](../../ros2_ws/fase3_exacto.repos), con los commits con los que se obtuvieron todas las salidas de la fase 3:
+1. **El mismo código y las mismas dependencias.** El repositorio del curso fija el código propio, y los `package.xml` fijan **qué** dependencias hacen falta, pero no **qué versión**: los paquetes de Lyrical reciben correcciones mientras dura la distribución. Guarda la lista de versiones instaladas junto a los resultados y compárala si algo cambia:
 
    ```bash
-   vcs export --exact src/externos > fase3_exacto.repos     # guardar
-   vcs import src/externos < fase3_exacto.repos             # reproducir (sin --shallow)
+   dpkg-query -W -f='${Package} ${Version}\n' 'ros-lyrical-*' > versiones_ros.txt
    ```
 
-   El [ejercicio 2 de 3.10](soluciones/3_10_rendimiento_reproducibilidad.md#ejercicio-2) mete el entorno en una imagen de Docker con la base fijada por digest; el mismo `Dockerfile`, con `fase3_exacto.repos` y `ros2 launch p3_autonomous_nav_py p3.launch.py gui:=false rviz:=false record:=true` como comando, empaqueta la misión.
+   El [ejercicio 2 de 3.10](soluciones/3_10_rendimiento_reproducibilidad.md#ejercicio-2) mete el entorno en una imagen de Docker con la base fijada por digest; el mismo `Dockerfile`, con `ros2 launch p3_autonomous_nav_py p3.launch.py gui:=false rviz:=false record:=true` como comando, empaqueta la misión.
 
 2. **La misma configuración.** Todo lo que cambia el resultado está en archivos: `patrol.yaml`, `nav2_params.yaml` o `easynav_costmap.params.yaml`, el mapa y el mundo. Guárdalos junto al bag.
 
@@ -467,7 +464,7 @@ Que la misión funcione en tu ordenador no basta. Para que otra persona la repit
    Files:             0_p3_nav2_2026_12_20-02_32_17.mcap
    Bag size:          21.5 MiB
    Storage id:        mcap
-   ROS Distro:        rolling
+   ROS Distro:        lyrical
    Duration:          180.974000000s
    Start:             Jan  1 1970 01:00:00.002000000 (0.002000000)
    End:               Jan  1 1970 01:03:00.976000000 (180.976000000)
@@ -603,11 +600,10 @@ Para (b), la imagen necesita Gazebo sin pantalla (`gui:=false rviz:=false`) y el
 ## 8. Para saber más
 
 - [Nodos gestionados (artículo de diseño)](https://design.ros2.org/articles/node_lifecycle.html)
-- [Configuración de `bt_navigator` y `NavigateToPose` (Nav2)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
-- [Configurar un robot propio para Nav2](https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/)
+- [Configuración de `bt_navigator` y `NavigateToPose` (Nav2)](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
+- [Configurar un robot propio para Nav2](https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/)
 - [Cómo dar órdenes a EasyNav](https://easynavigation.github.io/latest/developer_guide/commanding.html)
-- [Grabar y reproducir datos con `ros2 bag`](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
-- [vcstool](https://github.com/dirk-thomas/vcstool)
+- [Grabar y reproducir datos con `ros2 bag`](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html)
 - [REP 105: frames de coordenadas de robots móviles](https://reps.openrobotics.org/rep-0105/)
 
 [⬅ Anterior](3_10_rendimiento_reproducibilidad.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](../glosario.md)

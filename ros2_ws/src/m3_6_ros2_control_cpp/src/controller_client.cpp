@@ -27,8 +27,8 @@
 //   ros2 run m3_6_ros2_control_cpp controller_client --ros-args -p command:=deactivate
 //
 // Documentación oficial
-//   https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
+//   https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/userdoc.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
 
 #include <chrono>
 #include <cstdio>

@@ -5,7 +5,7 @@ Uso:
     ros2 launch p1_turtle_patrol_cpp patrol.launch.py
     ros2 launch p1_turtle_patrol_cpp patrol.launch.py num_sides:=3 laps:=2
 
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 import os

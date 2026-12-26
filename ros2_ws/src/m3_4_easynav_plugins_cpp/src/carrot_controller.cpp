@@ -7,7 +7,7 @@
 //
 // Documentación oficial:
 //   Plugins de EasyNav: https://easynavigation.github.io/latest/plugins/index.html
-//   pluginlib: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html
+//   pluginlib: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Pluginlib.html
 
 #include "m3_4_easynav_plugins_cpp/carrot_controller.hpp"
 

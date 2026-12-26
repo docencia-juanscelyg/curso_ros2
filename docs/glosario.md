@@ -56,7 +56,7 @@
 | **Durabilidad (durability)** | Política QoS: `TRANSIENT_LOCAL` guarda los últimos mensajes para suscriptores tardíos; `VOLATILE` no. ([2.4](fase2_intermedio/2_4_qos_dds.md)) |
 | **easynav_nav2_bridge** | Servidor de la acción `nav2_msgs/action/NavigateToPose` que traduce los objetivos al protocolo `/easynav_control`: las herramientas de Nav2 pueden mandar a EasyNav sin cambios. ([3.5](fase3_avanzado/3_5_comparativa_nav2_easynav.md)) |
 | **Evento de QoS** | Callback que avisa de QoS incompatible, *deadline* incumplido, *liveliness* o mensajes perdidos. ([2.4](fase2_intermedio/2_4_qos_dds.md)) |
-| **EventsCBGExecutor** | Executor de C++ basado en eventos, sustituto en Rolling del `EventsExecutor` obsoleto; respeta los callback groups. ([2.5](fase2_intermedio/2_5_executors.md)) |
+| **EventsCBGExecutor** | Executor de C++ basado en eventos, con uno o varios hilos; respeta los callback groups y sustituirá al `EventsExecutor` experimental. ([2.5](fase2_intermedio/2_5_executors.md)) |
 | **Executor** | Objeto que espera a que haya trabajo listo (mensajes, timers, servicios) y ejecuta los callbacks; `spin()` usa uno de un solo hilo. ([2.5](fase2_intermedio/2_5_executors.md)) |
 | **Experimento reproducible** | Experimento que otra persona puede repetir y obtener lo mismo: código y entorno fijados (contenedor), configuración versionada y datos grabados en bags. ([3.5](fase3_avanzado/3_5_comparativa_nav2_easynav.md), [3.10](fase3_avanzado/3_10_rendimiento_reproducibilidad.md), [P3](fase3_avanzado/proyecto_final.md)) |
 | **Feedback** | Mensaje de progreso que publica el servidor de una acción mientras ejecuta un objetivo. ([1.6](fase1_basico/1_6_acciones.md)) |
@@ -65,7 +65,7 @@
 | **Frame** | Sistema de referencia con nombre (origen y ejes) en el que se expresan posiciones y orientaciones. ([2.1](fase2_intermedio/2_1_tf2.md)) |
 | **Frame óptico** | Frame de una cámara con Z hacia delante, X a la derecha e Y hacia abajo (sufijo `_optical`). ([2.2](fase2_intermedio/2_2_urdf_xacro.md)) |
 | **Future** | Objeto que representa un resultado que llegará más tarde; lo devuelven `call_async`, `async_send_request` y las llamadas de acciones. ([1.5](fase1_basico/1_5_servicios.md)) |
-| **Gazebo Rotary** | Versión de Gazebo en desarrollo, recomendada para ROS 2 Rolling; se instala como versión previa en los paquetes *vendor*. ([2.3](fase2_intermedio/2_3_gazebo.md)) |
+| **Gazebo Jetty** | Versión de Gazebo recomendada para ROS 2 Lyrical; se instala con los paquetes *vendor* de ROS. ([2.3](fase2_intermedio/2_3_gazebo.md)) |
 | **Gestor de ciclo de vida** | Nodo o herramienta que llama a `~/change_state` para configurar y activar nodos en orden (p. ej., `nav2_lifecycle_manager`). ([2.6](fase2_intermedio/2_6_lifecycle.md)) |
 | **GIL** | Cerrojo global del intérprete de Python: solo un hilo ejecuta bytecode a la vez; las esperas y la E/S lo liberan. ([2.5](fase2_intermedio/2_5_executors.md)) |
 | **Goal handle** | Objeto que identifica un objetivo de acción (UUID) y permite consultar su estado, publicar feedback, terminarlo o cancelarlo. ([1.6](fase1_basico/1_6_acciones.md)) |
@@ -100,7 +100,7 @@
 | **`local_setup.bash`** | Script que activa solo los paquetes de un workspace, sin su underlay (a diferencia de `setup.bash`). ([1.1](fase1_basico/1_1_entorno_workspace.md)) |
 | **LTTng** | Trazador de bajo coste para Linux que usa ros2_tracing. ([3.10](fase3_avanzado/3_10_rendimiento_reproducibilidad.md)) |
 | **Mapa de ocupación** (`OccupancyGrid`) | Rejilla 2D en la que cada celda vale de 0 (libre) a 100 (ocupada), o -1 si es desconocida. Lo producen SLAM y `map_server` y se publica con QoS *transient local*. ([2.4](fase2_intermedio/2_4_qos_dds.md), [3.1](fase3_avanzado/3_1_slam_localizacion.md)) |
-| **MCAP** | Formato de almacenamiento por defecto de los bags en Rolling. La alternativa es sqlite3. ([1.8](fase1_basico/1_8_herramientas.md)) |
+| **MCAP** | Formato de almacenamiento por defecto de los bags en Lyrical. La alternativa es sqlite3. ([1.8](fase1_basico/1_8_herramientas.md)) |
 | **`member_of_group`** (`rosidl_interface_packages`) | Etiqueta obligatoria en el `package.xml` de un paquete que genera interfaces. ([1.4](fase1_basico/1_4_interfaces.md)) |
 | **micro-ROS** | ROS 2 para microcontroladores: cliente XRCE-DDS en la placa y agente en el PC. ([3.9](fase3_avanzado/3_9_distribuido_microros.md)) |
 | **Middleware** | Capa de comunicaciones entre los nodos (DDS o Zenoh); ROS 2 la abstrae con el RMW. ([0](00_preparacion/README.md), [2.4](fase2_intermedio/2_4_qos_dds.md)) |
@@ -144,7 +144,7 @@
 | **REP 105** | Estándar que fija los frames de un robot móvil: `map`, `odom`, `base_link`. ([2.1](fase2_intermedio/2_1_tf2.md)) |
 | **RMW** (*ROS middleware*) | Capa que conecta ROS 2 con la implementación de comunicaciones (Fast DDS, Cyclone DDS, Zenoh…). Se elige con `RMW_IMPLEMENTATION`. ([0](00_preparacion/README.md), [2.4](fase2_intermedio/2_4_qos_dds.md), [3.9](fase3_avanzado/3_9_distribuido_microros.md)) |
 | **robot_state_publisher** | Nodo que, a partir del URDF y de `/joint_states`, publica las TF de todas las piezas del robot y el topic `/robot_description`. ([2.2](fase2_intermedio/2_2_urdf_xacro.md)) |
-| **Rolling Ridley** | Distribución de desarrollo continuo de ROS 2: siempre tiene lo último y puede cambiar sin previo aviso. ([0](00_preparacion/README.md)) |
+| **Lyrical Luth** | Duodécima distribución de ROS 2, publicada en mayo de 2026. Es LTS: soporte hasta mayo de 2031 y APIs estables durante su vida. ([0](00_preparacion/README.md)) |
 | **ros2_control** | Framework que separa controladores y hardware mediante interfaces de mando y de estado, ejecutadas en un bucle read/update/write. ([3.6](fase3_avanzado/3_6_ros2_control.md)) |
 | **ros2_tracing** | Instrumentación de ROS 2 con LTTng para medir callbacks y publicaciones. ([3.10](fase3_avanzado/3_10_rendimiento_reproducibilidad.md)) |
 | **ROS_AUTOMATIC_DISCOVERY_RANGE** | Alcance del descubrimiento automático: SUBNET, LOCALHOST, OFF o SYSTEM_DEFAULT. ([3.9](fase3_avanzado/3_9_distribuido_microros.md)) |
@@ -186,7 +186,7 @@
 | **Transición** | Paso entre estados de un nodo lifecycle (`configure`, `activate`, `deactivate`, `cleanup`, `shutdown`) que ejecuta un callback `on_<transición>`. ([2.6](fase2_intermedio/2_6_lifecycle.md)) |
 | **turtlesim** | Simulador 2D de tortugas para aprender topics, servicios, acciones y parámetros sin hardware. ([1.1](fase1_basico/1_1_entorno_workspace.md), [1.3](fase1_basico/1_3_topics.md)) |
 | **Type hash (RIHS)** | Huella del tipo de una interfaz (`RIHS01_...` en `ros2 topic info -v`); cambia si cambia la definición. ([1.4](fase1_basico/1_4_interfaces.md)) |
-| **Underlay** | Entorno base sobre el que se construye un workspace; normalmente `/opt/ros/rolling`. ([0](00_preparacion/README.md), [1.1](fase1_basico/1_1_entorno_workspace.md)) |
+| **Underlay** | Entorno base sobre el que se construye un workspace; normalmente `/opt/ros/lyrical`. ([0](00_preparacion/README.md), [1.1](fase1_basico/1_1_entorno_workspace.md)) |
 | **URDF** | Formato XML que describe un robot como un árbol de links unidos por joints. ([2.2](fase2_intermedio/2_2_urdf_xacro.md)) |
 | **use_sim_time** | Parámetro que hace que un nodo use el reloj de `/clock` (simulación) en lugar del reloj del sistema. ([2.3](fase2_intermedio/2_3_gazebo.md), [P2](fase2_intermedio/proyecto_fase2.md)) |
 | **vision_msgs** | Mensajes estándar para detecciones y clasificaciones. ([3.7](fase3_avanzado/3_7_percepcion.md)) |
@@ -197,6 +197,6 @@
 
 ## Para saber más
 
-- [Glosario oficial de ROS 2](https://docs.ros.org/en/rolling/Get-Started/Glossary.html)
+- [Glosario oficial de ROS 2](https://docs.ros.org/en/lyrical/Get-Started/Glossary.html)
 
 [⬅ Anterior](fase3_avanzado/proyecto_final.md) | [🏠 Índice](../README.md) | [Siguiente ➡](chuleta_comandos.md)

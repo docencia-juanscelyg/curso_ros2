@@ -5,7 +5,7 @@
 // p2_diff_robot_py/guard_logic.py, función por función.
 // Convenios: ángulos en radianes, distancias en metros; el ángulo 0 del láser
 // mira hacia delante (REP 103).
-// Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Testing.html
+// Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Testing.html
 
 #ifndef P2_DIFF_ROBOT_CPP__GUARD_LOGIC_HPP_
 #define P2_DIFF_ROBOT_CPP__GUARD_LOGIC_HPP_

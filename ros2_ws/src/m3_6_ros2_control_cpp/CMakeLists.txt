@@ -24,7 +24,7 @@ target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>)
-# ament_target_dependencies está obsoleto en Rolling: enlazamos con los targets.
+# ament_target_dependencies está obsoleto en Lyrical: enlazamos con los targets.
 target_link_libraries(${PROJECT_NAME} PUBLIC
   ${hardware_interface_TARGETS} ${rclcpp_TARGETS} ${rclcpp_lifecycle_TARGETS}
   pluginlib::pluginlib)

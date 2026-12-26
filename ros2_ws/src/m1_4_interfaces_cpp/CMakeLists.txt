@@ -16,7 +16,7 @@ find_package(curso_interfaces REQUIRED)
 
 # --- Ejecutables ------------------------------------------------------------
 # Se enlaza con los targets exportados (${paquete}_TARGETS): es la forma
-# moderna; ament_target_dependencies está obsoleto en Rolling.
+# moderna; ament_target_dependencies está obsoleto en Lyrical.
 add_executable(obstacle_detector src/obstacle_detector.cpp)
 target_compile_features(obstacle_detector PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(obstacle_detector ${rclcpp_TARGETS} ${sensor_msgs_TARGETS} ${curso_interfaces_TARGETS})

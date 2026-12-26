@@ -16,7 +16,7 @@ Uso::
     ros2 launch m2_8_testing_py safety_sim.launch.py gui:=false
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

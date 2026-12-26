@@ -32,10 +32,10 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- AMCL: https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/
+- AMCL: https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_amcl/
 - slam_toolbox: https://github.com/SteveMacenski/slam_toolbox
 - QoS:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 from collections.abc import Sequence

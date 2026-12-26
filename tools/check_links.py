@@ -25,8 +25,7 @@ import sys
 
 LINK_RE = re.compile(r'(!?)\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
 HEADING_RE = re.compile(r'^(#{1,6})\s+(.*?)\s*#*\s*$')
-# externos: código de terceros clonado con fase3.repos (no es documentación del curso).
-SKIP_DIRS = {'build', 'install', 'log', '.git', 'externos'}
+SKIP_DIRS = {'build', 'install', 'log', '.git'}
 
 
 def slugify(text: str) -> str:

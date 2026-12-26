@@ -31,9 +31,9 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- sensor_msgs_py: https://docs.ros.org/en/rolling/p/sensor_msgs_py/
+- sensor_msgs_py: https://docs.ros.org/en/lyrical/p/sensor_msgs_py/
 - geometry_msgs/PointStamped:
-  https://docs.ros.org/en/rolling/p/geometry_msgs/msg/PointStamped.html
+  https://docs.ros.org/en/lyrical/p/geometry_msgs/msg/PointStamped.html
 """  # noqa: E501
 
 from geometry_msgs.msg import PointStamped

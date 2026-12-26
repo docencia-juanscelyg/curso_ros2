@@ -26,7 +26,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Tutorial: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
+- Tutorial: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import sys

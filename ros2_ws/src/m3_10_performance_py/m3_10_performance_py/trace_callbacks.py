@@ -24,7 +24,7 @@ La primera vez, ``tracetools_analysis`` convierte la traza a un archivo
 Documentación oficial
 ---------------------
 - Tutorial de ros2_tracing:
-  https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html
+  https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html
 - tracetools_analysis: https://github.com/ros-tracing/tracetools_analysis
 """  # noqa: E501
 

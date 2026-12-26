@@ -27,8 +27,8 @@ Y para enviar un objetivo desde la terminal::
               pose: {position: {x: 3.5, y: -0.5}, orientation: {w: 1.0}}}}"
 
 Documentación:
-    https://docs.nav2.org/rolling/getting_started/
-    https://docs.nav2.org/rolling/configuration_and_development/first_time_robot_setup_guide/
+    https://docs.nav2.org/lyrical/getting_started/
+    https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/
 """
 
 from launch import LaunchDescription
@@ -85,7 +85,7 @@ def generate_launch_description() -> LaunchDescription:
         }.items())])
 
     # --- 3b. Lifecycle manager de la navegación -----------------------------
-    # Nota de Rolling: en la rama main de Nav2, navigation_launch.py ya no
+    # Nota de Lyrical: en Nav2 1.5.4, navigation_launch.py no
     # arranca un lifecycle manager; lo hace bringup_launch.py, con uno solo
     # (lifecycle_manager_nav2) para localización y navegación. Como aquí
     # incluimos navigation_launch.py por separado, lanzamos el nuestro con los

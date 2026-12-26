@@ -16,7 +16,7 @@ find_package(std_msgs REQUIRED)
 
 # --- Ejecutables ------------------------------------------------------------
 # Se enlaza con los targets exportados (${paquete}_TARGETS): es la forma
-# moderna; ament_target_dependencies está obsoleto en Rolling.
+# moderna; ament_target_dependencies está obsoleto en Lyrical.
 add_executable(temperature_sensor src/temperature_sensor.cpp)
 target_compile_features(temperature_sensor PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(temperature_sensor ${rclcpp_TARGETS} ${sensor_msgs_TARGETS} ${std_msgs_TARGETS})

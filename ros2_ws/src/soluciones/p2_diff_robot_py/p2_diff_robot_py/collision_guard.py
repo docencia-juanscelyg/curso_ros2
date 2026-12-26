@@ -21,7 +21,7 @@ Cómo compilar y ejecutar
     ros2 lifecycle get /collision_guard              # estado actual
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 """
 
 import math

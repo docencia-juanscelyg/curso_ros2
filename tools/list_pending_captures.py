@@ -57,7 +57,7 @@ def main() -> int:
     rows: dict[str, list[str]] = {}
     for md in sorted(root.rglob('*.md')):
         rel = md.relative_to(root)
-        if {'build', 'install', 'log', 'externos'} & set(rel.parts) or md.name == 'capturas_pendientes.md':
+        if {'build', 'install', 'log'} & set(rel.parts) or md.name == 'capturas_pendientes.md':
             continue
         heading = ''
         in_code = False
@@ -96,9 +96,9 @@ def main() -> int:
         out.extend(rows[section])
         out.append('')
     out.append('## Para saber más\n')
-    out.append('- [IDEs y depuración con VS Code](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html)')
-    out.append('- [Introducción a rqt](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/About-RQt.html)')
-    out.append('- [Guía de usuario de RViz](https://docs.ros.org/en/rolling/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)')
+    out.append('- [IDEs y depuración con VS Code](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html)')
+    out.append('- [Introducción a rqt](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/About-RQt.html)')
+    out.append('- [Guía de usuario de RViz](https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html)')
     out.append('- [Sensores en Gazebo](https://gazebosim.org/docs/latest/sensors/)')
     out.append('- Para regenerar las capturas ya hechas: `tools/capturas/run_caps.sh --list`.\n')
     out.append('[⬅ Anterior](chuleta_comandos.md) | [🏠 Índice](../README.md)\n')

@@ -18,7 +18,7 @@
 //   ros2 run m2_4_qos_cpp qos_talker --ros-args -p reliability:=best_effort -p rate_hz:=100.0
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <chrono>
 #include <cstddef>

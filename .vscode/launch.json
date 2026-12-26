@@ -1,7 +1,7 @@
 {
   // Configuraciones de depuración (pestaña "Ejecutar y depurar", F5).
   // Requisito: haber compilado el workspace y abrir VS Code desde una terminal con
-  //   source /opt/ros/rolling/setup.bash && source ros2_ws/install/setup.bash
+  //   source /opt/ros/lyrical/setup.bash && source ros2_ws/install/setup.bash
   // para que el proceso depurado herede el entorno de ROS 2.
   "version": "0.2.0",
   "configurations": [

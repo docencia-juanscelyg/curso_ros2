@@ -2,7 +2,7 @@
 
 [⬅ Volver al proyecto final](../proyecto_final.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)
 
-Todas las salidas son reales, del equipo de referencia del curso (Ubuntu 26.04, Rolling, Nav2 y EasyNav compilados desde `src/externos` con los commits de [`fase3_exacto.repos`](../../../ros2_ws/fase3_exacto.repos)). Las misiones se lanzaron sin ventanas (`gui:=false rviz:=false`); los tiempos de los bags son de reloj simulado.
+Todas las salidas son reales, del equipo de referencia del curso (Ubuntu 26.04, Lyrical, con Nav2 1.5.4 y EasyNav 0.5.2 instalados desde apt). Las misiones de los ejercicios 1 y 2 se repitieron con Lyrical; las salidas de los ejercicios 3 y 4 se obtuvieron con ROS 2 Rolling antes de la migración. Las misiones se lanzaron sin ventanas (`gui:=false rviz:=false`); los tiempos de los bags son de reloj simulado.
 
 ## Contenido
 
@@ -20,7 +20,7 @@ ros2 launch p3_autonomous_nav_py  p3.launch.py stack:=nav2    gui:=false rviz:=f
 ros2 launch p3_autonomous_nav_cpp p3.launch.py stack:=easynav gui:=false rviz:=false record:=true   # bag p3_easynav
 ```
 
-Las dos misiones de esta solución no son «limpias»: la de Nav2 tiene una pausa de 10 s (la del apartado 3.1) y la de EasyNav una desactivación de 15 s (la del ejercicio 2). Así el script tiene que hacer algo más que restar instantes: debe **contar solo el tiempo en movimiento**.
+Las dos misiones de esta solución no son «limpias»: la de Nav2 tiene una pausa de 11 s (la del apartado 3.1) y la de EasyNav una desactivación de 17 s (la del ejercicio 2). Así el script tiene que hacer algo más que restar instantes: debe **contar solo el tiempo en movimiento**.
 
 `lap_times.py` (fuera del workspace; solo usa `rclpy`, `rosbag2_py` y `curso_interfaces`):
 
@@ -52,7 +52,7 @@ def read_status(bag: str) -> list[PatrolStatus]:
     reader.set_filter(rosbag2_py.StorageFilter(topics=['/patrol_status']))
     out = []
     while reader.has_next():
-        # read_next() está obsoleto en Rolling; read_next_ext() devuelve también
+        # read_next() está obsoleto en Lyrical; read_next_ext() devuelve también
         # las marcas de recepción y de envío.
         _topic, data, _recv_ns, _send_ns = reader.read_next_ext()
         out.append(deserialize_message(data, PatrolStatus))
@@ -117,26 +117,26 @@ python3 lap_times.py p3_nav2 p3_easynav
 ```
 
 ```text
-p3_nav2: vueltas 79.0 s, 79.5 s (total 158.5 s) | detenido (pausa o inactivo) 10.0 s
-  tramos (waypoint destino: s): 0: 10.0, 1: 19.5, 2: 13.5, 3: 6.0, 4: 18.0, 5: 12.0, 0: 11.0, 1: 18.5, 2: 14.0, 3: 6.0, 4: 18.5, 5: 11.5
-p3_easynav: vueltas 84.4 s, 85.5 s (total 169.9 s) | detenido (pausa o inactivo) 16.0 s
-  tramos (waypoint destino: s): 0: 12.0, 1: 20.5, 2: 14.5, 3: 7.5, 4: 17.4, 5: 12.5, 0: 12.5, 1: 20.5, 2: 14.5, 3: 7.5, 4: 18.0, 5: 12.5
+p3_nav2: vueltas 78.5 s, 79.0 s (total 157.5 s) | detenido (pausa o inactivo) 11.0 s
+  tramos (waypoint destino: s): 0: 10.0, 1: 20.0, 2: 13.0, 3: 6.0, 4: 18.0, 5: 11.5, 0: 10.5, 1: 19.5, 2: 13.0, 3: 6.5, 4: 18.0, 5: 11.5
+p3_easynav: vueltas 85.0 s, 85.0 s (total 170.0 s) | detenido (pausa o inactivo) 18.0 s
+  tramos (waypoint destino: s): 0: 12.0, 1: 21.0, 2: 14.5, 3: 7.5, 4: 17.5, 5: 12.5, 0: 12.0, 1: 21.0, 2: 14.5, 3: 7.5, 4: 17.5, 5: 12.5
 ```
 
 | Tramo (destino) | Nav2, vuelta 1 / 2 [s] | EasyNav, vuelta 1 / 2 [s] |
 |---|---|---|
-| 0 `puerta_oeste` | 10.0 / 11.0 | 12.0 / 12.5 |
-| 1 `sala_este_sur` | 19.5 / 18.5 | 20.5 / 20.5 |
-| 2 `sala_este_norte` | 13.5 / 14.0 | 14.5 / 14.5 |
-| 3 `puerta_este` | 6.0 / 6.0 | 7.5 / 7.5 |
-| 4 `esquina_noroeste` | 18.0 / 18.5 | 17.4 / 18.0 |
-| 5 `inicio` | 12.0 / 11.5 | 12.5 / 12.5 |
-| **Vuelta** | **79.0 / 79.5** | **84.4 / 85.5** |
+| 0 `puerta_oeste` | 10.0 / 10.5 | 12.0 / 12.0 |
+| 1 `sala_este_sur` | 20.0 / 19.5 | 21.0 / 21.0 |
+| 2 `sala_este_norte` | 13.0 / 13.0 | 14.5 / 14.5 |
+| 3 `puerta_este` | 6.0 / 6.5 | 7.5 / 7.5 |
+| 4 `esquina_noroeste` | 18.0 / 18.0 | 17.5 / 17.5 |
+| 5 `inicio` | 11.5 / 11.5 | 12.5 / 12.5 |
+| **Vuelta** | **78.5 / 79.0** | **85.0 / 85.0** |
 
 **Conclusiones.**
 
-- Con esta configuración, **Nav2 completa la misión antes**: unos 6 s por vuelta (un 7 %). La diferencia se reparte casi por igual en todos los tramos (alrededor de 1 s cada uno), que es lo que se vio en el [módulo 3.5](../3_5_comparativa_nav2_easynav.md#34-resultados-del-experimento): allí, con tres objetivos, EasyNav tardaba un 11 % más, y el [ejercicio 3 de 3.5](3_5_comparativa_nav2_easynav.md#ejercicio-3) atribuía la diferencia sobre todo a la velocidad media y a la longitud del camino, no a los giros.
-- Las dos vueltas de cada stack se diferencian en menos de 1.5 s: la misión es **repetible**. La excepción es el tramo 4 de EasyNav en la primera vuelta (17.4 s), que quedó partido por la desactivación del ejercicio 2; el script descuenta los 15 s inactivos, pero no puede descontar la frenada y la arrancada.
+- Con esta configuración, **Nav2 completa la misión antes**: unos 6 s por vuelta (un 8 %). La diferencia se reparte casi por igual en todos los tramos (alrededor de 1 s cada uno), que es lo que se vio en el [módulo 3.5](../3_5_comparativa_nav2_easynav.md#34-resultados-del-experimento): allí, con tres objetivos, EasyNav tardaba un 11 % más, y el [ejercicio 3 de 3.5](3_5_comparativa_nav2_easynav.md#ejercicio-3) atribuía la diferencia sobre todo a la velocidad media y a la longitud del camino, no a los giros.
+- Las dos vueltas de cada stack se diferencian en 0.5 s como mucho: la misión es **repetible**. Incluso el tramo 4 de EasyNav en la primera vuelta, que quedó partido por la desactivación del ejercicio 2, mide lo mismo que en la segunda (17.5 s): el script descuenta los 17 s inactivos, y la frenada y la arrancada quedan por debajo de la precisión de la medida.
 - La precisión de 2 Hz (±0.5 s) es suficiente para comparar vueltas, no para comparar tramos de 6 s. Para medir mejor, usa el feedback de la acción o `/odom`, como en el benchmark de 3.5.
 
 ## Ejercicio 2
@@ -301,10 +301,9 @@ ros2 launch p3_autonomous_nav_cpp p3.launch.py stack:=easynav gui:=false rviz:=f
 **(b) Misión empaquetada en Docker.** Parte del `Dockerfile` del [ejercicio 2 de 3.10](3_10_rendimiento_reproducibilidad.md#ejercicio-2) (imagen base fijada por digest, rosdep, compilación en Release, volumen `/results`) y cambia tres cosas:
 
 ```dockerfile
-# Código del curso + stacks en los commits exactos de fase3_exacto.repos
+# Código del curso; Nav2 y EasyNav llegan como binarios con rosdep
 COPY . /curso/ros2_ws
-RUN apt-get update && apt-get install -y python3-vcstool \
-    && vcs import src/externos < fase3_exacto.repos \
+RUN apt-get update \
     && rosdep update --rosdistro "$ROS_DISTRO" \
     && rosdep install --from-paths src --ignore-src -r -y \
     && rm -rf /var/lib/apt/lists/*
@@ -313,7 +312,7 @@ CMD ["ros2", "launch", "p3_autonomous_nav_py", "p3.launch.py", \
      "gui:=false", "rviz:=false", "record:=true", "bag:=/results/p3_nav2"]
 ```
 
-`python3-vcstool` se instala con `apt` porque no es una dependencia de ningún paquete (rosdep no puede resolverla desde un `package.xml`): es una herramienta para preparar el workspace. Al terminar, ejecuta `lap_times.py` sobre `/results/p3_nav2` en dos máquinas distintas: con el mismo commit y la misma configuración, los tiempos de tramo deberían coincidir dentro de ±1 s; si no coinciden, la diferencia está en la carga del equipo (Gazebo no garantiza tiempo real) y se ve en `/clock`. Este `Dockerfile` no se ha construido en el equipo de referencia: compilar Nav2 y EasyNav dentro de la imagen lleva varios minutos y la imagen pesa varios GB.
+Nav2, EasyNav y el resto llegan como binarios con rosdep, así que la imagen solo compila el código del curso. Guarda también `dpkg-query -W 'ros-lyrical-*'` en `/results`, para saber con qué versiones se obtuvo cada resultado. Al terminar, ejecuta `lap_times.py` sobre `/results/p3_nav2` en dos máquinas distintas: con el mismo commit y la misma configuración, los tiempos de tramo deberían coincidir dentro de ±1 s; si no coinciden, la diferencia está en la carga del equipo (Gazebo no garantiza tiempo real) y se ve en `/clock`. Este `Dockerfile` no se ha construido en el equipo de referencia; la imagen pesa varios GB por Gazebo y Nav2.
 
 **(c) Dos robots patrullando.** Casi todo el gestor está preparado: con un namespace, su acción relativa `navigate_to_pose` se convierte en `/<robot>/navigate_to_pose`, igual que el topic `patrol_status` y el servicio `~/pause`. Lo que falta está en los launch y en TF:
 
@@ -327,6 +326,6 @@ No se ha probado en el equipo de referencia.
 
 - [Referencias del módulo «P3 Proyecto final: navegación autónoma»](../proyecto_final.md#8-para-saber-más)
 - [Nodos gestionados (artículo de diseño)](https://design.ros2.org/articles/node_lifecycle.html)
-- [Configuración de `bt_navigator` y `NavigateToPose` (Nav2)](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
+- [Configuración de `bt_navigator` y `NavigateToPose` (Nav2)](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/)
 
 [⬅ Volver al proyecto final](../proyecto_final.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

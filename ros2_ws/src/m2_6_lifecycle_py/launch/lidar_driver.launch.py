@@ -17,7 +17,7 @@ Uso::
     ros2 launch m2_6_lifecycle_py lidar_driver.launch.py activate:=false rate_hz:=5.0
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-Event-Handlers.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-Event-Handlers.html
 """
 
 from launch import LaunchDescription

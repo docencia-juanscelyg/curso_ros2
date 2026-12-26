@@ -26,11 +26,11 @@
 
 Al terminar este módulo serás capaz de:
 
-- Separar la lógica de un nodo en funciones sin ROS y probarla con tests unitarios en [Python (pytest)](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html) y en [C++ (gtest)](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html).
-- Escribir un test de integración con [launch_testing](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Integration.html) que arranca el nodo real, le envía mensajes y comprueba lo que publica.
-- Aislar los tests de integración para que no se interfieran al ejecutarse en paralelo ([tests aislados](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Isolated-Tests.html)).
+- Separar la lógica de un nodo en funciones sin ROS y probarla con tests unitarios en [Python (pytest)](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html) y en [C++ (gtest)](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html).
+- Escribir un test de integración con [launch_testing](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Integration.html) que arranca el nodo real, le envía mensajes y comprueba lo que publica.
+- Aislar los tests de integración para que no se interfieran al ejecutarse en paralelo ([tests aislados](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Isolated-Tests.html)).
 - Construir un test de regresión con un bag: entradas grabadas, salida de referencia y comparación automática.
-- Ejecutar todo con `colcon test` e interpretar `colcon test-result` ([tests desde la línea de órdenes](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/CLI.html)).
+- Ejecutar todo con `colcon test` e interpretar `colcon test-result` ([tests desde la línea de órdenes](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/CLI.html)).
 
 ## 1. El problema
 
@@ -134,7 +134,7 @@ sequenceDiagram
 
 Dos tests de integración que se ejecutan a la vez (por ejemplo, el de `m2_8_testing_py` y el de `m2_8_testing_cpp`, que `colcon test` lanza en paralelo) arrancan **dos nodos con el mismo nombre y los mismos topics** en la misma red. Cada tester recibe las respuestas de los dos nodos y los tests fallan "a veces". Es el clásico **test inestable** (*flaky*).
 
-La solución es dar a cada test su propio entorno de descubrimiento ([guía oficial](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Isolated-Tests.html)):
+La solución es dar a cada test su propio entorno de descubrimiento ([guía oficial](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Isolated-Tests.html)):
 
 | Tipo de paquete | Cómo aislar | Dependencia en `package.xml` |
 |---|---|---|
@@ -142,11 +142,11 @@ La solución es dar a cada test su propio entorno de descubrimiento ([guía ofic
 | ament_cmake, test de launch | `add_launch_test(test/x.py RUNNER ${ament_cmake_ros_DIR}/run_test_isolated.py)`: no hay una versión "aislada" de `add_launch_test` | `ament_cmake_ros` |
 | ament_cmake, gtest / pytest con ROS | `ament_add_ros_isolated_gtest(...)` / `ament_add_ros_isolated_pytest_test(...)` de `ament_cmake_ros` | `ament_cmake_ros` |
 
-Ambos mecanismos usan [`rmw_test_fixture`](https://github.com/ros2/ament_cmake_ros/tree/rolling/rmw_test_fixture), que reserva un dominio ROS libre para el test y limita el descubrimiento a la propia máquina.
+Ambos mecanismos usan [`rmw_test_fixture`](https://github.com/ros2/ament_cmake_ros/tree/lyrical/rmw_test_fixture), que reserva un dominio ROS libre para el test y limita el descubrimiento a la propia máquina.
 
 ### 2.5 Regresión con bags
 
-Un test de regresión responde a "¿se comporta igual que antes?". Con [rosbag2](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) se guardan **entradas** y **salida de referencia** en un archivo; el test lee las entradas, las pasa por la lógica y compara con la referencia.
+Un test de regresión responde a "¿se comporta igual que antes?". Con [rosbag2](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html) se guardan **entradas** y **salida de referencia** en un archivo; el test lee las entradas, las pasa por la lógica y compara con la referencia.
 
 ```mermaid
 flowchart LR
@@ -294,7 +294,7 @@ markers =
     launch_test: tests de integración con launch_testing
 ```
 
-**Test de regresión** ([`test_regression_bag.py`](../../ros2_ws/src/m2_8_testing_py/test/test_regression_bag.py)), con `rosbag2_py`. En Rolling, `read_next()` está obsoleto: se usa `read_next_ext()`.
+**Test de regresión** ([`test_regression_bag.py`](../../ros2_ws/src/m2_8_testing_py/test/test_regression_bag.py)), con `rosbag2_py`. En Lyrical, `read_next()` está obsoleto: se usa `read_next_ext()`.
 
 ```python
 reader = rosbag2_py.SequentialReader()
@@ -593,7 +593,7 @@ En Python basta con `from m2_8_testing_py.safety_filter import ...` y `<depend>m
 
 [Ver solución](soluciones/2_8_testing.md#ejercicio-3)
 
-**Ejercicio 4 (reto abierto): integración continua.** Diseña un flujo de GitHub Actions que, en cada *push*, compile el workspace del curso dentro de la imagen oficial `ros:rolling`, instale las dependencias con `rosdep` y ejecute `colcon test`, haciendo fallar el flujo si falla algún test. ¿Qué tests dejarías fuera de la CI y por qué? ¿Cómo evitarías descargar todo cada vez?
+**Ejercicio 4 (reto abierto): integración continua.** Diseña un flujo de GitHub Actions que, en cada *push*, compile el workspace del curso dentro de la imagen oficial `ros:lyrical`, instale las dependencias con `rosdep` y ejecute `colcon test`, haciendo fallar el flujo si falla algún test. ¿Qué tests dejarías fuera de la CI y por qué? ¿Cómo evitarías descargar todo cada vez?
 
 <details><summary>Pista</summary>
 
@@ -615,17 +615,17 @@ En Python basta con `from m2_8_testing_py.safety_filter import ...` y `<depend>m
 
 ## 8. Para saber más
 
-- [Testing (tutorial general)](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/About-testing.html)
-- [Tests en Python con pytest](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html)
-- [Tests en C++ con gtest](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html)
-- [Tests de integración con launch_testing](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Integration.html)
-- [Tests aislados en su propio dominio ROS](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
-- [Ejecutar tests desde la línea de órdenes](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/CLI.html)
-- [Linters de ament](https://docs.ros.org/en/rolling/Developer-Tools/Build/Ament-Lint-For-Clean-Code.html)
-- [Grabar un bag desde un nodo (Python)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html)
-- [Grabar un bag desde un nodo (C++)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html)
-- [launch_testing (código fuente, rama rolling)](https://github.com/ros2/launch/tree/rolling/launch_testing)
-- [launch_testing_ros (código fuente, rama rolling)](https://github.com/ros2/launch_ros/tree/rolling/launch_testing_ros)
+- [Testing (tutorial general)](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/About-testing.html)
+- [Tests en Python con pytest](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html)
+- [Tests en C++ con gtest](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html)
+- [Tests de integración con launch_testing](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Integration.html)
+- [Tests aislados en su propio dominio ROS](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
+- [Ejecutar tests desde la línea de órdenes](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/CLI.html)
+- [Linters de ament](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Ament-Lint-For-Clean-Code.html)
+- [Grabar un bag desde un nodo (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html)
+- [Grabar un bag desde un nodo (C++)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-CPP.html)
+- [launch_testing (código fuente, rama lyrical)](https://github.com/ros2/launch/tree/lyrical/launch_testing)
+- [launch_testing_ros (código fuente, rama lyrical)](https://github.com/ros2/launch_ros/tree/lyrical/launch_testing_ros)
 - [Documentación de pytest](https://docs.pytest.org/en/stable/)
 - [Documentación de GoogleTest](https://google.github.io/googletest/)
 

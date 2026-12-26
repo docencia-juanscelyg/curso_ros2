@@ -7,7 +7,7 @@ Al arrancar, el nodo ``workspace_info`` escribe en el log:
 
 1. El *share directory* de su propio paquete (``m1_1_workspace_py``), que está en el
    overlay (``ros2_ws/install``).
-2. El *share directory* de ``std_msgs``, que está en el underlay (``/opt/ros/rolling``).
+2. El *share directory* de ``std_msgs``, que está en el underlay (``/opt/ros/lyrical``).
 3. Las capas de ``AMENT_PREFIX_PATH`` en el orden en que se consultan. La primera
    capa que contiene un paquete «gana»: por eso el overlay aparece antes que el underlay.
 
@@ -29,8 +29,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Workspace: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html
-- colcon: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html
+- Workspace: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html
+- colcon: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 # --- Importaciones -----------------------------------------------------------

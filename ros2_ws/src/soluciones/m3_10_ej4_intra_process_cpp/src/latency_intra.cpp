@@ -21,7 +21,7 @@
 //   ros2 run m3_10_ej4_intra_process_cpp latency_intra --no-intra --ros-args -p payload_bytes:=1048576
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html
 
 #include <algorithm>
 #include <chrono>

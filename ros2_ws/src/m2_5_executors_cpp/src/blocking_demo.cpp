@@ -27,8 +27,8 @@
 //   ros2 run m2_5_executors_cpp blocking_demo --ros-args -p executor:=multi -p callback_groups:=separate
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
 
 #include <algorithm>
 #include <chrono>
@@ -172,8 +172,8 @@ int main(int argc, char ** argv)
   // En lugar de rclcpp::spin(node) creamos el executor a mano para elegir su
   // tipo. Ambos derivan de rclcpp::Executor, así que lo manejamos con un
   // puntero a la clase base.
-  // (Rolling también ofrece rclcpp::executors::EventsCBGExecutor, que reduce
-  // el uso de CPU; lo pruebas en el reto del módulo.)
+  // (Lyrical también ofrece rclcpp::executors::EventsCBGExecutor, basado en
+  // eventos; lo pruebas en el reto del módulo.)
   std::shared_ptr<rclcpp::Executor> executor;
   if (node->executor_kind() == "multi") {
     executor = std::make_shared<rclcpp::executors::MultiThreadedExecutor>(

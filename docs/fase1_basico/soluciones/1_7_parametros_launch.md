@@ -266,7 +266,7 @@ Notas:
 ## Para saber más
 
 - [Referencias del módulo «1.7 Parámetros y launch»](../1_7_parametros_launch.md#8-para-saber-más)
-- [Parámetros (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html)
-- [Trabajar con parámetros: callbacks pre-set, on-set y post-set](https://docs.ros.org/en/rolling/ROS-Framework/parameters/Working-with-parameters.html)
+- [Parámetros (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html)
+- [Trabajar con parámetros: callbacks pre-set, on-set y post-set](https://docs.ros.org/en/lyrical/ROS-Framework/parameters/Working-with-parameters.html)
 
 [⬅ Volver al módulo 1.7](../1_7_parametros_launch.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

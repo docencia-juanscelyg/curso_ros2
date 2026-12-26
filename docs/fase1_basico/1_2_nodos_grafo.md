@@ -21,7 +21,7 @@
 
 ## Objetivos de aprendizaje
 
-- Explicar qué es un [nodo](https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html) y por qué un sistema robótico se divide en nodos con una sola responsabilidad.
+- Explicar qué es un [nodo](https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html) y por qué un sistema robótico se divide en nodos con una sola responsabilidad.
 - Describir cómo se descubren los nodos entre sí a través del middleware, sin un servidor central.
 - Distinguir nombre, namespace, nombre completo y nombre del logger de un nodo, y cambiarlos al lanzar el nodo, sin tocar el código.
 - Inspeccionar el grafo con `ros2 node list`, `ros2 node info` y `rqt_graph`, y consultarlo desde el propio código.
@@ -316,7 +316,7 @@ Salida real de `ros2 node info /turtlesim` (recortada):
     /turtle1/rotate_absolute: turtlesim_msgs/action/RotateAbsolute
 ```
 
-> En Rolling, los mensajes, servicios y acciones de turtlesim están en el paquete **`turtlesim_msgs`** (por ejemplo, `turtlesim_msgs/msg/Pose`), no en `turtlesim`. Muchos tutoriales antiguos usan `turtlesim/msg/Pose`.
+> En Lyrical, los mensajes, servicios y acciones de turtlesim están en el paquete **`turtlesim_msgs`** (por ejemplo, `turtlesim_msgs/msg/Pose`), no en `turtlesim`. Muchos tutoriales antiguos usan `turtlesim/msg/Pose`.
 
 **Nodos ocultos de la CLI.** Si ejecutas `ros2 node list` mientras corre `graph_explorer`, en el log de `graph_explorer` aparecerán nodos con nombres como `/_ros2cli_daemon_41_...` o `/_ros2cli_109175`. Son nodos auxiliares de la herramienta `ros2`: el *daemon* mantiene en segundo plano una copia del grafo para que la CLI responda más rápido. Los nombres que empiezan por `_` se consideran **ocultos**: `ros2 node list` no los muestra, salvo que uses `ros2 node list --all`. `ros2 daemon stop` detiene el daemon.
 
@@ -379,12 +379,12 @@ En Python, `self.get_clock().now()` devuelve un `Time`; la resta de dos `Time` e
 
 ## 8. Para saber más
 
-- [Nodos (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html)
-- [Entender los nodos (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html)
-- [Introducción a turtlesim y rqt](https://docs.ros.org/en/rolling/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html)
-- [Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html)
-- [Implementaciones de middleware](https://docs.ros.org/en/rolling/ROS-Framework/middleware/About-Middleware-Implementations.html)
-- [Logging](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Logging/About-Logging.html)
+- [Nodos (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html)
+- [Entender los nodos (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html)
+- [Introducción a turtlesim y rqt](https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html)
+- [Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html)
+- [Implementaciones de middleware](https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Middleware-Implementations.html)
+- [Logging](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Logging/About-Logging.html)
 - [Artículo de diseño: nombres de topics y servicios](https://design.ros2.org/articles/topic_and_service_names.html)
 
 [⬅ Anterior](1_1_entorno_workspace.md) | [🏠 Índice](../../README.md) | [📂 Fase 1](README.md) | [Siguiente ➡](1_3_topics.md)

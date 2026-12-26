@@ -7,8 +7,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
 endif()
 
 # --- Dependencias ------------------------------------------------------------
-# easynav_system (GoalManagerClient) viene de EasyNav, compilado desde
-# src/externos en Rolling: find_package lo encuentra en el underlay (install/).
+# easynav_system (GoalManagerClient) viene del binario de EasyNav para
+# Lyrical: find_package lo encuentra en /opt/ros/lyrical.
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)

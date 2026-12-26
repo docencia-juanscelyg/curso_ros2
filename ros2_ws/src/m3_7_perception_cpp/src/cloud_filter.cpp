@@ -24,7 +24,7 @@
 //
 // Documentación oficial
 //   https://pointclouds.org/documentation/tutorials/voxel_grid.html
-//   https://docs.ros.org/en/rolling/p/sensor_msgs/msg/PointCloud2.html
+//   https://docs.ros.org/en/lyrical/p/sensor_msgs/msg/PointCloud2.html
 
 #include <cmath>
 #include <memory>

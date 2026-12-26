@@ -12,7 +12,7 @@
 //   ros2 launch m2_1_ej2_turtle_chaser_cpp turtle_chase.launch.py
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Broadcaster-Cpp.html
 
 #include <memory>
 #include <string>
@@ -32,7 +32,7 @@ public:
     turtlename_ = this->declare_parameter<std::string>("turtlename", "turtle1");
     broadcaster_ = std::make_unique<tf2_ros::TransformBroadcaster>(*this);
 
-    // Callback con `const Pose &`: la firma recomendada en Rolling (la de
+    // Callback con `const Pose &`: la firma recomendada en Lyrical (la de
     // std::shared_ptr<Pose> a secas está obsoleta). Lambda en vez de std::bind
     // por legibilidad.
     subscription_ = this->create_subscription<turtlesim_msgs::msg::Pose>(

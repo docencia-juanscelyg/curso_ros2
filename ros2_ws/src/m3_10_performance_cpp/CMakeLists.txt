@@ -23,7 +23,7 @@ find_package(sensor_msgs REQUIRED)
 # --- Ejecutables ------------------------------------------------------------
 # latency_ping y latency_pong comparten src/latency_stats.hpp (solo cabecera).
 # Enlazamos con los targets exportados (${paquete}_TARGETS):
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 foreach(node latency_ping latency_pong)
   add_executable(${node} src/${node}.cpp)
   target_compile_features(${node} PUBLIC c_std_17 cxx_std_20)

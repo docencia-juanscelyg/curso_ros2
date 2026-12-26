@@ -9,7 +9,7 @@
 - [2. La solución](#2-la-solución)
   - [2.1 El executor por dentro](#21-el-executor-por-dentro)
   - [2.2 Callback groups](#22-callback-groups)
-  - [2.3 Qué executors hay en Rolling](#23-qué-executors-hay-en-rolling)
+  - [2.3 Qué executors hay en Lyrical](#23-qué-executors-hay-en-lyrical)
   - [2.4 Cuándo usar varios hilos y cuándo no](#24-cuándo-usar-varios-hilos-y-cuándo-no)
 - [3. Ejemplo guiado](#3-ejemplo-guiado)
   - [3.1 Python](#31-python)
@@ -25,9 +25,9 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar qué hace un [executor](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html) y por qué un callback lento retrasa a todos los demás del mismo nodo.
+- Explicar qué hace un [executor](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html) y por qué un callback lento retrasa a todos los demás del mismo nodo.
 - Elegir entre `SingleThreadedExecutor` y `MultiThreadedExecutor`, y crear el executor a mano en lugar de usar `spin()`.
-- Usar [callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html) *MutuallyExclusive* y *Reentrant* para decidir qué callbacks pueden ejecutarse en paralelo.
+- Usar [callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html) *MutuallyExclusive* y *Reentrant* para decidir qué callbacks pueden ejecutarse en paralelo.
 - Demostrar con medidas (`ros2 topic hz`, logs) que solo cambiar el executor **no basta**: hacen falta también los grupos.
 - Resolver el interbloqueo de una llamada síncrona a un servicio dentro de un callback (el reto del [módulo 1.5](../fase1_basico/1_5_servicios.md#6-ejercicios)).
 
@@ -123,7 +123,7 @@ gantt
 
 La documentación oficial resume la regla así: los callbacks de **grupos distintos** pueden ejecutarse en paralelo; los del mismo grupo MutuallyExclusive, no.
 
-### 2.3 Qué executors hay en Rolling
+### 2.3 Qué executors hay en Lyrical
 
 | Executor | Python (`rclpy.executors`) | C++ (`rclcpp::executors`) |
 |---|---|---|
@@ -131,10 +131,10 @@ La documentación oficial resume la regla así: los callbacks de **grupos distin
 | Varios hilos | `MultiThreadedExecutor(num_threads=N)` | `MultiThreadedExecutor(rclcpp::ExecutorOptions(), N)` |
 | Basado en eventos | `rclpy.experimental.EventsExecutor` (experimental) | `EventsCBGExecutor(options, N)` |
 
-Novedades de Rolling que debes conocer:
+Novedades de Lyrical que debes conocer:
 
-- En C++, `rclcpp::experimental::executors::EventsExecutor` está **obsoleto**. Compilar con él da el aviso *«will be removed in m-turtle. use rclcpp::executors::EventsCBGExecutor in single-threaded mode instead»*. Su sustituto, `rclcpp::executors::EventsCBGExecutor` (cabecera `rclcpp/executors/events_cbg_executor/events_cbg_executor.hpp`), funciona con uno o varios hilos y respeta los callback groups. Su documentación dice que gasta menos CPU que los executors clásicos.
-- `StaticSingleThreadedExecutor` **ya no existe** en Rolling. Si lo ves en tutoriales antiguos, usa `SingleThreadedExecutor`.
+- En C++ hay dos executors basados en eventos. `rclcpp::experimental::executors::EventsExecutor` sigue siendo **experimental** y solo tiene un hilo. `rclcpp::executors::EventsCBGExecutor` (cabecera `rclcpp/executors/events_cbg_executor/events_cbg_executor.hpp`) funciona con uno o varios hilos (por defecto, tantos como núcleos, con un mínimo de 2) y respeta los callback groups; es el que usa el curso. En Rolling, la distribución de desarrollo, el `EventsExecutor` experimental ya está marcado como obsoleto en favor de `EventsCBGExecutor`: si escribes código nuevo, usa este.
+- `StaticSingleThreadedExecutor` **ya no existe** en Lyrical. Si lo ves en tutoriales antiguos, usa `SingleThreadedExecutor`.
 - En Python, `rclpy.executors.ThreadPoolExecutor` **no** es un executor de ROS: es la clase `concurrent.futures.ThreadPoolExecutor` de la biblioteca estándar, que rclpy importa para uso interno.
 
 ### 2.4 Cuándo usar varios hilos y cuándo no
@@ -354,7 +354,7 @@ El retraso es de 2100 ms y no de 2002 ms porque en C++ los dos timers no arranca
 | Asignar el grupo | `callback_group=grupo` (argumento con nombre) | Último argumento de `create_wall_timer`; en suscripciones, `SubscriptionOptions::callback_group` |
 | Grupo por defecto | `node.default_callback_group` | `node->get_node_base_interface()->get_default_callback_group()` |
 | Paralelismo real | Limitado por el GIL (solo esperas y E/S) | Total |
-| Executor de eventos | `rclpy.experimental.EventsExecutor` | `rclcpp::executors::EventsCBGExecutor` (el antiguo `EventsExecutor` está obsoleto) |
+| Executor de eventos | `rclpy.experimental.EventsExecutor` | `rclcpp::executors::EventsCBGExecutor` (el `EventsExecutor` experimental solo tiene un hilo) |
 | Al cerrar | `executor.shutdown()` + `node.destroy_node()` | Destructores (`shared_ptr`) + `rclcpp::shutdown()` |
 
 ## 4. Inspección y depuración
@@ -407,8 +407,7 @@ Mira el valor `max` (el peor hueco) más que la media: es el que detecta un call
 | Datos corruptos o *crash* aleatorio al pasar a multihilo | Dos callbacks de grupos distintos (o de un grupo Reentrant) modifican el mismo dato a la vez | `threading.Lock` / `std::mutex`, o deja esos callbacks en el mismo grupo MutuallyExclusive |
 | En Python, con varios hilos, un cálculo largo sigue retrasando el resto | El GIL: el código Python puro no se ejecuta en paralelo | Libera el GIL (NumPy, bibliotecas en C, E/S), trocea el cálculo o pásalo a C++ u otro proceso |
 | `AttributeError` o comportamiento extraño tras `self.executor = ...` en un nodo de Python | `Node.executor` ya existe en rclpy | Usa otro nombre, por ejemplo `self.executor_kind_` |
-| Aviso de obsolescencia de `rclcpp::experimental::executors::EventsExecutor` al compilar | Está obsoleto en Rolling | `rclcpp::executors::EventsCBGExecutor` |
-| `StaticSingleThreadedExecutor` no compila | Eliminado en Rolling | `SingleThreadedExecutor` |
+| `StaticSingleThreadedExecutor` no compila | Eliminado en Lyrical | `SingleThreadedExecutor` |
 | Al pulsar Ctrl+C aparece `Failed to publish log message to rosout: publisher's context is invalid` | Un hilo terminó un callback y escribió en el log después de cerrarse el contexto | Inofensivo; si quieres evitarlo, no escribas en el log tras el apagado |
 | Al pulsar Ctrl+C, Python muestra a veces `Exception ignored ... Executor.__del__ ... ValueError: Guard condition was not registered` | Carrera ocasional de rclpy al destruir el executor durante el apagado | Inofensivo: el proceso ya estaba terminando |
 
@@ -469,14 +468,14 @@ Para el GIL: `sum(i * i for i in range(1000))` en un bucle hasta que pasen 2 s. 
 - **MutuallyExclusive**: uno a la vez (seguro para datos compartidos). **Reentrant**: todos a la vez (necesita protección).
 - Mide con `ros2 topic hz` y fíjate en el **peor** hueco (`max`), no en la media.
 - En Python, el GIL limita el paralelismo a esperas y E/S. En C++ el paralelismo es real, pero también lo son las condiciones de carrera.
-- En Rolling, `EventsExecutor` (C++) está obsoleto en favor de `EventsCBGExecutor`, y `StaticSingleThreadedExecutor` ya no existe.
+- En C++, el executor de eventos recomendado es `EventsCBGExecutor` (el `EventsExecutor` experimental desaparecerá), y `StaticSingleThreadedExecutor` ya no existe.
 
 ## 8. Para saber más
 
-- [Executors (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
-- [Usar callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
-- [Clientes síncronos frente a asíncronos](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html)
-- [Executors de rclcpp (código fuente, rama rolling)](https://github.com/ros2/rclcpp/tree/rolling/rclcpp/include/rclcpp/executors)
+- [Executors (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [Usar callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
+- [Clientes síncronos frente a asíncronos](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html)
+- [Executors de rclcpp (código fuente, rama lyrical)](https://github.com/ros2/rclcpp/tree/lyrical/rclcpp/include/rclcpp/executors)
 - [El GIL de Python (glosario oficial de Python)](https://docs.python.org/3/glossary.html#term-global-interpreter-lock)
 
 [⬅ Anterior](2_4_qos_dds.md) | [🏠 Índice](../../README.md) | [📂 Fase 2](README.md) | [Siguiente ➡](2_6_lifecycle.md)

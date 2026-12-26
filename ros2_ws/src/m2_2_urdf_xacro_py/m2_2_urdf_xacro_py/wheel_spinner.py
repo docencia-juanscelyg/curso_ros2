@@ -32,7 +32,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-  https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
+  https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-py.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import math

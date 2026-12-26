@@ -187,7 +187,24 @@ c_p2_sim() {
 # (su título lleva la ruta del .rviz) y la captura.
 rviz_shot() {
   wait_wid ' - RViz$' 60 > /dev/null || { echo "FALLO sin RViz $1"; return 1; }
-  sleep ${2:-8}; shot $(wid_by_match ' - RViz$') $1
+  sleep ${2:-8}
+  # En Xwayland, la zona OpenGL de RViz a veces sale negra (entera o en parte) o
+  # vacía (solo el fondo gris, sin rejilla) en la captura. Dos comprobaciones: si
+  # más del 14 % de la imagen es negro puro (el fondo de RViz es 48,48,48), o si
+  # el centro de la vista casi no varía (desviación < 0.018; la escena más pobre
+  # del curso da 0.025), se repite la captura.
+  local i black dev out raw
+  for i in 1 2 3 4; do
+    out=$(shot $(wid_by_match ' - RViz$') $1) || { echo "$out"; return 1; }
+    raw=$CAPS/raw/$(basename $1)
+    black=$(convert $raw -fill white +opaque black -fill black -opaque black -format "%[fx:1-mean]" info:)
+    dev=$(convert $raw -gravity center -crop 30%x30%+0+0 +repage -colorspace gray \
+      -format "%[fx:standard_deviation]" info:)
+    awk -v b=$black -v d=$dev 'BEGIN { exit !(b <= 0.14 && d >= 0.018) }' && { echo "$out"; return; }
+    sleep 5
+  done
+  echo "FALLO $1: la vista 3D de RViz sale negra o vacía (negro: $black, desviación: $dev); repetir el escenario"
+  return 1
 }
 c_2_1_rviz_tf2_demo() {
   bg tf2 ros2 launch m2_1_tf2_py tf2_demo.launch.py rviz:=true
@@ -373,7 +390,11 @@ c_3_3_rviz_easynav() {
   rviz_shot $O/3_3_rviz_easynav.png 0
 }
 c_3_3_kobuki_playground() {
-  bg kob ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml rviz:=false
+  # easynav_playground_kobuki_worlds 0.5.1 busca la GUI de Gazebo en la ruta de
+  # Rotary (libexec/gz/sim/); en Lyrical (Jetty) está en libexec/gz/sim10/. Por eso
+  # se arranca sin GUI y la ventana se abre aparte con «gz sim -g».
+  bg kob ros2 launch easynav_playground_kobuki easynav_costmap_rpp.launch.yaml rviz:=false gui:=false
+  sleep 10; bg kobgui gz sim -g
   wait_wid '^Gazebo Sim$' 120 > /dev/null; sleep 25
   goal_pose 4.0 2.0; sleep 8
   # Vista cenital de la casa: el Kobuki se ve en cualquier habitación.
@@ -495,7 +516,10 @@ vscode_prepare() {
   "extensions.autoCheckUpdates": false,
   "window.restoreWindows": "none",
   "window.newWindowDimensions": "maximized",
-  "git.openRepositoryInParentFolders": "never"
+  "git.openRepositoryInParentFolders": "never",
+  "terminal.integrated.profiles.linux": {"bash-curso": {"path": "bash", "args": ["--noprofile", "--norc"]}},
+  "terminal.integrated.defaultProfile.linux": "bash-curso",
+  "terminal.integrated.automationProfile.linux": {"path": "bash", "args": ["--noprofile", "--norc"]}
 }
 JSON
   # El aviso de extensiones recomendadas solo se deja en la captura de extensiones.
@@ -526,6 +550,11 @@ vscode_install() {
   code --user-data-dir $VSC/data --extensions-dir $VSCX "${a[@]}" 2>&1 | tail -n 3
 }
 # vscode_shot <escenario> <destino.png>
+# El entorno de ROS es el de la terminal que lanza run_caps.sh: la instancia no
+# debe cargar el de la shell del usuario (~/.bashrc puede activar otra
+# distribución). Por eso --force-disable-user-env (VS Code no ejecuta la shell
+# para leer su entorno) y, en settings.json, una terminal con bash --norc (la
+# depuración de Python se lanza en la terminal integrada).
 # Las opciones --disable-* evitan que Chromium deje de pintar la ventana cuando
 # no está a la vista (tapada o en otro escritorio): sin ellas la captura puede
 # salir con un fotograma antiguo.
@@ -535,7 +564,7 @@ vscode_shot() {
     $VSCODE_BIN --ozone-platform=x11 --user-data-dir $VSC/data --extensions-dir $VSCX \
     --disable-backgrounding-occluded-windows --disable-renderer-backgrounding \
     --disable-background-timer-throttling --disable-gpu --disable-gpu-vsync --disable-frame-rate-limit \
-    --disable-workspace-trust --skip-release-notes --new-window $CURSO
+    --disable-workspace-trust --skip-release-notes --force-disable-user-env --new-window $CURSO
   for _ in $(seq 240); do [ -s $listo ] && break; sleep 0.5; done
   [ "$(cat $listo 2>/dev/null)" = ok ] || { echo "FALLO $1: $(cat $listo 2>/dev/null || echo 'sin respuesta')"; return 1; }
   shot $(wid_by_match ' - Visual Studio Code$') $2 || return 1

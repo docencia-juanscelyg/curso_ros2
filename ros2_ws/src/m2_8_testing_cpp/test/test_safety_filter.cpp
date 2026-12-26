@@ -2,7 +2,7 @@
 //
 // Son rápidos y no necesitan ROS: la biblioteca safety_filter solo usa la
 // biblioteca estándar. Mismos casos que test/test_safety_filter.py de Python.
-// Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+// Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #include <gtest/gtest.h>
 

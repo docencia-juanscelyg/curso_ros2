@@ -25,7 +25,7 @@ Cómo ejecutarlo
     colcon test-result --verbose
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 import math

@@ -62,7 +62,7 @@ Los tres casos tienen la misma raíz: cada topic tiene necesidades de entrega di
 
 ## 2. La solución
 
-En ROS 2, cada publicador y cada suscriptor tienen un **perfil de [calidad de servicio (QoS)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)**: un conjunto de **políticas** que dicen cómo deben entregarse los mensajes. Es el número `10` que llevamos usando desde el módulo [1.3](../fase1_basico/1_3_topics.md): una forma corta de decir «perfil por defecto con profundidad 10».
+En ROS 2, cada publicador y cada suscriptor tienen un **perfil de [calidad de servicio (QoS)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)**: un conjunto de **políticas** que dicen cómo deben entregarse los mensajes. Es el número `10` que llevamos usando desde el módulo [1.3](../fase1_basico/1_3_topics.md): una forma corta de decir «perfil por defecto con profundidad 10».
 
 ### 2.1 Las políticas de QoS
 
@@ -169,11 +169,11 @@ Sin un callback, ROS 2 solo escribe un aviso genérico (en `ros2 topic echo` lo 
 
 ### 2.6 El middleware: DDS y RMW
 
-ROS 2 no implementa la comunicación: la delega en un **middleware** a través de una capa llamada **RMW** (*ROS MiddleWare interface*). La mayoría de implementaciones usan [DDS](https://design.ros2.org/articles/ros_on_dds.html) (*Data Distribution Service*), un estándar de comunicación publicador/suscriptor de donde vienen las políticas de QoS. La variable de entorno `RMW_IMPLEMENTATION` elige cuál se usa ([implementaciones de middleware](https://docs.ros.org/en/rolling/ROS-Framework/middleware/About-Middleware-Implementations.html)):
+ROS 2 no implementa la comunicación: la delega en un **middleware** a través de una capa llamada **RMW** (*ROS MiddleWare interface*). La mayoría de implementaciones usan [DDS](https://design.ros2.org/articles/ros_on_dds.html) (*Data Distribution Service*), un estándar de comunicación publicador/suscriptor de donde vienen las políticas de QoS. La variable de entorno `RMW_IMPLEMENTATION` elige cuál se usa ([implementaciones de middleware](https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Middleware-Implementations.html)):
 
 | RMW | Middleware | Notas |
 |---|---|---|
-| `rmw_fastrtps_cpp` | eProsima Fast DDS | **Por defecto** en Rolling |
+| `rmw_fastrtps_cpp` | eProsima Fast DDS | **Por defecto** en Lyrical |
 | `rmw_cyclonedds_cpp` | Eclipse Cyclone DDS | El que usa el equipo de referencia del curso |
 | `rmw_zenoh_cpp` | Zenoh (no es DDS) | Útil en redes WiFi y multi-robot; se ve en el módulo [3.9](../fase3_avanzado/3_9_distribuido_microros.md) |
 
@@ -531,7 +531,7 @@ ros2 topic echo --qos-reliability reliable /qos_chatter std_msgs/msg/String
 
 **Middleware y entorno.** Si dos nodos no se ven en absoluto (ni siquiera en `ros2 topic info`), el problema no es el QoS: revisa `ROS_DOMAIN_ID` y `RMW_IMPLEMENTATION` en las dos terminales (`printenv | grep -E 'ROS|RMW'`).
 
-**QoS de nodos ajenos.** Muchos nodos declaran parámetros `qos_overrides.<topic>.<publisher|subscription>.<política>` que permiten cambiar su QoS sin tocar el código (verás algunos con `ros2 param list`). Lo explica la guía de [*QoS overrides*](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Working-with-topics/Configuring-QoS-Overrides.html).
+**QoS de nodos ajenos.** Muchos nodos declaran parámetros `qos_overrides.<topic>.<publisher|subscription>.<política>` que permiten cambiar su QoS sin tocar el código (verás algunos con `ros2 param list`). Lo explica la guía de [*QoS overrides*](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Working-with-topics/Configuring-QoS-Overrides.html).
 
 **En RViz**, cada display (Map, LaserScan, Image…) tiene en sus propiedades un apartado *Topic* con *Reliability Policy*, *Durability Policy* y *Depth*. Para ver un mapa publicado con `TRANSIENT_LOCAL`, la durabilidad del display debe ser *Transient Local*.
 
@@ -612,16 +612,16 @@ El evento es `deadline` en `SubscriptionEventCallbacks` (Python) o `event_callba
 
 ## 8. Para saber más
 
-- [Calidad de servicio (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
-- [QoS en redes con pérdidas (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Working-with-topics/Quality-of-Service.html)
-- [Cambiar el QoS de un nodo con parámetros (*QoS overrides*)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Working-with-topics/Configuring-QoS-Overrides.html)
-- [QoS al grabar y reproducir bags](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Overriding-QoS-Policies-For-Recording-And-Playback.html)
-- [Implementaciones de middleware (RMW)](https://docs.ros.org/en/rolling/ROS-Framework/middleware/About-Middleware-Implementations.html)
-- [Trabajar con varias implementaciones de RMW](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)
-- [Cyclone DDS en ROS 2](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/DDS-Implementations/Working-with-Eclipse-CycloneDDS.html)
-- [Zenoh en ROS 2](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html)
-- [Ajuste de DDS (*DDS tuning*)](https://docs.ros.org/en/rolling/Developer-Tools/Build/DDS-tuning.html)
-- [El ID de dominio](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html)
+- [Calidad de servicio (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [QoS en redes con pérdidas (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Working-with-topics/Quality-of-Service.html)
+- [Cambiar el QoS de un nodo con parámetros (*QoS overrides*)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Working-with-topics/Configuring-QoS-Overrides.html)
+- [QoS al grabar y reproducir bags](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Overriding-QoS-Policies-For-Recording-And-Playback.html)
+- [Implementaciones de middleware (RMW)](https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Middleware-Implementations.html)
+- [Trabajar con varias implementaciones de RMW](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Working-with-multiple-RMW-implementations.html)
+- [Cyclone DDS en ROS 2](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/DDS-Implementations/Working-with-Eclipse-CycloneDDS.html)
+- [Zenoh en ROS 2](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html)
+- [Ajuste de DDS (*DDS tuning*)](https://docs.ros.org/en/lyrical/Developer-Tools/Build/DDS-tuning.html)
+- [El ID de dominio](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html)
 - [Artículo de diseño: QoS en ROS 2](https://design.ros2.org/articles/qos.html)
 - [Artículo de diseño: *deadline*, *liveliness* y *lifespan*](https://design.ros2.org/articles/qos_deadline_liveliness_lifespan.html)
 - [Artículo de diseño: ROS sobre DDS](https://design.ros2.org/articles/ros_on_dds.html)

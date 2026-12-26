@@ -24,7 +24,7 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Interfaces propias:
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Custom-ROS2-Interfaces.html
 """  # noqa: E501
 
 # Las interfaces generadas se importan como cualquier módulo de Python:
@@ -76,7 +76,7 @@ class ObstacleDetector(Node):
         obstacle.angle = 0.0          # el sensor mira de frente
         obstacle.level = classify(msg.range)
         # ERROR TÍPICO: asignar un tipo incorrecto, p. ej. obstacle.level = 2.0
-        # (float en un campo uint8). En Rolling, la asignación NO falla (la
+        # (float en un campo uint8). En Lyrical, la asignación NO falla (la
         # comprobación de campos está desactivada por defecto), pero al publicar
         # el proceso aborta con "Assertion `PyLong_Check(field)' failed".
         # Para detectarlo en la propia asignación, ejecuta el nodo con la

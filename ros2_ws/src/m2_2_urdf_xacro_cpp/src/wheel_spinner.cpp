@@ -20,7 +20,7 @@
 //   ros2 launch m2_2_urdf_xacro_cpp spin_wheels.launch.py
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html
+//   https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Using-URDF-with-Robot-State-Publisher-cpp.html
 
 #include <chrono>
 #include <cmath>

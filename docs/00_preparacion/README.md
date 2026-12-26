@@ -2,18 +2,18 @@
 
 [🏠 Índice](../../README.md) | [Siguiente ➡](../fase1_basico/README.md)
 
-Antes de escribir el primer nodo necesitas un entorno que funcione igual en tu máquina, en la de tus compañeros y en la de cualquiera que quiera repetir tus experimentos. En este módulo instalas [ROS 2 Rolling Ridley](https://docs.ros.org/en/rolling/Releases/Release-Rolling-Ridley.html), preparas [`rosdep`](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html) y configuras VS Code para compilar, navegar y depurar código de ROS 2 en Python y en C++.
+Antes de escribir el primer nodo necesitas un entorno que funcione igual en tu máquina, en la de tus compañeros y en la de cualquiera que quiera repetir tus experimentos. En este módulo instalas [ROS 2 Lyrical Luth](https://docs.ros.org/en/lyrical/Releases/Release-Lyrical-Luth.html), preparas [`rosdep`](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html) y configuras VS Code para compilar, navegar y depurar código de ROS 2 en Python y en C++.
 
-> **Plataforma verificada** (comprobada el 19/12/2026 en la documentación de Rolling y en este equipo)
+> **Plataforma verificada** (comprobada el 26/12/2026 en la documentación de Lyrical y en este equipo)
 >
 > | Elemento | Versión | Fuente |
 > |---|---|---|
-> | Distribución de ROS 2 | **Rolling Ridley** (distribución de desarrollo continuo) | [Release Rolling Ridley](https://docs.ros.org/en/rolling/Releases/Release-Rolling-Ridley.html) |
-> | Sistema operativo | **Ubuntu 26.04 LTS «Resolute Raccoon»** (plataforma de paquetes deb de Rolling) | [Instalación en Ubuntu](https://docs.ros.org/en/rolling/Get-Started/Installation/Ubuntu-Install-Debs.html) · `ros2 doctor --report` |
-> | Simulador | **Gazebo Rotary** (*rolling*): Rolling usa *pre-releases* de la próxima versión de Gazebo, compiladas desde `main` y distribuidas como *vendor packages* de ROS | [Combinaciones ROS–Gazebo](https://gazebosim.org/docs/latest/ros_installation/) |
-> | Python / C++ | Python 3.14 · C++20 (lo que genera `ros2 pkg create` en Rolling) | `python3 --version` · plantilla de `ros2 pkg create` |
+> | Distribución de ROS 2 | **Lyrical Luth**, distribución LTS con soporte hasta mayo de 2031 | [Release Lyrical Luth](https://docs.ros.org/en/lyrical/Releases/Release-Lyrical-Luth.html) |
+> | Sistema operativo | **Ubuntu 26.04 LTS «Resolute Raccoon»** (plataforma de paquetes deb de Lyrical) | [Instalación en Ubuntu](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html) · `ros2 doctor --report` |
+> | Simulador | **Gazebo Jetty** (en el equipo de referencia, `gz sim` 10.7.0), distribuido como *vendor packages* de ROS | [Plataformas de Lyrical](https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html) · [Combinaciones ROS–Gazebo](https://gazebosim.org/docs/latest/ros_installation/) |
+> | Python / C++ | Python 3.14 · C++20 (lo que genera `ros2 pkg create` en Lyrical) | `python3 --version` · plantilla de `ros2 pkg create` |
 >
-> ⚠️ **Rolling cambia continuamente.** La plataforma objetivo se actualiza cuando se elige una nueva versión de Ubuntu para el desarrollo, y las APIs pueden cambiar. Si lees esto mucho después de la fecha indicada, vuelve a comprobar la [guía de instalación](https://docs.ros.org/en/rolling/Get-Started/Installation/Ubuntu-Install-Debs.html) y la tabla de [combinaciones ROS–Gazebo](https://gazebosim.org/docs/latest/ros_installation/).
+> **Por qué Lyrical.** Es una distribución con soporte a largo plazo (LTS): sus APIs no cambian durante su vida y recibe correcciones hasta mayo de 2031, así que lo que aprendas aquí sigue funcionando. Si lees esto mucho después de la fecha indicada, vuelve a comprobar la [guía de instalación](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html) y la tabla de [combinaciones ROS–Gazebo](https://gazebosim.org/docs/latest/ros_installation/).
 
 ## Contenido
 
@@ -36,7 +36,7 @@ Antes de escribir el primer nodo necesitas un entorno que funcione igual en tu m
 
 Al terminar este módulo serás capaz de:
 
-- Instalar ROS 2 Rolling en Ubuntu 26.04 desde los paquetes oficiales y comprobar la instalación con `talker`/`listener` y `ros2 doctor`.
+- Instalar ROS 2 Lyrical en Ubuntu 26.04 desde los paquetes oficiales y comprobar la instalación con `talker`/`listener` y `ros2 doctor`.
 - Explicar qué hace `rosdep` y aplicar la política de dependencias del curso (primero rosdep, después apt, después código fuente; nunca pip, conda ni pixi).
 - Compilar y probar el workspace del curso con `colcon` desde la terminal y desde las tareas de VS Code.
 - Depurar un nodo de Python (debugpy) y uno de C++ (gdb) con puntos de ruptura en VS Code.
@@ -70,13 +70,13 @@ flowchart LR
 
 ROS 2 resuelve el problema con tres piezas que se apoyan unas en otras:
 
-1. **Paquetes binarios oficiales.** ROS 2 Rolling se instala con `apt` desde el repositorio de ROS. Todo queda en `/opt/ros/rolling`, sin tocar el Python ni las librerías del sistema. El metapaquete `ros-dev-tools` añade las herramientas de desarrollo (`colcon`, `rosdep`, `vcstool`…).
-2. **Dependencias declaradas, no instaladas a mano.** Cada paquete declara en su `package.xml` lo que necesita mediante *claves rosdep* (por ejemplo `rclpy` o `python3-numpy`). [`rosdep`](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html) traduce cada clave al paquete concreto de tu sistema operativo (en Ubuntu, un paquete `apt`) y lo instala. Quien clone tu workspace ejecuta un único comando y obtiene exactamente lo mismo.
-3. **Un entorno por capas.** El *underlay* (`/opt/ros/rolling`) aporta ROS; tu *overlay* (`ros2_ws/install`) aporta tus paquetes y puede sobrescribir los del underlay. Cada capa se activa con `source …/setup.bash`. VS Code, abierto desde una terminal con esas capas activadas, hereda el mismo entorno ([recomendación oficial](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html)).
+1. **Paquetes binarios oficiales.** ROS 2 Lyrical se instala con `apt` desde el repositorio de ROS. Todo queda en `/opt/ros/lyrical`, sin tocar el Python ni las librerías del sistema. El metapaquete `ros-dev-tools` añade las herramientas de desarrollo (`colcon`, `rosdep`, `vcstool`…).
+2. **Dependencias declaradas, no instaladas a mano.** Cada paquete declara en su `package.xml` lo que necesita mediante *claves rosdep* (por ejemplo `rclpy` o `python3-numpy`). [`rosdep`](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html) traduce cada clave al paquete concreto de tu sistema operativo (en Ubuntu, un paquete `apt`) y lo instala. Quien clone tu workspace ejecuta un único comando y obtiene exactamente lo mismo.
+3. **Un entorno por capas.** El *underlay* (`/opt/ros/lyrical`) aporta ROS; tu *overlay* (`ros2_ws/install`) aporta tus paquetes y puede sobrescribir los del underlay. Cada capa se activa con `source …/setup.bash`. VS Code, abierto desde una terminal con esas capas activadas, hereda el mismo entorno ([recomendación oficial](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html)).
 
 ```mermaid
 graph TD
-    OS[Ubuntu 26.04 Resolute<br/>Python 3.14 del sistema] --> UNDER["Underlay: /opt/ros/rolling<br/>source /opt/ros/rolling/setup.bash"]
+    OS[Ubuntu 26.04 Resolute<br/>Python 3.14 del sistema] --> UNDER["Underlay: /opt/ros/lyrical<br/>source /opt/ros/lyrical/setup.bash"]
     UNDER --> OVER["Overlay: curso_ros2/ros2_ws/install<br/>source install/setup.bash"]
     OVER --> TERM[Terminal con el entorno activado]
     TERM --> CODE[VS Code abierto con «code .»<br/>hereda el entorno]
@@ -102,7 +102,7 @@ sequenceDiagram
     R->>X: Lee las etiquetas depend / build_depend / exec_depend / test_depend
     R->>R: Descarta las claves que son paquetes de src/ (--ignore-src)
     R->>DB: Resuelve cada clave para ubuntu:resolute
-    DB-->>R: rclpy → ros-rolling-rclpy, python3-numpy → python3-numpy...
+    DB-->>R: rclpy → ros-lyrical-rclpy, python3-numpy → python3-numpy...
     R->>A: sudo apt-get install -y (solo lo que falta)
     A-->>U: All required rosdeps installed successfully
 ```
@@ -129,13 +129,13 @@ flowchart TD
     classDef bad fill:#c62828,stroke:#b71c1c,color:#ffffff
 ```
 
-¿Por qué no `pip`, `conda` ni `pixi`? Porque instalan versiones de librerías que no son las que usaron los paquetes binarios de ROS al compilarse. El resultado típico son errores de importación o fallos difíciles de rastrear, y el workspace deja de ser reproducible con un solo comando. La documentación de Rolling incluye una vía alternativa con pixi para otros escenarios, pero **este curso no la usa**.
+¿Por qué no `pip`, `conda` ni `pixi`? Porque instalan versiones de librerías que no son las que usaron los paquetes binarios de ROS al compilarse. El resultado típico son errores de importación o fallos difíciles de rastrear, y el workspace deja de ser reproducible con un solo comando. La documentación de Lyrical incluye una vía alternativa con pixi para otros escenarios, pero **este curso no la usa**.
 
 ## 3. Ejemplo guiado
 
 ### 3.0 Instalación paso a paso
 
-Los comandos de esta sección salen de la [guía oficial de instalación en Ubuntu](https://docs.ros.org/en/rolling/Get-Started/Installation/Ubuntu-Install-Debs.html). Si ya tienes Rolling instalado, salta a [3.0.3](#303-inicializar-rosdep).
+Los comandos de esta sección salen de la [guía oficial de instalación en Ubuntu](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html). Si ya tienes Lyrical instalado, salta a [3.0.3](#303-inicializar-rosdep).
 
 #### 3.0.1 Preparar el sistema y los repositorios
 
@@ -158,27 +158,21 @@ curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-a
 sudo dpkg -i /tmp/ros2-apt-source.deb
 ```
 
-> ⚠️ **Aviso vigente en la documentación de Rolling (diciembre de 2026).** Los paquetes de Rolling para Ubuntu Resolute **todavía no están en el repositorio principal** de ROS. Mientras dure esa situación, `apt install ros-rolling-desktop` falla con `Unable to locate package`. La guía oficial indica cambiar, justo después del paso 3, al repositorio `ros-testing` (*pre-releases*):
->
-> ```bash
-> sudo apt update && sudo apt install ros2-testing-apt-source
-> ```
->
-> Este paquete sustituye a `ros2-apt-source`: solo puede estar activo uno de los dos repositorios. Compruébalo con `cat /etc/apt/sources.list.d/ros2.sources`: la línea `URIs:` debe apuntar a `http://packages.ros.org/ros2-testing/ubuntu`. Cuando la guía oficial retire el aviso, vuelve a `ros2-apt-source` (`sudo apt install ros2-apt-source`).
+Al terminar, `cat /etc/apt/sources.list.d/ros2.sources` debe mostrar `URIs: http://packages.ros.org/ros2/ubuntu`: es el **repositorio principal** de ROS, el que indica la guía de Lyrical. Existe además un repositorio de pruebas, `ros2-testing` (paquete `ros2-testing-apt-source`), con versiones que aún no se han publicado; no lo necesitas para el curso.
 
-#### 3.0.2 Instalar ROS 2 Rolling y las herramientas de desarrollo
+#### 3.0.2 Instalar ROS 2 Lyrical y las herramientas de desarrollo
 
 ```bash
 sudo apt update
 sudo apt upgrade                      # ROS se compila contra un Ubuntu actualizado
-sudo apt install ros-rolling-desktop  # ROS + RViz + demos + tutoriales
+sudo apt install ros-lyrical-desktop  # ROS + RViz + demos + tutoriales
 sudo apt install ros-dev-tools        # colcon, rosdep, vcstool, etc.
 ```
 
 Activa el entorno en cada terminal nueva (o añade la línea a tu `~/.bashrc`):
 
 ```bash
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 ```
 
 #### 3.0.3 Inicializar rosdep
@@ -192,16 +186,16 @@ rosdep update      # descarga la base de datos de claves. SIN sudo
 
 #### 3.0.4 Gazebo: no lo instales a mano
 
-Para Rolling, Gazebo llega como **vendor packages** del propio repositorio de ROS (`gz_sim_vendor`, `gz_transport_vendor`…), que contienen *pre-releases* de Gazebo Rotary. **No hace falta añadir el repositorio `packages.osrfoundation.org`**, y si fuerzas otra versión de Gazebo dejarás de poder usar los paquetes oficiales de ROS que dependen de él. En la fase 2, los paquetes del curso declaran `ros_gz_sim` y `ros_gz_bridge` en su `package.xml`, y `rosdep install` instala todo lo necesario. Para comprobar qué versión tienes:
+Para Lyrical, Gazebo **Jetty** llega como **vendor packages** del propio repositorio de ROS (`gz_sim_vendor`, `gz_transport_vendor`…). **No hace falta añadir el repositorio `packages.osrfoundation.org`**, y si fuerzas otra versión de Gazebo dejarás de poder usar los paquetes oficiales de ROS que dependen de él. En la fase 2, los paquetes del curso declaran `ros_gz_sim` y `ros_gz_bridge` en su `package.xml`, y `rosdep install` instala todo lo necesario. Para comprobar qué versión tienes:
 
 ```bash
-source /opt/ros/rolling/setup.bash
-gz sim --versions     # en el equipo de referencia: 11.0.0~pre3 (pre-release de Rotary)
+source /opt/ros/lyrical/setup.bash
+gz sim --versions     # en el equipo de referencia: 10.7.0 (Gazebo Jetty)
 ```
 
 #### 3.0.5 Primera prueba: `talker` y `listener`
 
-Abre dos terminales. En las dos, ejecuta `source /opt/ros/rolling/setup.bash`.
+Abre dos terminales. En las dos, ejecuta `source /opt/ros/lyrical/setup.bash`.
 
 ```bash
 # Terminal 1: publicador escrito en C++
@@ -247,7 +241,7 @@ Instala las dependencias, compila y prueba:
 
 ```bash
 cd curso_ros2/ros2_ws
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 python3 ../tools/merge_compile_commands.py build   # un único compile_commands.json para VS Code
@@ -283,7 +277,7 @@ Los 2 tests omitidos (`skipped`) son normales: el de copyright de Python (los ar
 
 ```bash
 cd curso_ros2
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 source ros2_ws/install/setup.bash   # cuando ya hayas compilado
 code .
 ```
@@ -309,7 +303,7 @@ Vista Extensiones con el filtro `@recommended:workspace`: las 9 extensiones de `
 
 **Ajustes** ([`.vscode/settings.json`](../../.vscode/settings.json)):
 
-- `python.analysis.extraPaths`: rutas de `rclpy` (`/opt/ros/rolling/lib/python3.14/site-packages`) y de las interfaces del curso, para que Pylance las encuentre.
+- `python.analysis.extraPaths`: rutas de `rclpy` (`/opt/ros/lyrical/lib/python3.14/site-packages`) y de las interfaces del curso, para que Pylance las encuentre.
 - `C_Cpp.default.compileCommands`: apunta a `ros2_ws/build/compile_commands.json`. colcon genera un archivo por paquete; la tarea de compilación los fusiona con [`tools/merge_compile_commands.py`](../../tools/merge_compile_commands.py).
 - Se excluyen `build/`, `install/` y `log/` de las búsquedas, y se asocian `.xacro`, `.urdf` y `.sdf` a XML.
 
@@ -364,7 +358,7 @@ class HelloNode(Node):
 
     def timer_callback(self) -> None:
         self.count_ += 1
-        self.get_logger().info(f'¡Hola, ROS 2 Rolling! Saludo número {self.count_}')
+        self.get_logger().info(f'¡Hola, ROS 2 Lyrical! Saludo número {self.count_}')
 
 
 def main(args: list[str] | None = None) -> None:
@@ -379,7 +373,7 @@ def main(args: list[str] | None = None) -> None:
         pass
 ```
 
-- **`rclpy.init`** prepara el contexto de ROS 2 (procesa `--ros-args`, arranca el middleware). Usarlo como `with` garantiza que `rclpy.shutdown()` se llama al salir, incluso tras una excepción. Es el patrón de los ejemplos oficiales de Rolling.
+- **`rclpy.init`** prepara el contexto de ROS 2 (procesa `--ros-args`, arranca el middleware). Usarlo como `with` garantiza que `rclpy.shutdown()` se llama al salir, incluso tras una excepción. Es el patrón de los ejemplos oficiales de Lyrical.
 - **`rclpy.spin`** bloquea y ejecuta los callbacks pendientes. Sin `spin`, el timer nunca dispara.
 - **`destroy_node`** libera los recursos del nodo de forma explícita antes de apagar el contexto.
 
@@ -393,7 +387,7 @@ entry_points={
 },
 ```
 
-En [`package.xml`](../../ros2_ws/src/m0_0_hello_py/package.xml), `<depend>rclpy</depend>` es la clave que rosdep resuelve a `ros-rolling-rclpy`, y `<build_type>ament_python</build_type>` indica a colcon cómo compilar el paquete.
+En [`package.xml`](../../ros2_ws/src/m0_0_hello_py/package.xml), `<depend>rclpy</depend>` es la clave que rosdep resuelve a `ros-lyrical-rclpy`, y `<build_type>ament_python</build_type>` indica a colcon cómo compilar el paquete.
 
 Compilar y ejecutar:
 
@@ -408,9 +402,9 @@ Salida esperada:
 
 ```text
 [INFO] [1797708640.592513474] [hello_node]: hello_node arrancado: saludaré una vez por segundo.
-[INFO] [1797708641.590784189] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 1
-[INFO] [1797708642.589887793] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 2
-[INFO] [1797708643.591077308] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 3
+[INFO] [1797708641.590784189] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 1
+[INFO] [1797708642.589887793] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 2
+[INFO] [1797708643.591077308] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 3
 ```
 
 ### 3.2 C++: `m0_0_hello_cpp`
@@ -442,7 +436,7 @@ private:
   void timer_callback()
   {
     ++count_;
-    RCLCPP_INFO(this->get_logger(), "¡Hola, ROS 2 Rolling! Saludo número %zu", count_);
+    RCLCPP_INFO(this->get_logger(), "¡Hola, ROS 2 Lyrical! Saludo número %zu", count_);
   }
 
   rclcpp::TimerBase::SharedPtr timer_;   // miembro: si fuera local, el timer moriría
@@ -473,7 +467,7 @@ target_link_libraries(hello_node ${rclcpp_TARGETS})       # forma moderna de enl
 install(TARGETS hello_node DESTINATION lib/${PROJECT_NAME}) # donde lo busca ros2 run
 ```
 
-> **Nota de API (Rolling).** Muchos tutoriales antiguos usan `ament_target_dependencies(...)`. En Rolling, el paquete `ament_cmake_target_dependencies` está **marcado como obsoleto** (muestra un aviso al usarlo), así que el curso enlaza con `target_link_libraries(<target> ${<paquete>_TARGETS})`.
+> **Nota de API (Lyrical).** Muchos tutoriales antiguos usan `ament_target_dependencies(...)`. En Lyrical, el paquete `ament_cmake_target_dependencies` está **marcado como obsoleto** (muestra un aviso al usarlo), así que el curso enlaza con `target_link_libraries(<target> ${<paquete>_TARGETS})`.
 
 Compilar y ejecutar:
 
@@ -488,9 +482,9 @@ Salida esperada:
 
 ```text
 [INFO] [1797708643.974673141] [hello_node]: hello_node arrancado: saludaré una vez por segundo.
-[INFO] [1797708644.974892027] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 1
-[INFO] [1797708645.974914855] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 2
-[INFO] [1797708646.974927099] [hello_node]: ¡Hola, ROS 2 Rolling! Saludo número 3
+[INFO] [1797708644.974892027] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 1
+[INFO] [1797708645.974914855] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 2
+[INFO] [1797708646.974927099] [hello_node]: ¡Hola, ROS 2 Lyrical! Saludo número 3
 ```
 
 ### 3.3 Comparativa Python vs C++
@@ -520,10 +514,10 @@ Fíjate en estas secciones (salida real del equipo de referencia; tu domain ID y
 
 ```text
    ROS 2 INFORMATION
-distribution name      : rolling
+distribution name      : lyrical
 distribution type      : ros2
-distribution status    : rolling
-release platforms      : {'debian': ['trixie'], 'fedora': ['44', '45'], 'rhel': ['10'], 'ubuntu': ['resolute']}
+distribution status    : active
+release platforms      : {'debian': ['trixie'], 'fedora': ['43', '45'], 'rhel': ['10'], 'ubuntu': ['resolute']}
 
    RMW MIDDLEWARE
 middleware name    : rmw_cyclonedds_cpp
@@ -565,7 +559,7 @@ Ejecución detenida en la línea 76, la primera vez que salta el timer. En *Vari
 
 Ejecución detenida en `++count_;` (línea 75). `count_` se ha añadido al panel *Watch*: selecciónalo en el código y elige *Add to Watch* en el menú del botón derecho. *Call Stack* muestra todos los hilos del proceso: el que está en *PAUSED ON BREAKPOINT* es el del executor; los demás son de DDS y de LTTng (`-ust`). La *Debug Console* confirma el breakpoint y lista las bibliotecas de ROS cuyos símbolos ha cargado gdb.
 
-Alternativa sin VS Code, recomendada por la [guía oficial de backtraces](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html):
+Alternativa sin VS Code, recomendada por la [guía oficial de backtraces](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html):
 
 ```bash
 ros2 run --prefix 'gdb -ex run --args' m0_0_hello_cpp hello_node
@@ -575,8 +569,8 @@ ros2 run --prefix 'gdb -ex run --args' m0_0_hello_cpp hello_node
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `ros2: command not found` | No se ha activado el entorno en esta terminal | `source /opt/ros/rolling/setup.bash` (o añádelo a `~/.bashrc`) |
-| `E: Unable to locate package ros-rolling-desktop` | Los paquetes de Rolling para Resolute aún no están en el repositorio principal | Instala `ros2-testing-apt-source` como indica el [aviso de 3.0.1](#301-preparar-el-sistema-y-los-repositorios) |
+| `ros2: command not found` | No se ha activado el entorno en esta terminal | `source /opt/ros/lyrical/setup.bash` (o añádelo a `~/.bashrc`) |
+| `E: Unable to locate package ros-lyrical-desktop` | El repositorio de ROS no está configurado, o falta `sudo apt update` tras instalar `ros2-apt-source` | Repite el [paso 3 de 3.0.1](#301-preparar-el-sistema-y-los-repositorios) y ejecuta `sudo apt update` |
 | `ERROR: your rosdep installation has not been initialized yet` | Falta `rosdep init` | `sudo rosdep init && rosdep update` |
 | `rosdep update` muestra avisos de permisos | Se ejecutó alguna vez con `sudo` | Nunca uses `sudo rosdep update`. Borra la caché de root con `sudo rm -rf /root/.ros/rosdep` y repite sin sudo |
 | `Cannot locate rosdep definition for [xxx]` | Clave mal escrita, inexistente o caché desactualizada | `rosdep update`, comprueba la clave con `rosdep resolve xxx` y búscala en [index.ros.org](https://index.ros.org/) |
@@ -607,7 +601,7 @@ Busca las secciones `ROS 2 INFORMATION`, `RMW MIDDLEWARE` y `ROS ENVIRONMENT`. C
 
 <details><summary>Pista</summary>
 
-Una variable de entorno se puede fijar solo para un comando: `ROS_DOMAIN_ID=5 ros2 run ...`. Consulta [About Domain ID](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Domain-ID.html).
+Una variable de entorno se puede fijar solo para un comando: `ROS_DOMAIN_ID=5 ros2 run ...`. Consulta [About Domain ID](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Domain-ID.html).
 
 </details>
 
@@ -645,25 +639,25 @@ Mira cómo usa la tarea `colcon: build paquete` la sección `inputs`. Existe el 
 
 ## 7. Resumen
 
-- ROS 2 Rolling se instala con apt en **Ubuntu 26.04 Resolute**; por ahora, desde el repositorio `ros-testing`, como indica la guía oficial.
+- ROS 2 Lyrical, una distribución LTS, se instala con apt en **Ubuntu 26.04 Resolute** desde el repositorio principal de ROS, como indica la guía oficial.
 - `ros-dev-tools` aporta `colcon` y `rosdep`. `sudo rosdep init` se ejecuta una vez y `rosdep update` siempre sin `sudo`.
 - Las dependencias se **declaran** en `package.xml` y se instalan con `rosdep install --from-paths src --ignore-src -r -y`. Orden: rosdep → apt → código fuente. Nunca pip, conda ni pixi.
-- Gazebo para Rolling (Rotary, *pre-release*) llega como *vendor packages* de ROS: no se añaden repositorios externos.
-- Underlay (`/opt/ros/rolling`) + overlay (`ros2_ws/install`) se activan con `source`, y VS Code se abre desde esa terminal.
+- Gazebo para Lyrical (Jetty) llega como *vendor packages* de ROS: no se añaden repositorios externos.
+- Underlay (`/opt/ros/lyrical`) + overlay (`ros2_ws/install`) se activan con `source`, y VS Code se abre desde esa terminal.
 - `--symlink-install` evita recompilar Python, y `CMAKE_EXPORT_COMPILE_COMMANDS` hace que IntelliSense funcione en C++.
 - Python se depura con debugpy y C++ con gdb, compilando en Debug.
 
 ## 8. Para saber más
 
-- [Instalación de ROS 2 Rolling en Ubuntu (deb)](https://docs.ros.org/en/rolling/Get-Started/Installation/Ubuntu-Install-Debs.html)
-- [Solución de problemas de instalación](https://docs.ros.org/en/rolling/Get-Started/Installation/Installation-Troubleshooting.html)
-- [Configurar el entorno de ROS 2](https://docs.ros.org/en/rolling/Get-Started/Configuring-ROS2-Environment.html)
-- [Gestionar dependencias con rosdep](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
-- [Usar colcon para compilar paquetes](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
-- [IDEs y depuración con VS Code](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html)
-- [Obtener backtraces con gdb](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html)
-- [Primeros pasos con ros2doctor](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Getting-Started-With-Ros2doctor.html)
-- [Implementaciones de RMW](https://docs.ros.org/en/rolling/Get-Started/Installation/RMW-Implementations.html)
+- [Instalación de ROS 2 Lyrical en Ubuntu (deb)](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html)
+- [Solución de problemas de instalación](https://docs.ros.org/en/lyrical/Get-Started/Installation/Installation-Troubleshooting.html)
+- [Configurar el entorno de ROS 2](https://docs.ros.org/en/lyrical/Get-Started/Configuring-ROS2-Environment.html)
+- [Gestionar dependencias con rosdep](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Rosdep.html)
+- [Usar colcon para compilar paquetes](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Colcon-Tutorial.html)
+- [IDEs y depuración con VS Code](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html)
+- [Obtener backtraces con gdb](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Getting-Backtraces-in-ROS-2.html)
+- [Primeros pasos con ros2doctor](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Getting-Started-With-Ros2doctor.html)
+- [Implementaciones de RMW](https://docs.ros.org/en/lyrical/Get-Started/Installation/RMW-Implementations.html)
 - [Combinaciones ROS–Gazebo (gazebosim.org)](https://gazebosim.org/docs/latest/ros_installation/)
 - [REP 2000: plataformas objetivo de cada distribución](https://reps.openrobotics.org/rep-2000/)
 - [Extensión Robot Developer Extensions for ROS 2](https://marketplace.visualstudio.com/items?itemName=Ranch-Hand-Robotics.rde-ros-2)

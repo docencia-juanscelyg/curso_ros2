@@ -16,7 +16,7 @@ El nodo C++ (``m3_5_benchmark_cpp``) implementa exactamente las mismas cuentas.
 Documentación oficial
 ---------------------
 - Tests en Python con pytest:
-  https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Python.html
+  https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Python.html
 """
 
 import math

@@ -15,7 +15,7 @@ Uso::
     ros2 launch m3_7_perception_cpp perception_sim.launch.py gui:=false rviz:=true
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html
 """
 
 from launch import LaunchDescription

@@ -16,7 +16,7 @@ find_package(geometry_msgs REQUIRED)
 
 # --- Ejecutable -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): ament_target_dependencies
-# está obsoleto en Rolling.
+# está obsoleto en Lyrical.
 add_executable(wanderer src/wanderer.cpp)
 target_compile_features(wanderer PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(wanderer

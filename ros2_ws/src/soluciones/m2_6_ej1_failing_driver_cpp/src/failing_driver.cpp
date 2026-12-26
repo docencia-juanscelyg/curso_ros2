@@ -23,7 +23,7 @@
 //   ros2 run m2_6_ej1_failing_driver_cpp failing_driver --ros-args -p crash_on_activate:=true
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 //   https://design.ros2.org/articles/node_lifecycle.html
 
 #include <chrono>

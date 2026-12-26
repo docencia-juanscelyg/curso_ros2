@@ -108,7 +108,7 @@ def revisar_paginas() -> int:
 
 
 def paquetes_del_curso() -> list[pathlib.Path]:
-    return sorted(p.parent for p in SRC.rglob('package.xml') if 'externos' not in p.parts)
+    return sorted(p.parent for p in SRC.rglob('package.xml'))
 
 
 def revisar_paridad(paquetes: list[pathlib.Path]) -> None:
@@ -139,7 +139,7 @@ def revisar_cabeceras(paquetes: list[pathlib.Path]) -> int:
 
 def revisar_gestores() -> None:
     patron = re.compile(r'\b(pip3? install|pixi (install|run|add)|conda (install|create|activate))\b')
-    revisar = [p for p in SRC.rglob('*') if p.is_file() and 'externos' not in p.parts
+    revisar = [p for p in SRC.rglob('*') if p.is_file()
                and p.suffix in ('.py', '.txt', '.xml', '.sh', '.yml', '.yaml', '.toml', '')]
     revisar += list(DOCS.rglob('*.md')) + [ROOT / 'README.md']
     for archivo in revisar:
@@ -158,8 +158,7 @@ def revisar_gestores() -> None:
             if patron.search(linea) and not re.search(r'\b(no|sin|prohibid|nunca)\b', linea, re.I):
                 problema(f'{archivo.relative_to(ROOT)}: {linea.strip()[:90]}')
     for archivo in SRC.rglob('pixi.toml'):
-        if 'externos' not in archivo.parts:
-            problema(f'{archivo.relative_to(ROOT)}: archivo de pixi en un paquete del curso')
+        problema(f'{archivo.relative_to(ROOT)}: archivo de pixi en un paquete del curso')
 
 
 def main() -> None:

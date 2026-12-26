@@ -2,7 +2,7 @@
 
 [⬅ Volver al módulo 3.10](../3_10_rendimiento_reproducibilidad.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)
 
-Todas las medidas se tomaron en el equipo de referencia del curso (Intel i9-14900HX, Ubuntu 26.04, Rolling, Cyclone DDS) con otras simulaciones en marcha (carga media ≈ 4,5). Tus números serán distintos; lo que debe repetirse son las **tendencias**.
+Todas las medidas se tomaron en el equipo de referencia del curso (Intel i9-14900HX, Ubuntu 26.04, Cyclone DDS), con ROS 2 Rolling antes de migrar el curso a Lyrical, salvo la imagen de Docker del ejercicio 2, que se ha vuelto a construir y medir con Lyrical con otras simulaciones en marcha (carga media ≈ 4,5). Tus números serán distintos; lo que debe repetirse son las **tendencias**.
 
 ## Contenido
 
@@ -63,7 +63,7 @@ Las pérdidas (línea `RESULTADO ... perdidos=`) fueron 10, 48 y 27 respectivame
 
 | Archivo | Qué contiene |
 |---|---|
-| [Dockerfile](../../../ros2_ws/src/soluciones/m3_10_ej2_docker_ci/Dockerfile) | Imagen `ros:rolling` fijada por digest, rosdep, compilación en Release y experimento por defecto |
+| [Dockerfile](../../../ros2_ws/src/soluciones/m3_10_ej2_docker_ci/Dockerfile) | Imagen `ros:lyrical` fijada por digest, rosdep, compilación en Release y experimento por defecto |
 | [ci.yml](../../../ros2_ws/src/soluciones/m3_10_ej2_docker_ci/ci.yml) | Workflow de GitHub Actions: compila, prueba y guarda un CSV como artefacto |
 | [README.md](../../../ros2_ws/src/soluciones/m3_10_ej2_docker_ci/README.md) | Cómo construir, ejecutar y activar el CI |
 
@@ -73,7 +73,7 @@ La carpeta lleva un `COLCON_IGNORE` porque no es un paquete: colcon no debe inte
 
 Puntos clave:
 
-- `ARG BASE_IMAGE=ros@sha256:302c83...` y `FROM ${BASE_IMAGE}`. Con la etiqueta `ros:rolling` a secas, la imagen cambia cada vez que se republica Rolling y el experimento deja de ser repetible. El digest se obtiene con `docker image inspect ros:rolling --format '{{index .RepoDigests 0}}'`.
+- `ARG BASE_IMAGE=ros@sha256:2c189b...` y `FROM ${BASE_IMAGE}`. Con la etiqueta `ros:lyrical` a secas, la imagen cambia cada vez que se republica Lyrical y el experimento deja de ser repetible. El digest se obtiene con `docker image inspect ros:lyrical --format '{{index .RepoDigests 0}}'`.
 - Se copia **solo** la carpeta del paquete, no todo `src/`: la imagen contiene exactamente lo que el experimento necesita y otros cambios del workspace no invalidan la caché de Docker.
 - `apt-get update`, `rosdep update`, `rosdep install` y la limpieza de `/var/lib/apt/lists` van en **una sola capa** `RUN`: si se separan, la lista de paquetes de una capa antigua puede quedar desfasada y la imagen crece con archivos que luego se borran.
 - Compilación con `-DCMAKE_BUILD_TYPE=Release`. Un binario de depuración da latencias peores y no comparables.
@@ -89,17 +89,17 @@ docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
 
 Resultados reales:
 
-- Construcción: **42,3 s** con la imagen base ya descargada; imagen final de unos 344 MB. Docker 29.1.3 usa aquí el constructor clásico porque BuildKit (`buildx`) no está instalado; avisa de ello pero funciona igual.
+- Construcción: **60,2 s** con la imagen base ya descargada; imagen final de unos 1,5 GB, casi todo de la imagen base `ros:lyrical` (las capas del experimento añaden unos 10 MB). Docker 29.1.3 usa aquí el constructor clásico porque BuildKit (`buildx`) no está instalado; avisa de ello pero funciona igual.
 - Dentro del contenedor (`--network none`, ping y pong en el mismo contenedor, 1 KB):
-  `RESULTADO RTT n=1000 media=0.315 p50=0.299 p95=0.512 p99=0.598 max=0.748 ms perdidos=0`
-- Fuera, en el sistema, la misma prueba dio p50 = 0,317 ms. **Dentro y fuera coinciden**: el contenedor no añade latencia porque los dos procesos comparten el núcleo; con `--network none` DDS usa solo la interfaz de loopback, lo que además aísla el experimento del resto de la red (y de otros nodos del mismo `ROS_DOMAIN_ID`).
+  `RESULTADO RTT n=1000 media=0.375 p50=0.369 p95=0.572 p99=0.644 max=0.822 ms perdidos=0`
+- Fuera, en el sistema (con el mismo middleware por defecto, Fast DDS), la misma prueba dio p50 = 0,357 ms. **Dentro y fuera coinciden**: el contenedor no añade latencia porque los dos procesos comparten el núcleo; con `--network none` DDS usa solo la interfaz de loopback, lo que además aísla el experimento del resto de la red (y de otros nodos del mismo `ROS_DOMAIN_ID`).
 
 > ERROR TÍPICO: ejecutar el contenedor sin `--user`. El CSV de `~/results` queda a nombre de `root` y no puedes borrarlo sin sudo. Con `--user "$(id -u):$(id -g)" -e HOME=/tmp` el archivo es tuyo (`HOME=/tmp` hace falta porque ese usuario no existe dentro de la imagen y ROS necesita escribir sus logs en algún sitio).
 
 ### Workflow de CI
 
-- Se ejecuta en `ubuntu-latest` pero dentro de un contenedor `ubuntu:resolute` (Ubuntu 26.04), la plataforma de Rolling.
-- `ros-tooling/setup-ros@0.7.22` instala Rolling; `ros-tooling/action-ros-ci@0.4.8` clona el repositorio, ejecuta rosdep, compila y lanza `colcon test` sobre `m3_10_performance_cpp` y `m3_10_performance_py`.
+- Se ejecuta en `ubuntu-latest` pero dentro de un contenedor `ubuntu:resolute` (Ubuntu 26.04), la plataforma de Lyrical.
+- `ros-tooling/setup-ros@0.7.22` instala Lyrical; `ros-tooling/action-ros-ci@0.4.8` clona el repositorio, ejecuta rosdep, compila y lanza `colcon test` sobre `m3_10_performance_cpp` y `m3_10_performance_py`.
 - Un último paso hace `source` del workspace que deja `action-ros-ci` (salida `ros-workspace-directory-name`), lanza un experimento corto y sube el CSV con `actions/upload-artifact@v7`.
 - Las acciones van fijadas por versión: con `@master` un cambio ajeno podría romper tu CI sin que tú hayas tocado nada.
 
@@ -163,7 +163,7 @@ Salida real (final de `ros2 bag info`):
 ```text
 Bag size:          1.5 MiB
 Storage id:        mcap
-ROS Distro:        rolling
+ROS Distro:        lyrical
 Duration:          33.621675899s
 Messages:          35360
 Topic information: Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 28619 | Serialization Format: cdr
@@ -314,7 +314,7 @@ Otras vías que puedes medir con el mismo método: Fast DDS o Zenoh como RMW (`R
 ## Para saber más
 
 - [Referencias del módulo «3.10 Rendimiento y reproducibilidad»](../3_10_rendimiento_reproducibilidad.md#8-para-saber-más)
-- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/rolling/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html)
+- [Tracing: trazar y analizar una aplicación con ros2_tracing](https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html)
 - [ros2_tracing (código y documentación)](https://github.com/ros2/ros2_tracing)
 
 [⬅ Volver al módulo 3.10](../3_10_rendimiento_reproducibilidad.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

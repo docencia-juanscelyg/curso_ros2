@@ -18,7 +18,7 @@
 //   ros2 launch m2_8_testing_cpp safety_sim.launch.py   # con el robot simulado
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Testing.html
+//   https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Testing.html
 
 #include <cmath>
 #include <limits>

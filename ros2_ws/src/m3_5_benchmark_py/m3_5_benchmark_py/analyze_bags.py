@@ -31,7 +31,7 @@ Cómo ejecutarlo
 Documentación oficial
 ---------------------
 - rosbag2 (grabar, reproducir y leer bags):
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html
 - Matplotlib:
   https://matplotlib.org/stable/
 """  # noqa: E501
@@ -63,14 +63,14 @@ METRICS = [
 def read_trials(bag: str) -> list[NavTrial]:
     """Devuelve los NavTrial grabados en un bag (lista vacía si no hay)."""
     reader = rosbag2_py.SequentialReader()
-    # storage_id vacío: rosbag2 detecta el formato (MCAP por defecto en Rolling).
+    # storage_id vacío: rosbag2 detecta el formato (MCAP por defecto en Lyrical).
     reader.open(rosbag2_py.StorageOptions(uri=bag, storage_id=''),
                 rosbag2_py.ConverterOptions('', ''))
     # El filtro evita deserializar /cmd_vel, /odom, /tf... que no necesitamos.
     reader.set_filter(rosbag2_py.StorageFilter(topics=[TOPIC]))
     trials = []
     while reader.has_next():
-        # read_next_ext() sustituye a read_next(), obsoleto en Rolling.
+        # read_next_ext() sustituye a read_next(), obsoleto en Lyrical.
         _topic, data, _recv_ns, _send_ns = reader.read_next_ext()
         trials.append(deserialize_message(data, NavTrial))
     return trials

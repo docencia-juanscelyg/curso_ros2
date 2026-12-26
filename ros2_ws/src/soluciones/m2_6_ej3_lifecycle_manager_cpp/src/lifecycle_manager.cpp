@@ -19,7 +19,7 @@
 //   ros2 launch m2_6_ej3_lifecycle_manager_cpp two_lidars.launch.py
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html
 //   https://design.ros2.org/articles/node_lifecycle.html
 
 #include <chrono>

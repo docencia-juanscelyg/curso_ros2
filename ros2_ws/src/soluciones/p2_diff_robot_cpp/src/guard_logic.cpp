@@ -1,7 +1,7 @@
 // guard_logic.cpp: implementación de la lógica pura del guardián (ver guard_logic.hpp).
 //
 // Documentación oficial:
-//   Tests con gtest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   Tests con gtest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #include "p2_diff_robot_cpp/guard_logic.hpp"
 

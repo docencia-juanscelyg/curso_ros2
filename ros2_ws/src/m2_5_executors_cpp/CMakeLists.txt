@@ -14,7 +14,7 @@ find_package(std_msgs REQUIRED)
 
 # --- Ejecutables -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): es la forma moderna;
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(blocking_demo src/blocking_demo.cpp)
 target_compile_features(blocking_demo PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(blocking_demo ${rclcpp_TARGETS} ${std_msgs_TARGETS})

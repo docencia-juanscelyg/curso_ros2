@@ -27,8 +27,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Parámetros: https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html
-- Logging: https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Logging/About-Logging.html
+- Parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html
+- Logging: https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Logging/About-Logging.html
 """
 
 from rcl_interfaces.msg import FloatingPointRange

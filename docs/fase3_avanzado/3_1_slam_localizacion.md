@@ -58,7 +58,7 @@ flowchart LR
 | Situación | Problema | Herramienta | Produce |
 |---|---|---|---|
 | Entorno nuevo, sin mapa | Construir el mapa **y** localizarse a la vez (*Simultaneous Localization And Mapping*) | [`slam_toolbox`](https://github.com/SteveMacenski/slam_toolbox) | `/map` y la TF `map → odom` |
-| Entorno con mapa guardado | Localizarse dentro de un mapa conocido | `map_server` + [AMCL](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/) (Nav2) | `/map`, `/amcl_pose` y la TF `map → odom` |
+| Entorno con mapa guardado | Localizarse dentro de un mapa conocido | `map_server` + [AMCL](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_amcl/) (Nav2) | `/map`, `/amcl_pose` y la TF `map → odom` |
 
 En la práctica se hace **una vez** SLAM para obtener el mapa y, a partir de ahí, se usa AMCL todos los días: es más ligero, no modifica el mapa y no se confunde si alguien mueve una silla. Las dos herramientas publican lo mismo hacia el resto del sistema, así que Nav2 funciona igual con cualquiera de ellas.
 
@@ -89,7 +89,7 @@ flowchart LR
     classDef param fill:#546e7a,stroke:#37474f,color:#ffffff
 ```
 
-> **Nota de Rolling:** en Ubuntu 26.04 no hay paquetes binarios de Nav2 ni de `slam_toolbox` para Rolling. El curso los compila desde el código fuente: se descargan en `ros2_ws/src/externos` con `vcs import --shallow src/externos < fase3.repos` (archivo [fase3.repos](../../ros2_ws/fase3.repos); Nav2 en la rama `main` y slam_toolbox en la rama `ros2`) y sus dependencias se instalan, como siempre, con `rosdep install --from-paths src --ignore-src -r -y`.
+> **Instalación:** Nav2 y `slam_toolbox` tienen paquetes binarios para Lyrical. Los paquetes del curso los declaran en su `package.xml`, así que `rosdep install --from-paths src --ignore-src -r -y` los instala con apt (ver el [README de la fase](README.md#instalar-nav2-slam_toolbox-easynav-y-el-resto-de-la-fase)).
 
 ### 2.2 SLAM con grafos de poses: slam_toolbox
 
@@ -577,15 +577,15 @@ El servicio es `std_srvs/srv/Empty`. Para mover el robot de forma repetible, usa
 
 ## 8. Para saber más
 
-- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/)
+- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/)
 - [slam_toolbox (código, parámetros y servicios)](https://github.com/SteveMacenski/slam_toolbox)
 - [slam_toolbox en el índice de paquetes](https://index.ros.org/p/slam_toolbox/)
-- [Configuración de AMCL](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/)
-- [Configuración de map_server](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/) y de [map_saver](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_saver/)
-- [Configuración del lifecycle manager de Nav2](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/)
+- [Configuración de AMCL](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_amcl/)
+- [Configuración de map_server](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_server/) y de [map_saver](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/map_server/configuring_map_saver/)
+- [Configuración del lifecycle manager de Nav2](https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/core_servers/configuring_lifecycle_manager/)
 - [REP 105: frames de coordenadas para robots móviles](https://reps.openrobotics.org/rep-0105/)
-- [Introducción a tf2](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Introduction-To-Tf2/Introduction-To-Tf2.html)
-- [Configuración de calidad de servicio (QoS)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
-- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Introducción a tf2](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Introduction-To-Tf2/Introduction-To-Tf2.html)
+- [Configuración de calidad de servicio (QoS)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
 
 [⬅ Anterior](README.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_2_nav2.md)

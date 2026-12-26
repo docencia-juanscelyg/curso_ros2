@@ -19,7 +19,7 @@ Cómo compilarlo y ejecutarlo
     ros2 run m2_7_components_py image_processor
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html
 """
 
 import numpy as np

@@ -348,7 +348,7 @@ Ideas para ampliarlo: publicar el estado en `/diagnostics` (`diagnostic_msgs/msg
 ## Para saber más
 
 - [Referencias del módulo «2.4 Calidad de servicio (QoS) y DDS»](../2_4_qos_dds.md#8-para-saber-más)
-- [Calidad de servicio (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
-- [QoS en redes con pérdidas (tutorial)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Working-with-topics/Quality-of-Service.html)
+- [Calidad de servicio (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [QoS en redes con pérdidas (tutorial)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Working-with-topics/Quality-of-Service.html)
 
 [⬅ Volver al módulo 2.4](../2_4_qos_dds.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

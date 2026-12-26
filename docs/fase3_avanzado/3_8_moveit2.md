@@ -58,7 +58,7 @@ flowchart LR
 
 ## 2. La solución
 
-[MoveIt 2](https://moveit.picknik.ai/main/doc/concepts/concepts.html) es el marco de manipulación de ROS 2. Tú das el **objetivo** (unos ángulos, una pose de la herramienta o un estado con nombre) y MoveIt se encarga de la IK, de las colisiones, de generar una trayectoria válida y de ejecutarla con [ros2_control](https://control.ros.org/rolling/) (módulo 3.6).
+[MoveIt 2](https://moveit.picknik.ai/main/doc/concepts/concepts.html) es el marco de manipulación de ROS 2. Tú das el **objetivo** (unos ángulos, una pose de la herramienta o un estado con nombre) y MoveIt se encarga de la IK, de las colisiones, de generar una trayectoria válida y de ejecutarla con [ros2_control](https://control.ros.org/lyrical/) (módulo 3.6).
 
 **Cuándo usarlo:** brazos y manipuladores móviles con varias articulaciones, cuando hay obstáculos o la pose de la herramienta importa. **Cuándo no:** un robot móvil que navega (para eso está Nav2 o EasyNav, módulos 3.2–3.4), un mecanismo de 1–2 juntas que se controla directamente, o un bucle de control reactivo a alta frecuencia (para eso existe [MoveIt Servo](https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html), que no planifica: sigue consignas de velocidad).
 
@@ -167,9 +167,9 @@ flowchart TB
 
 ### 3.0 El brazo de ejemplo y la instalación
 
-> **Nota de Rolling: por qué el PRBT y no el Panda.** Los tutoriales de MoveIt usan el brazo Panda (`moveit_resources_panda_moveit_config`), pero ese paquete **no está publicado en apt para Rolling en Ubuntu 26.04**. Compilarlo desde su código (repositorio `moveit_resources`, rama `ros2`) tampoco sirve: su `package.xml` declara `moveit_fake_controller_manager`, que ya no existe en MoveIt 2 y para el que rosdep no tiene regla, así que `rosdep install` falla. Usamos el brazo industrial **Pilz PRBT**, del mismo repositorio, que sí está en apt: `moveit_resources_prbt_support` (URDF), `moveit_resources_prbt_moveit_config` (SRDF y configuración) y `moveit_resources_prbt_ikfast_manipulator_plugin` (IK).
+> **Por qué el PRBT y no el Panda.** Los tutoriales de MoveIt usan el brazo Panda. El curso usa el brazo industrial **Pilz PRBT**, que trae configurado el planificador industrial de Pilz además de OMPL y se instala con apt: `moveit_resources_prbt_support` (URDF), `moveit_resources_prbt_moveit_config` (SRDF y configuración) y `moveit_resources_prbt_ikfast_manipulator_plugin` (IK). Todo el módulo (configuración, salidas y capturas) está hecho con él. La configuración del Panda también está en apt para Lyrical (`ros-lyrical-moveit-resources-panda-moveit-config`); si la prefieres, tendrás que cambiar el nombre del grupo, los enlaces y las posiciones de los objetivos (no se ha probado en el curso).
 
-Todas las dependencias están en los `package.xml` de los dos paquetes, así que basta con rosdep. Si ya tienes MoveIt, lo nuevo será `moveit_py` y los paquetes del PRBT (`ros-rolling-moveit-py`, `ros-rolling-moveit-resources-prbt-*`):
+Todas las dependencias están en los `package.xml` de los dos paquetes, así que basta con rosdep. Si ya tienes MoveIt, lo nuevo será `moveit_py` y los paquetes del PRBT (`ros-lyrical-moveit-py`, `ros-lyrical-moveit-resources-prbt-*`):
 
 ```bash
 cd ~/ws/ros_ws/src/curso_ros2/ros2_ws
@@ -178,7 +178,7 @@ colcon build --symlink-install --packages-select m3_8_moveit_py m3_8_moveit_cpp
 source install/setup.bash
 ```
 
-Versión usada: MoveIt **2.15.3** (Rolling, diciembre de 2026).
+Versión usada: MoveIt **2.15.2** (Lyrical, diciembre de 2026).
 
 Los dos ejemplos hacen exactamente lo mismo, en cuatro pasos:
 
@@ -307,9 +307,9 @@ ros2 launch m3_8_moveit_py demo.launch.py          # rviz:=true para verlo
 [ERROR] [moveit_demo-5]: process has died [pid 555704, exit code -11, ...]
 ```
 
-Los pasos 1–3 dan siempre lo mismo: sin obstáculos, el camino simplificado es la recta en el espacio articular. El paso 4 cambia en cada ejecución porque OMPL es aleatorio; en las pruebas, la longitud con caja estuvo entre 3,06 y 4,66 rad, siempre bastante más que los 2,00 rad sin caja.
+Los pasos 1–3 dan siempre lo mismo: sin obstáculos, el camino simplificado es la recta en el espacio articular. El paso 4 cambia en cada ejecución porque OMPL es aleatorio; en las pruebas, la longitud con caja estuvo entre 3,06 y 4,86 rad, siempre bastante más que los 2,00 rad sin caja.
 
-> **Nota de Rolling: fallo al cerrar.** La última línea no es un error de la demo. Con MoveIt 2.15.3 en Rolling, al destruirse `MoveItCpp` el proceso termina con un fallo de segmentación (código −11). `gdb` lo sitúa en el destructor del gestor de ejecución de trayectorias (`TrajectoryExecutionManager::~TrajectoryExecutionManager` → `rclcpp::CallbackGroup::~CallbackGroup`). Ocurre **después** de «Demo terminada», también sin llamar a `robot.shutdown()`, y le pasa igual a `move_group` en la versión C++. No afecta a los resultados; si en tu instalación ya no aparece, se ha corregido en MoveIt.
+> **Nota de Lyrical: fallo al cerrar.** La última línea no es un error de la demo. Con MoveIt 2.15.2 en Lyrical, al destruirse `MoveItCpp` el proceso termina con un fallo de segmentación (código −11). `gdb` lo sitúa en el destructor del gestor de ejecución de trayectorias (`TrajectoryExecutionManager::~TrajectoryExecutionManager` → `rclcpp::CallbackGroup::~CallbackGroup`). Ocurre **después** de «Demo terminada», también sin llamar a `robot.shutdown()`, y le pasa igual a `move_group` en la versión C++. No afecta a los resultados; si en tu instalación ya no aparece, se ha corregido en MoveIt.
 
 ### 3.2 C++
 
@@ -347,7 +347,7 @@ El launch abre RViz con [config/prbt_motion_planning.rviz](../../ros2_ws/src/m3_
 
 Las dos demos abren `config/prbt_demo.rviz`, que muestra la escena y el plan con su rastro, sin el marcador de MotionPlanning (la demo no lo usa y confundiría).
 
-**CMakeLists.txt.** MoveIt exporta un *target* por biblioteca; se enlaza con ellos (no con `ament_target_dependencies`, obsoleto en Rolling):
+**CMakeLists.txt.** MoveIt exporta un *target* por biblioteca; se enlaza con ellos (no con `ament_target_dependencies`, obsoleto en Lyrical):
 
 ```cmake
 find_package(moveit_ros_planning_interface REQUIRED)
@@ -489,7 +489,7 @@ array('d', [0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 | Al pulsar **Plan** en RViz: `Cannot service planning request because planner ID '' does not exist` | El panel MotionPlanning eligió el pipeline `pilz` sin planificador | Pasa `default_planning_pipeline` y `move_group.default_planning_pipeline` al nodo de RViz, o elige `ompl` en la pestaña Context |
 | RViz no dibuja ningún plan aunque se planifique bien | Falta el adaptador `DisplayMotionPath`: nadie publica en `/display_planned_path` | Añádelo a los `response_adapters` de cada pipeline |
 | RViz no muestra el panel MotionPlanning | Se abrió el `moveit.rviz` del PRBT, que no trae ese plugin | Usa `config/prbt_motion_planning.rviz` (lo hace `prbt_moveit.launch.py`) |
-| `rosdep install` falla con `moveit_fake_controller_manager` | Se ha clonado `moveit_resources` (rama `ros2`) para usar el Panda | Usa el PRBT, que está en apt (sección 3.0) |
+| `rosdep install` falla con `moveit_fake_controller_manager` | Se ha clonado `moveit_resources` (rama `ros2`) para usar el Panda | No lo clones: instala `ros-lyrical-moveit-resources-panda-moveit-config` con apt, o usa el PRBT (sección 3.0) |
 | `move_group` arranca sin planificador OMPL | El `ompl_planning.yaml` del brazo no trae `planning_plugins` | Complétalo con plugin y adaptadores (`prbt_params.py`) |
 | El launch falla con `Expected 'value' to be one of [...] but got '()'` | Una lista vacía (`'request_adapters': []`) en un diccionario de parámetros | No declares la clave si no hay elementos |
 | Pilz «planifica» atravesando la caja | Pipeline de Pilz sin el adaptador `ValidateSolution`: Pilz no comprueba colisiones | Añade `ValidateSolution` como adaptador de respuesta |
@@ -543,7 +543,7 @@ Arranca `prbt_moveit.launch.py`, luego tu nodo y luego `ros2 run m3_8_moveit_cpp
 - La planning scene contiene el estado del robot y los objetos de colisión; se modifica con mensajes de ROS 2 (`/apply_planning_scene`).
 - OMPL busca caminos libres de forma aleatoria; Pilz genera trayectorias deterministas (PTP, LIN, CIRC) pero no esquiva obstáculos.
 - En C++, `MoveGroupInterface` es un cliente de `move_group`; en Python, `moveit_py` lleva `MoveItCpp` dentro del proceso.
-- Para Rolling en Ubuntu 26.04 el brazo de ejemplo disponible en apt es el PRBT; el Panda no se puede instalar con rosdep.
+- El curso usa el brazo PRBT, instalado con rosdep desde apt; la configuración del Panda de los tutoriales oficiales también está en apt para Lyrical.
 - Un plan se valida siempre contra la escena (`ValidateSolution`): sin esa comprobación, un plan puede atravesar obstáculos.
 
 ## 8. Para saber más
@@ -560,7 +560,7 @@ Arranca `prbt_moveit.launch.py`, luego tu nodo y luego `ros2 run m3_8_moveit_cpp
 - [URDF y SRDF en MoveIt](https://moveit.picknik.ai/main/doc/examples/urdf_srdf/urdf_srdf_tutorial.html) y [MoveIt Setup Assistant](https://moveit.picknik.ai/main/doc/examples/setup_assistant/setup_assistant_tutorial.html)
 - [OMPL en MoveIt](https://moveit.picknik.ai/main/doc/examples/ompl_interface/ompl_interface_tutorial.html) y [Pilz Industrial Motion Planner](https://moveit.picknik.ai/main/doc/how_to_guides/pilz_industrial_motion_planner/pilz_industrial_motion_planner.html)
 - [Inicio rápido en RViz](https://moveit.picknik.ai/main/doc/tutorials/quickstart_in_rviz/quickstart_in_rviz_tutorial.html)
-- [Componentes simulados de ros2_control (mock_components)](https://control.ros.org/rolling/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html)
+- [Componentes simulados de ros2_control (mock_components)](https://control.ros.org/lyrical/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html)
 - [Código de MoveIt 2](https://github.com/moveit/moveit2) y [moveit_resources (brazos de ejemplo)](https://github.com/moveit/moveit_resources)
 
 [⬅ Anterior](3_7_percepcion.md) | [🏠 Índice](../../README.md) | [📂 Fase 3](README.md) | [Siguiente ➡](3_9_distribuido_microros.md)

@@ -12,7 +12,7 @@
 //   inline) porque es pequeño y así no hace falta una biblioteca aparte.
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #ifndef M3_5_BENCHMARK_CPP__METRICS_HPP_
 #define M3_5_BENCHMARK_CPP__METRICS_HPP_

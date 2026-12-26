@@ -8,7 +8,7 @@
   Compruébalo con:  check_urdf simple_robot.urdf
   Fíjate en cuánto se repite: las dos ruedas son casi idénticas. El
   ejercicio 2 elimina esa repetición con xacro (simple_robot.urdf.xacro).
-  Documentación: https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html
+  Documentación: https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html
 -->
 <robot name="simple_robot">
 

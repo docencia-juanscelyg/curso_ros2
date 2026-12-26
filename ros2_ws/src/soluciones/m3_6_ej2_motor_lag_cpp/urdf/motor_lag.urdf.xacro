@@ -5,7 +5,7 @@
   El bloque <ros2_control> se escribe completo (en vez de usar la macro
   curso_ros2_control) para poder añadir un <param> al hardware.
   Argumento: time_constant (0.3): constante de tiempo de los motores [s].
-  Documentación: https://control.ros.org/rolling/doc/getting_started/getting_started.html
+  Documentación: https://control.ros.org/lyrical/doc/getting_started/getting_started.html
 -->
 <robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 

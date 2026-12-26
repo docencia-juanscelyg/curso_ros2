@@ -26,7 +26,7 @@
 //
 // Documentación oficial
 //   https://gazebosim.org/docs/latest/ros2_integration/
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <algorithm>
 #include <cmath>

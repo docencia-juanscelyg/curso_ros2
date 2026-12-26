@@ -23,7 +23,7 @@ no interpola y da el mismo resultado en Python y en C++.
 Documentación oficial
 ---------------------
 - Calidad de servicio:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 import math

@@ -1,6 +1,6 @@
 {
   // Tareas del curso: Terminal > Ejecutar tarea... (o Ctrl+Shift+B para compilar).
-  // Todas se ejecutan en ros2_ws/ con bash y hacen `source` de ROS 2 Rolling,
+  // Todas se ejecutan en ros2_ws/ con bash y hacen `source` de ROS 2 Lyrical,
   // así funcionan aunque VS Code no se haya abierto desde una terminal con source.
   "version": "2.0.0",
   "options": {
@@ -15,7 +15,7 @@
       "label": "colcon: build",
       "detail": "Compila todo el workspace (symlink-install + compile_commands.json para IntelliSense)",
       "type": "shell",
-      "command": "source /opt/ros/rolling/setup.bash && colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
+      "command": "source /opt/ros/lyrical/setup.bash && colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": ["$gcc"]
     },
@@ -23,7 +23,7 @@
       "label": "colcon: build (Debug)",
       "detail": "Compila con símbolos de depuración (necesario para depurar C++ con gdb)",
       "type": "shell",
-      "command": "source /opt/ros/rolling/setup.bash && colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
+      "command": "source /opt/ros/lyrical/setup.bash && colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
       "group": "build",
       "problemMatcher": ["$gcc"]
     },
@@ -31,7 +31,7 @@
       "label": "colcon: build paquete",
       "detail": "Compila solo el paquete indicado (y sus dependencias ya compiladas)",
       "type": "shell",
-      "command": "source /opt/ros/rolling/setup.bash && colcon build --symlink-install --packages-up-to ${input:package} --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
+      "command": "source /opt/ros/lyrical/setup.bash && colcon build --symlink-install --packages-up-to ${input:package} --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON && python3 ../tools/merge_compile_commands.py build",
       "group": "build",
       "problemMatcher": ["$gcc"]
     },
@@ -39,7 +39,7 @@
       "label": "colcon: test",
       "detail": "Ejecuta los tests (linters, pytest, gtest, launch_testing) y muestra el resumen",
       "type": "shell",
-      "command": "source /opt/ros/rolling/setup.bash && source install/setup.bash && colcon test && colcon test-result --verbose",
+      "command": "source /opt/ros/lyrical/setup.bash && source install/setup.bash && colcon test && colcon test-result --verbose",
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     },
@@ -61,7 +61,7 @@
       "label": "rosdep: install",
       "detail": "Instala las dependencias declaradas en los package.xml de src/ (pide sudo)",
       "type": "shell",
-      "command": "source /opt/ros/rolling/setup.bash && rosdep install --from-paths src --ignore-src -r -y",
+      "command": "source /opt/ros/lyrical/setup.bash && rosdep install --from-paths src --ignore-src -r -y",
       "problemMatcher": []
     },
     {

@@ -6,7 +6,7 @@
   Toda pieza que participe en la física (Gazebo) necesita masa e inercia; si
   falta, el simulador ignora el link o el robot se comporta de forma absurda.
   Las fórmulas son las de sólidos homogéneos (caja, cilindro y esfera).
-  Documentación: https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html
+  Documentación: https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 

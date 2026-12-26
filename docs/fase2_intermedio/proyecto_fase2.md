@@ -442,7 +442,7 @@ rclcpp::spin(node->get_node_base_interface());
 rclcpp::shutdown();
 ```
 
-Sin ese callback, en Rolling el destructor avisa `LifecycleNode is not shut down: Node still in state(3) in destructor`. Llamar a `node->shutdown()` después de `spin` no sirve: el contexto ya se ha cerrado y la transición falla con `publisher's context is invalid`.
+Sin ese callback, en Lyrical el destructor avisa `LifecycleNode is not shut down: Node still in state(3) in destructor`. Llamar a `node->shutdown()` después de `spin` no sirve: el contexto ya se ha cerrado y la transición falla con `publisher's context is invalid`.
 
 **`obstacle_tracker.cpp`**: en C++, `TransformListener` crea por defecto **su propio hilo** para recibir `/tf`, así que la espera funciona con el executor normal:
 
@@ -658,14 +658,14 @@ El láser del robot cubre 360°. El sector trasero es el mismo cálculo que el f
 
 ## 8. Para saber más
 
-- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
+- [Nodos gestionados (lifecycle)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html)
 - [Artículo de diseño: ciclo de vida de los nodos](https://design.ros2.org/articles/node_lifecycle.html)
-- [Usar xacro para simplificar un URDF](https://docs.ros.org/en/rolling/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
-- [Escribir un listener de tf2 (Python)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html)
-- [Ajustes de calidad de servicio (QoS)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
-- [Tests de integración con launch_testing](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Integration.html)
-- [Ejecutar tests en un dominio ROS aislado](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
-- [Gazebo con ROS 2 (documentación de ROS 2)](https://docs.ros.org/en/rolling/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
+- [Usar xacro para simplificar un URDF](https://docs.ros.org/en/lyrical/Developer-Tools/Build/Using-Xacro-to-Clean-Up-a-URDF-File/Using-Xacro-to-Clean-Up-a-URDF-File.html)
+- [Escribir un listener de tf2 (Python)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Tf2/Writing-A-Tf2-Listener-Py.html)
+- [Ajustes de calidad de servicio (QoS)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [Tests de integración con launch_testing](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Integration.html)
+- [Ejecutar tests en un dominio ROS aislado](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Isolated-Tests.html)
+- [Gazebo con ROS 2 (documentación de ROS 2)](https://docs.ros.org/en/lyrical/Integrations-and-related/Simulators/Gazebo/Gazebo.html)
 - [Integración de Gazebo con ROS 2 (documentación de Gazebo)](https://gazebosim.org/docs/latest/ros2_integration/)
 - [teleop_twist_keyboard en el índice de paquetes](https://index.ros.org/p/teleop_twist_keyboard/)
 

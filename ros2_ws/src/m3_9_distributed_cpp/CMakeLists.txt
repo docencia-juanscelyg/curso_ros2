@@ -13,7 +13,7 @@ find_package(std_msgs REQUIRED)
 
 add_executable(fleet_monitor src/fleet_monitor.cpp)
 target_compile_features(fleet_monitor PUBLIC cxx_std_20)
-# Rolling: target_link_libraries con ${pkg_TARGETS} (ament_target_dependencies
+# Lyrical: target_link_libraries con ${pkg_TARGETS} (ament_target_dependencies
 # está obsoleto).
 target_link_libraries(fleet_monitor ${rclcpp_TARGETS} ${nav_msgs_TARGETS} ${std_msgs_TARGETS})
 

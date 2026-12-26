@@ -29,11 +29,11 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Acciones: https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html
+- Acciones: https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html
 - Servidor/cliente de acciones en Python:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
 - Executors y callback groups:
-  https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
 """
 
 import math

@@ -19,7 +19,7 @@ Cómo compilarlo y ejecutarlo
     ros2 run m2_7_ej3_image_flipper_py image_flipper   (o flip_pipeline)
 
 Documentación oficial
-    https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html
 """
 
 import numpy as np

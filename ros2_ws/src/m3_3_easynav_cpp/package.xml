@@ -2,8 +2,8 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <!--
   package.xml: manifiesto del paquete (formato 3, REP 149).
-  easynav_system y easynav_interfaces vienen de EasyNav, que en Rolling se
-  compila desde src/externos (ver módulo 3.1): rosdep los encuentra en src/.
+  easynav_system y easynav_interfaces vienen de EasyNav, que en Lyrical tiene
+  binarios: rosdep los instala con apt.
 -->
 <package format="3">
   <name>m3_3_easynav_cpp</name>
@@ -22,6 +22,9 @@
 
   <!-- Para probarlo: EasyNav configurado para curso_robot. -->
   <exec_depend>curso_navigation</exec_depend>
+  <!-- Ejercicio 1 (PlayGround del Kobuki) e inspección con «ros2 easynav». -->
+  <exec_depend>easynav_playground_kobuki</exec_depend>
+  <exec_depend>easynav_tools</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

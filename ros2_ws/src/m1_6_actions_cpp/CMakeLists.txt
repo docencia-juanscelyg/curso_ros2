@@ -15,7 +15,7 @@ find_package(curso_interfaces REQUIRED)
 
 # --- Ejecutables -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS): es la forma moderna;
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(battery_charger src/battery_charger.cpp)
 target_compile_features(battery_charger PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(battery_charger ${rclcpp_TARGETS} ${rclcpp_action_TARGETS} ${curso_interfaces_TARGETS})

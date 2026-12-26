@@ -5,7 +5,7 @@ Qué hace
 --------
 Crea un nodo llamado ``hello_node`` que, una vez por segundo, escribe en el log
 un saludo con un contador. No publica ni se suscribe a nada: su único objetivo es
-comprobar que el entorno (ROS 2 Rolling + colcon + VS Code) compila, se ejecuta y
+comprobar que el entorno (ROS 2 Lyrical + colcon + VS Code) compila, se ejecuta y
 se puede depurar con puntos de ruptura.
 
 Conceptos de ROS 2 que demuestra
@@ -26,9 +26,9 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Crear un paquete: https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
-- Depurar con VS Code: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/ROS-2-IDEs.html
-- API de rclpy: https://docs.ros.org/en/rolling/p/rclpy/
+- Crear un paquete: https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Creating-Your-First-ROS2-Package.html
+- Depurar con VS Code: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/ROS-2-IDEs.html
+- API de rclpy: https://docs.ros.org/en/lyrical/p/rclpy/
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 # --- Importaciones -----------------------------------------------------------
@@ -78,7 +78,7 @@ class HelloNode(Node):
         # el mensaje también se ve en rqt_console. Es preferible a print().
         # ERROR TÍPICO: usar print(). La salida de print() puede quedar en el
         # buffer y no verse a tiempo, y no llega a /rosout.
-        self.get_logger().info(f'¡Hola, ROS 2 Rolling! Saludo número {self.count_}')
+        self.get_logger().info(f'¡Hola, ROS 2 Lyrical! Saludo número {self.count_}')
 
 
 def main(args: list[str] | None = None) -> None:
@@ -87,7 +87,7 @@ def main(args: list[str] | None = None) -> None:
     # `with rclpy.init(...)` inicializa el contexto de ROS 2 (lee los argumentos
     # de línea de comandos como --ros-args, arranca el middleware) y garantiza
     # que al salir del bloque se llama a rclpy.shutdown(), incluso si hay una
-    # excepción. Es el patrón que usan los ejemplos oficiales de Rolling.
+    # excepción. Es el patrón que usan los ejemplos oficiales de Lyrical.
     try:
         with rclpy.init(args=args):
             node = HelloNode()

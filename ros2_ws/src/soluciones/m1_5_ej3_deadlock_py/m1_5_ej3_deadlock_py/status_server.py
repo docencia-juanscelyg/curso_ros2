@@ -17,7 +17,7 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html
+https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html
 """
 
 import rclpy

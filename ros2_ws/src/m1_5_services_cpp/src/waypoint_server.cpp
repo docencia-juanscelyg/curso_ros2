@@ -20,9 +20,9 @@
 //
 // Documentación oficial
 //   - Servicios (conceptos):
-//     https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html
 //   - Tutorial:
-//     https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
+//     https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Service-And-Client.html
 
 #include <algorithm>
 #include <cctype>

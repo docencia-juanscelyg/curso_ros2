@@ -121,7 +121,7 @@ Mientras salen los mensajes de feedback, pulsa **Ctrl+C**. La herramienta escrib
 [INFO] [...] [turtlesim]: Rotation goal canceled
 ```
 
-> **Nota (Rolling):** tras `Canceling goal...`, la versión de `ros2 action send_goal` de Rolling muestra además un error `Executor is already spinning` y sale con código 1. La cancelación se produce igualmente (lo confirma el log de turtlesim), pero la herramienta no llega a imprimir el resultado. Si quieres ver el resultado, usa la forma 2.
+> **Nota (Lyrical):** tras `Canceling goal...`, la versión de `ros2 action send_goal` de Lyrical muestra además un error `Executor is already spinning` y sale con código 1. La cancelación se produce igualmente (lo confirma el log de turtlesim), pero la herramienta no llega a imprimir el resultado. Si quieres ver el resultado, usa la forma 2.
 
 ### Forma 2: llamar al servicio oculto `cancel_goal`
 
@@ -299,7 +299,7 @@ Algunas ideas, de menor a mayor esfuerzo:
 ## Para saber más
 
 - [Referencias del módulo «1.6 Acciones»](../1_6_acciones.md#8-para-saber-más)
-- [Acciones (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Actions.html)
-- [Entender las acciones con la CLI (turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html)
+- [Acciones (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Actions.html)
+- [Entender las acciones con la CLI (turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Understanding-ROS2-Actions/Understanding-ROS2-Actions.html)
 
 [⬅ Volver al módulo 1.6](../1_6_acciones.md) | [🏠 Índice](../../../README.md) | [📂 Fase 1](../README.md)

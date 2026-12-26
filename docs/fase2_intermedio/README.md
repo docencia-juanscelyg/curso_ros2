@@ -20,7 +20,7 @@ Al terminar esta fase serás capaz de:
 |---|---|---|---|---|
 | [2.1 TF2: transformaciones](2_1_tf2.md) | El láser mide en su propio frame y necesito los datos en el mapa | Árbol de transformaciones estáticas y dinámicas | `map → odom → base_link → laser` | [Transformación estática del láser · tortuga perseguidora · `view_frames`](2_1_tf2.md#6-ejercicios) |
 | [2.2 URDF y xacro](2_2_urdf_xacro.md) | Describir la geometría y la cinemática del robot | Links, joints, `robot_state_publisher` | Robot con sus frames superpuestos | [URDF de un robot diferencial · pasarlo a xacro · verlo en RViz](2_2_urdf_xacro.md#6-ejercicios) |
-| [2.3 Simulación con Gazebo](2_3_gazebo.md) | No puedo probarlo todo con el robot real | Gazebo recomendado para Rolling + `ros_gz_bridge` | Puente Gazebo ↔ ROS 2 | [Robot en un mundo · láser y cámara · teleoperación](2_3_gazebo.md#6-ejercicios) |
+| [2.3 Simulación con Gazebo](2_3_gazebo.md) | No puedo probarlo todo con el robot real | Gazebo recomendado para Lyrical + `ros_gz_bridge` | Puente Gazebo ↔ ROS 2 | [Robot en un mundo · láser y cámara · teleoperación](2_3_gazebo.md#6-ejercicios) |
 | [2.4 QoS y DDS](2_4_qos_dds.md) | Mensajes perdidos por WiFi o un nodo que llega tarde | Fiabilidad, durabilidad, historial | Matriz de compatibilidad de QoS | [Diagnosticar una incompatibilidad · mapa *transient local* · *best effort* vs *reliable*](2_4_qos_dds.md#6-ejercicios) |
 | [2.5 Executors y callback groups](2_5_executors.md) | Un callback lento bloquea el resto | Executors multihilo y callback groups | Línea temporal de callbacks | [Reproducir el bloqueo · arreglarlo](2_5_executors.md#6-ejercicios) |
 | [2.6 Nodos lifecycle (gestionados)](2_6_lifecycle.md) | Arranque y parada ordenados | Nodos gestionados | Máquina de estados | [Driver como nodo gestionado · controlar sus transiciones](2_6_lifecycle.md#6-ejercicios) |
@@ -51,19 +51,19 @@ Para compilar y probar toda la fase:
 
 ```bash
 cd curso_ros2/ros2_ws
-source /opt/ros/rolling/setup.bash
+source /opt/ros/lyrical/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 colcon test && colcon test-result --verbose
 source install/setup.bash
 ```
 
-> **Notas de Rolling que afectan a toda la fase** (cada módulo las explica en su contexto):
-> - **Gazebo Rotary** es la versión recomendada para Rolling y llega como versión previa en los paquetes *vendor* (`gz sim` 11.0.0~pre3 al escribir el curso). No hay paquete `ros-rolling-ros-gz`: se declaran `ros_gz_sim` y `ros_gz_bridge` y rosdep los instala.
+> **Notas de Lyrical que afectan a toda la fase** (cada módulo las explica en su contexto):
+> - **Gazebo Jetty** es la versión recomendada para Lyrical y llega en los paquetes *vendor* de ROS (`gz sim` 10.7.0 al escribir el curso). Se declaran `ros_gz_sim` y `ros_gz_bridge` y rosdep los instala.
 > - En SDF 1.12, `<gz_frame_id>` está obsoleto: los sensores usan `<frame_id>`. El sistema `JointStatePublisher` publica a 1 kHz si no se le da `<update_rate>`.
 > - `IncludeLaunchDescription` no aísla los argumentos que pasa al launch incluido: pueden sobrescribir los del padre. Se envuelve en `GroupAction`. `LaunchConfigurationEquals` está obsoleto: se usa `IfCondition(EqualsSubstitution(...))`.
 > - En rclpy, esperar una TF con timeout dentro de un callback exige un executor multihilo; en C++, el `TransformListener` tiene su propio hilo.
-> - En C++, un `LifecycleNode` que no llega a `finalized` avisa al destruirse; la transición `shutdown` se registra como *pre-shutdown callback*. `EventsExecutor` está obsoleto (`EventsCBGExecutor`) y `StaticSingleThreadedExecutor` ya no existe.
+> - En C++, un `LifecycleNode` que no llega a `finalized` avisa al destruirse; la transición `shutdown` se registra como *pre-shutdown callback*. El executor de eventos con callback groups es `EventsCBGExecutor`, y `StaticSingleThreadedExecutor` ya no existe.
 > - rclpy no tiene componentes ni comunicación intra-proceso.
 > - `colcon test` ejecuta los paquetes en paralelo: los tests de integración deben ir aislados (`EnableRmwIsolation` o `RUNNER run_test_isolated.py`). `ament_cppcheck` se salta con cppcheck 2.19, por lo que esos tests aparecen como *skipped*.
 > - `static_transform_publisher` solo admite argumentos con nombre (`--x`, `--frame-id`...).
@@ -96,13 +96,13 @@ flowchart LR
 
 La referencia principal de cada módulo de esta fase:
 
-- [Introducción a tf2](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/Introduction-To-Tf2/Introduction-To-Tf2.html) (módulo [2.1](2_1_tf2.md))
-- [Tutoriales de URDF](https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html) (módulo [2.2](2_2_urdf_xacro.md))
+- [Introducción a tf2](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Introduction-To-Tf2/Introduction-To-Tf2.html) (módulo [2.1](2_1_tf2.md))
+- [Tutoriales de URDF](https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/URDF-Main.html) (módulo [2.2](2_2_urdf_xacro.md))
 - [Instalación de Gazebo con ROS (tabla de versiones)](https://gazebosim.org/docs/latest/ros_installation/) (módulo [2.3](2_3_gazebo.md))
-- [Calidad de servicio (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html) (módulo [2.4](2_4_qos_dds.md))
-- [Executors (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html) (módulo [2.5](2_5_executors.md))
-- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html) (módulo [2.6](2_6_lifecycle.md))
-- [Composición (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html) (módulo [2.7](2_7_componentes.md))
-- [Testing (tutorial general)](https://docs.ros.org/en/rolling/Developer-Tools/Debugging/About-testing.html) (módulo [2.8](2_8_testing.md))
+- [Calidad de servicio (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html) (módulo [2.4](2_4_qos_dds.md))
+- [Executors (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html) (módulo [2.5](2_5_executors.md))
+- [Nodos gestionados (tutorial y demo)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Managed-Nodes.html) (módulo [2.6](2_6_lifecycle.md))
+- [Composición (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html) (módulo [2.7](2_7_componentes.md))
+- [Testing (tutorial general)](https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/About-testing.html) (módulo [2.8](2_8_testing.md))
 
 [⬅ Anterior](../fase1_basico/proyecto_fase1.md) | [🏠 Índice](../../README.md) | **📂 Fase 2** | [Siguiente ➡](2_1_tf2.md)

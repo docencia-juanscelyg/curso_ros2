@@ -29,8 +29,8 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - Cliente de acciones en Python:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
-- Parámetros: https://docs.ros.org/en/rolling/ROS-Framework/About-Parameters.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/actions/Working-with-actions/Writing-an-Action-Server-Client/Py.html
+- Parámetros: https://docs.ros.org/en/lyrical/ROS-Framework/About-Parameters.html
 """
 
 import math

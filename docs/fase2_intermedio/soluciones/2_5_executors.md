@@ -197,7 +197,7 @@ Datos compartidos: la **ruta** (la escribe el planificador y la lee el control) 
 ## Para saber más
 
 - [Referencias del módulo «2.5 Executors y callback groups»](../2_5_executors.md#8-para-saber-más)
-- [Executors (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
-- [Usar callback groups](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
+- [Executors (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [Usar callback groups](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html)
 
 [⬅ Volver al módulo 2.5](../2_5_executors.md) | [🏠 Índice](../../../README.md) | [📂 Fase 2](../README.md)

@@ -26,8 +26,8 @@ Cómo compilarlo y ejecutarlo
 
 Documentación oficial
 ---------------------
-- Nodos: https://docs.ros.org/en/rolling/ROS-Framework/About-Nodes.html
-- Entender los nodos: https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html
+- Nodos: https://docs.ros.org/en/lyrical/ROS-Framework/About-Nodes.html
+- Entender los nodos: https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html
 """  # noqa: E501  (las URLs largas no se pueden partir)
 
 import rclpy

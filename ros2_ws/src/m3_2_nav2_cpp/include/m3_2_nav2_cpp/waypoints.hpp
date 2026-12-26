@@ -4,7 +4,7 @@
 // (test/test_waypoints.cpp) sin arrancar ningún nodo.
 //
 // Documentación oficial:
-//   Tests con gtest: https://docs.ros.org/en/rolling/Developer-Tools/Debugging/Testing/Cpp.html
+//   Tests con gtest: https://docs.ros.org/en/lyrical/Developer-Tools/Debugging/Testing/Cpp.html
 
 #ifndef M3_2_NAV2_CPP__WAYPOINTS_HPP_
 #define M3_2_NAV2_CPP__WAYPOINTS_HPP_

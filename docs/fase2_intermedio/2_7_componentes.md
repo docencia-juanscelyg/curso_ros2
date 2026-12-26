@@ -25,10 +25,10 @@
 
 Al terminar este módulo serás capaz de:
 
-- Explicar qué es un [componente](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html) de ROS 2 y en qué se diferencia de un nodo con su propio `main`.
+- Explicar qué es un [componente](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html) de ROS 2 y en qué se diferencia de un nodo con su propio `main`.
 - Convertir un nodo C++ en componente: constructor con `NodeOptions`, biblioteca compartida, `RCLCPP_COMPONENTS_REGISTER_NODE` y `rclcpp_components_register_node` en CMake.
 - Cargar componentes en un contenedor de tres formas: desde un launch (`ComposableNodeContainer`), en tiempo de ejecución con `ros2 component load` y como ejecutable independiente.
-- Activar la [comunicación intra-proceso](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html) y demostrar, con direcciones de memoria y medidas de latencia, que las imágenes viajan sin copiarse.
+- Activar la [comunicación intra-proceso](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html) y demostrar, con direcciones de memoria y medidas de latencia, que las imágenes viajan sin copiarse.
 - Saber qué ofrece Python en este terreno (varios nodos en un proceso con un executor) y qué no (ni componentes cargables ni intra-proceso).
 
 ## 1. El problema
@@ -82,7 +82,7 @@ El topic sigue existiendo: `ros2 topic echo /image_raw` o un nodo de otro proces
 
 ### 2.1 Qué es un componente
 
-Un componente es un nodo C++ empaquetado como **biblioteca compartida** (`.so`) en lugar de como ejecutable. No tiene `main`: tiene una clase derivada de `rclcpp::Node` con un constructor que recibe `rclcpp::NodeOptions`, y una macro que la registra para que se pueda crear por su nombre. La guía oficial es [Writing a composable node](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html).
+Un componente es un nodo C++ empaquetado como **biblioteca compartida** (`.so`) en lugar de como ejecutable. No tiene `main`: tiene una clase derivada de `rclcpp::Node` con un constructor que recibe `rclcpp::NodeOptions`, y una macro que la registra para que se pueda crear por su nombre. La guía oficial es [Writing a composable node](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html).
 
 ```mermaid
 classDiagram
@@ -144,8 +144,8 @@ Hay tres formas de llegar al mismo resultado:
 
 | Forma | Cuándo usarla |
 |---|---|
-| Launch con `ComposableNodeContainer` ([guía](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Launching-composable-nodes.html)) | Lo normal en un robot: el sistema completo se arranca con un launch |
-| `ros2 component load` contra un contenedor en marcha ([tutorial](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Composition.html)) | Pruebas y depuración: añadir o quitar nodos sin reiniciar nada |
+| Launch con `ComposableNodeContainer` ([guía](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Launching-composable-nodes.html)) | Lo normal en un robot: el sistema completo se arranca con un launch |
+| `ros2 component load` contra un contenedor en marcha ([tutorial](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Composition.html)) | Pruebas y depuración: añadir o quitar nodos sin reiniciar nada |
 | Ejecutable generado (`ros2 run m2_7_components_cpp camera_sim`) | Depurar un componente solo, o usarlo en un proceso aparte |
 
 `component_container` usa un executor de un hilo. `component_container_mt` usa uno multihilo, útil si algún componente tiene callbacks lentos (recuerda el [módulo 2.5](2_5_executors.md)).
@@ -198,7 +198,7 @@ m2_7_components_py/
 └── test/                     ← linters (flake8, pep257, mypy, xmllint, copyright)
 ```
 
-**rclpy no tiene componentes.** No existe un contenedor que cargue nodos Python en tiempo de ejecución ni comunicación intra-proceso. Lo más parecido es crear varios nodos en el mismo proceso y atenderlos con un [executor](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html) ([`camera_pipeline.py`](../../ros2_ws/src/m2_7_components_py/m2_7_components_py/camera_pipeline.py)):
+**rclpy no tiene componentes.** No existe un contenedor que cargue nodos Python en tiempo de ejecución ni comunicación intra-proceso. Lo más parecido es crear varios nodos en el mismo proceso y atenderlos con un [executor](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html) ([`camera_pipeline.py`](../../ros2_ws/src/m2_7_components_py/m2_7_components_py/camera_pipeline.py)):
 
 ```python
 with rclpy.init(args=args):
@@ -312,7 +312,7 @@ subscription_ = this->create_subscription<sensor_msgs::msg::Image>(
   [this](sensor_msgs::msg::Image::UniquePtr msg) {this->on_image(std::move(msg));});
 ```
 
-En Rolling, un callback que recibe `std::shared_ptr<Image>` a secas está **obsoleto** (da un aviso al compilar). Usa `UniquePtr`, `const Image &` o `std::shared_ptr<const Image>`.
+En Lyrical, un callback que recibe `std::shared_ptr<Image>` a secas está **obsoleto** (da un aviso al compilar). Usa `UniquePtr`, `const Image &` o `std::shared_ptr<const Image>`.
 
 **`CMakeLists.txt`**: cada componente es una biblioteca `SHARED` que se registra con `rclcpp_components_register_node`:
 
@@ -516,12 +516,12 @@ El volteador recibe un `UniquePtr`, puede modificar `msg->data` **en el sitio** 
 
 ## 8. Para saber más
 
-- [Composición (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/nodes/About-Composition.html)
-- [Escribir un nodo componible](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html)
-- [Componer nodos en un proceso](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Composition.html)
-- [Comunicación intra-proceso](https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html)
-- [Lanzar nodos componibles](https://docs.ros.org/en/rolling/Developer-Tools/Launch/Launching-composable-nodes.html)
-- [Executors](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
-- [rclcpp_components (código fuente, rama rolling)](https://github.com/ros2/rclcpp/tree/rolling/rclcpp_components)
+- [Composición (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/About-Composition.html)
+- [Escribir un nodo componible](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Writing-a-Composable-Node.html)
+- [Componer nodos en un proceso](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Composition.html)
+- [Comunicación intra-proceso](https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/intra-process/Intra-Process-Communication.html)
+- [Lanzar nodos componibles](https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Launching-composable-nodes.html)
+- [Executors](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/About-Executors/About-Executors.html)
+- [rclcpp_components (código fuente, rama lyrical)](https://github.com/ros2/rclcpp/tree/lyrical/rclcpp_components)
 
 [⬅ Anterior](2_6_lifecycle.md) | [🏠 Índice](../../README.md) | [📂 Fase 2](README.md) | [Siguiente ➡](2_8_testing.md)

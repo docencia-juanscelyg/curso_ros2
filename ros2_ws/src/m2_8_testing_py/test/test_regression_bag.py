@@ -9,7 +9,7 @@ Qué comprueba
     rápido y determinista, pero usa datos con la forma real de los mensajes.
 
 Documentación:
-    https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html
+    https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Recording-A-Bag-From-Your-Own-Node-Py.html
 """
 
 import math
@@ -36,7 +36,7 @@ def test_logic_matches_recorded_reference() -> None:
     compared = 0
     while reader.has_next():
         # read_next_ext() devuelve también el tiempo de envío; read_next() está
-        # obsoleto en Rolling.
+        # obsoleto en Lyrical.
         topic, data, _recv_ns, _send_ns = reader.read_next_ext()
         if topic == '/scan':
             scan = deserialize_message(data, LaserScan)

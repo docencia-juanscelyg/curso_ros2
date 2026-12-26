@@ -19,7 +19,7 @@
   Cómo usarlo:
     xacro curso_robot.urdf.xacro > /tmp/curso_robot.urdf && check_urdf /tmp/curso_robot.urdf
     ros2 launch curso_robot_description display.launch.py
-  Documentación: https://docs.ros.org/en/rolling/Capabilities/Simulation/URDF/URDF-Main.html
+  Documentación: https://docs.ros.org/en/lyrical/Capabilities/Simulation/URDF/URDF-Main.html
 -->
 <robot name="curso_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 

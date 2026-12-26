@@ -15,7 +15,7 @@ Parámetros que declara en el nodo:
 - ``deadline_ms``: plazo máximo entre mensajes en ms (0 = sin plazo)
 
 Documentación oficial:
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 from rclpy.duration import Duration

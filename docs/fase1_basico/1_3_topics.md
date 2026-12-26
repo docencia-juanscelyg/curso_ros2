@@ -51,7 +51,7 @@ flowchart LR
 
 ## 2. La solución
 
-ROS 2 resuelve este caso con los [**topics**](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html): canales con nombre (`/range`) y con un tipo de mensaje fijo (`sensor_msgs/msg/Range`) por los que circulan datos según el modelo **publicador/suscriptor**:
+ROS 2 resuelve este caso con los [**topics**](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html): canales con nombre (`/range`) y con un tipo de mensaje fijo (`sensor_msgs/msg/Range`) por los que circulan datos según el modelo **publicador/suscriptor**:
 
 - El **publicador** envía mensajes al topic sin saber quién los recibe, ni cuántos los reciben, ni si alguien los recibe.
 - Cada **suscriptor** declara qué topic le interesa y recibe una copia de cada mensaje en un *callback*, sin saber quién lo publicó.
@@ -202,7 +202,7 @@ class RangeStats(Node):
         self.readings_.clear()
 ```
 
-> **Nota de API (Rolling).** En el `rclpy` de Rolling, el método de aviso del logger es **`warning()`**. Muchos tutoriales antiguos usan `get_logger().warn(...)`, que ya no existe: el nodo se detiene con `AttributeError` la primera vez que se ejecuta esa línea.
+> **Nota de API (Lyrical).** En el `rclpy` de Lyrical, el método de aviso del logger es **`warning()`**. Muchos tutoriales antiguos usan `get_logger().warn(...)`, que ya no existe: el nodo se detiene con `AttributeError` la primera vez que se ejecuta esa línea.
 
 **`setup.py`**: un `entry_point` por ejecutable:
 
@@ -216,7 +216,7 @@ entry_points={
 },
 ```
 
-**`package.xml`**: además de `rclpy`, se declara el paquete del mensaje. rosdep lo resuelve a `ros-rolling-sensor-msgs`:
+**`package.xml`**: además de `rclpy`, se declara el paquete del mensaje. rosdep lo resuelve a `ros-lyrical-sensor-msgs`:
 
 ```xml
 <depend>rclpy</depend>
@@ -490,7 +490,7 @@ ros2 topic pub --once /range sensor_msgs/msg/Range "{range: 0.3}"
 |---|---|---|
 | El suscriptor no recibe nada y no hay ningún error | Nombre del topic distinto (`/range` frente a `/ranges`, o relativo frente a absoluto dentro de un namespace) | `ros2 topic list` y `ros2 topic info -v <topic>`: debe haber al menos 1 publicador y 1 suscriptor en **el mismo** topic |
 | `ros2 topic list -t` muestra dos tipos para el mismo topic, p. ej. `/range [sensor_msgs/msg/Range, std_msgs/msg/Float32]` | Hay nodos usando tipos diferentes en el mismo topic | Usa el mismo tipo en todos los extremos. ROS 2 solo conecta publicadores y suscriptores del mismo tipo |
-| `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | Código copiado de tutoriales antiguos | En Rolling, usa `get_logger().warning(...)` |
+| `AttributeError: 'RcutilsLogger' object has no attribute 'warn'` | Código copiado de tutoriales antiguos | En Lyrical, usa `get_logger().warning(...)` |
 | (C++) El callback no se llama nunca | La suscripción se guardó en una variable local y se destruyó al salir del constructor | Guárdala en un miembro de la clase (`subscription_`) |
 | El timer y los callbacks no se ejecutan | Falta `spin` | `rclpy.spin(node)` / `rclcpp::spin(node)` |
 | (C++) Aviso de conversión de `double` a `float` | Los campos `float32` del mensaje son `float` | `static_cast<float>(valor)` |
@@ -549,18 +549,18 @@ Para que no parpadee, usa **histéresis**: dos umbrales, uno para activar (30 °
 - Usa **tipos de mensaje estándar** (`sensor_msgs`, `geometry_msgs`, `std_msgs`) siempre que existan, y rellena la cabecera (`stamp`, `frame_id`).
 - La **profundidad de la cola** (10 en este módulo) limita cuántos mensajes se guardan si el consumidor va más lento.
 - En C++, el callback recibe `const T &` (por defecto) o `T::ConstSharedPtr` (para guardar el mensaje). Publicadores y suscripciones deben vivir como miembros de la clase.
-- En el `rclpy` de Rolling, el aviso se escribe con `get_logger().warning()`.
+- En el `rclpy` de Lyrical, el aviso se escribe con `get_logger().warning()`.
 - `ros2 topic list -t | echo | hz | info -v | pub` son tus herramientas de diagnóstico básicas.
 - Para pedir respuestas usa servicios, para tareas largas usa acciones y para configurar usa parámetros.
 
 ## 8. Para saber más
 
-- [Topics (conceptos)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Topics.html)
-- [Entender los topics (tutorial con turtlesim)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)
-- [Publicador y suscriptor en Python](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
-- [Publicador y suscriptor en C++](https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html)
-- [Topics, servicios y acciones: cuándo usar cada uno](https://docs.ros.org/en/rolling/ROS-Framework/Interfaces-Topics-Services-Actions.html)
-- [Calidad de servicio (QoS)](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
+- [Topics (conceptos)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Topics.html)
+- [Entender los topics (tutorial con turtlesim)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html)
+- [Publicador y suscriptor en Python](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Publisher-And-Subscriber.html)
+- [Publicador y suscriptor en C++](https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Cpp-Publisher-And-Subscriber.html)
+- [Topics, servicios y acciones: cuándo usar cada uno](https://docs.ros.org/en/lyrical/ROS-Framework/Interfaces-Topics-Services-Actions.html)
+- [Calidad de servicio (QoS)](https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html)
 - [Nombres de topics y servicios (artículo de diseño)](https://design.ros2.org/articles/topic_and_service_names.html)
 - [Paquete `sensor_msgs`](https://index.ros.org/p/sensor_msgs/)
 - [REP 103: unidades y convenciones de coordenadas](https://reps.openrobotics.org/rep-0103/)

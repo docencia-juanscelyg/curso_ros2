@@ -9,7 +9,7 @@ Uso::
     ros2 launch m1_7_ej2_launch_yaml turtle_and_sensor.launch.py
     ros2 launch m1_7_ej2_launch_yaml turtle_and_sensor.launch.py language:=cpp
 
-Documentación: https://docs.ros.org/en/rolling/Developer-Tools/Launch/Creating-Launch-Files.html
+Documentación: https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Creating-Launch-Files.html
 """
 
 from launch import LaunchDescription

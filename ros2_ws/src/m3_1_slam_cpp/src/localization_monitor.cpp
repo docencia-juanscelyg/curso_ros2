@@ -27,9 +27,9 @@
 //   ros2 run m3_1_slam_cpp localization_monitor --ros-args -p use_sim_time:=true
 //
 // Documentación oficial:
-//   https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/others/configuring_amcl/
+//   https://docs.nav2.org/lyrical/configuration_and_development/configuration_guide/others/configuring_amcl/
 //   https://github.com/SteveMacenski/slam_toolbox
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <algorithm>
 #include <array>

@@ -12,7 +12,7 @@ find_package(sensor_msgs REQUIRED)
 
 add_executable(mcu_imu src/mcu_imu.cpp)
 target_compile_features(mcu_imu PUBLIC cxx_std_20)
-# Rolling: target_link_libraries con ${pkg_TARGETS} (ament_target_dependencies
+# Lyrical: target_link_libraries con ${pkg_TARGETS} (ament_target_dependencies
 # está obsoleto).
 target_link_libraries(mcu_imu
   ${rclcpp_TARGETS} ${sensor_msgs_TARGETS})

@@ -25,7 +25,7 @@ target_compile_features(nav_benchmark PUBLIC c_std_17 cxx_std_20)
 target_include_directories(nav_benchmark PRIVATE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 # Enlazamos con los targets exportados (${paquete}_TARGETS): ament_target_dependencies
-# está obsoleto en Rolling.
+# está obsoleto en Lyrical.
 target_link_libraries(nav_benchmark
   ${rclcpp_TARGETS} ${rclcpp_action_TARGETS} ${geometry_msgs_TARGETS} ${nav_msgs_TARGETS}
   ${nav2_msgs_TARGETS} ${tf2_TARGETS} ${tf2_ros_TARGETS} ${m3_5_benchmark_interfaces_TARGETS})

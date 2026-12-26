@@ -27,7 +27,7 @@
 //
 // Documentación oficial
 //   https://design.ros2.org/articles/topic_and_service_names.html
-//   https://docs.ros.org/en/rolling/p/nav_msgs/msg/Odometry.html
+//   https://docs.ros.org/en/lyrical/p/nav_msgs/msg/Odometry.html
 
 #include <cmath>
 #include <map>

@@ -38,9 +38,9 @@ Cómo compilarlo y ejecutarlo
 Documentación oficial
 ---------------------
 - controller_manager:
-  https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html
+  https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/userdoc.html
 - Servicios en Python:
-  https://docs.ros.org/en/rolling/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/client-libraries/Working-with-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html
 """  # noqa: E501
 
 import sys

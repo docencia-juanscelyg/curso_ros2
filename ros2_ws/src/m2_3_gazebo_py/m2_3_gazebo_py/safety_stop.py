@@ -36,7 +36,7 @@ Documentación oficial
 - Gazebo y ROS 2 (ros_gz_bridge):
   https://gazebosim.org/docs/latest/ros2_integration/
 - Calidad de servicio (QoS):
-  https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+  https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 """  # noqa: E501
 
 import math

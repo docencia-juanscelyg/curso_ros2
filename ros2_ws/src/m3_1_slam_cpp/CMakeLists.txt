@@ -17,7 +17,7 @@ find_package(std_msgs REQUIRED)
 
 # --- Ejecutable -------------------------------------------------------------
 # Enlazamos con los targets exportados (${paquete}_TARGETS):
-# ament_target_dependencies está obsoleto en Rolling.
+# ament_target_dependencies está obsoleto en Lyrical.
 add_executable(localization_monitor src/localization_monitor.cpp)
 target_compile_features(localization_monitor PUBLIC c_std_17 cxx_std_20)
 target_link_libraries(localization_monitor

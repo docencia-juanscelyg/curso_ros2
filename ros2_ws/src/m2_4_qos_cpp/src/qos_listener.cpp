@@ -20,7 +20,7 @@
 //   ros2 run m2_4_qos_cpp qos_listener                # terminal 2
 //
 // Documentación oficial:
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html
 
 #include <chrono>
 #include <cstddef>
@@ -64,7 +64,7 @@ public:
           "El middleware informa de mensajes perdidos (total: %zu)", info.total_count);
       };
 
-    // El callback recibe `const String &`: en Rolling, la forma con
+    // El callback recibe `const String &`: en Lyrical, la forma con
     // std::shared_ptr<String> (sin const) está obsoleta.
     subscription_ = create_subscription<std_msgs::msg::String>(
       "/qos_chatter", qos,

@@ -2,7 +2,7 @@
 
 [⬅ Volver al módulo 3.1](../3_1_slam_localizacion.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)
 
-Todas las salidas son reales, de la simulación de `curso_world` en el equipo de referencia del curso (Ubuntu 26.04, Rolling, Nav2 y slam_toolbox compilados desde `src/externos`). Para que los recorridos fueran repetibles, el robot se condujo con un pequeño script auxiliar que sigue waypoints usando la odometría. Con `teleop_twist_keyboard` el resultado es equivalente, aunque los números cambian de una vez a otra.
+Todas las salidas son reales, de la simulación de `curso_world` en el equipo de referencia del curso (Ubuntu 26.04). Se obtuvieron en diciembre de 2026 con ROS 2 Rolling, antes de migrar el curso a Lyrical; con Lyrical (Nav2 1.5.4 y slam_toolbox 2.10.0 desde apt) se ha comprobado que los ejemplos funcionan igual, pero los números concretos pueden variar ligeramente. Para que los recorridos fueran repetibles, el robot se condujo con un pequeño script auxiliar que sigue waypoints usando la odometría. Con `teleop_twist_keyboard` el resultado es equivalente, aunque los números cambian de una vez a otra.
 
 ## Contenido
 
@@ -84,7 +84,7 @@ Y de `map_saver_cli`, que es un nodo gestionado que se configura, guarda y termi
 [WARN] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
 ```
 
-Los avisos de umbrales y formato son informativos (usa los valores por defecto). El último aviso es común a todos los nodos gestionados de Rolling que se destruyen sin pasar por `shutdown`; no afecta al mapa.
+Los avisos de umbrales y formato son informativos (usa los valores por defecto). El último aviso es común a todos los nodos gestionados de Lyrical que se destruyen sin pasar por `shutdown`; no afecta al mapa.
 
 **Comparación de archivos:**
 
@@ -244,7 +244,7 @@ AMCL lo confirma con `Initializing with uniform distribution`. Salida real del m
 ## Para saber más
 
 - [Referencias del módulo «3.1 SLAM y localización»](../3_1_slam_localizacion.md#8-para-saber-más)
-- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/rolling/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/)
+- [Nav2: navegar mientras se cartografía (SLAM)](https://docs.nav2.org/lyrical/tutorials/general_tutorials/navigation2_with_slam/navigation2_with_slam/)
 - [slam_toolbox (código, parámetros y servicios)](https://github.com/SteveMacenski/slam_toolbox)
 
 [⬅ Volver al módulo 3.1](../3_1_slam_localizacion.md) | [🏠 Índice](../../../README.md) | [📂 Fase 3](../README.md)

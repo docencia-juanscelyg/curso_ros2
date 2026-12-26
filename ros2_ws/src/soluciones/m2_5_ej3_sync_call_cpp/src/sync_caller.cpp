@@ -21,8 +21,8 @@
 //   ros2 run m2_5_ej3_sync_call_cpp sync_caller --ros-args -p executor:=multi -p callback_groups:=separate
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html
-//   https://docs.ros.org/en/rolling/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/services/Working-with-services/Sync-Vs-Async.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html
 
 #include <chrono>
 #include <future>

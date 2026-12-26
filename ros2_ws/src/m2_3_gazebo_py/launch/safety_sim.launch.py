@@ -16,7 +16,7 @@ Uso::
     ros2 launch m2_3_gazebo_py safety_sim.launch.py gui:=false stop_distance:=0.8
 
 Documentación:
-    https://docs.ros.org/en/rolling/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html
+    https://docs.ros.org/en/lyrical/Developer-Tools/Launch/Using-ROS2-Launch-For-Large-Projects.html
 """
 
 from launch import LaunchDescription

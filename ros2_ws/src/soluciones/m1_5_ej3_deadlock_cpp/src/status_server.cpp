@@ -11,7 +11,7 @@
 //   ros2 run m1_5_ej3_deadlock_cpp status_server
 //
 // Documentación oficial
-//   https://docs.ros.org/en/rolling/ROS-Framework/interfaces/About-Services.html
+//   https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/About-Services.html
 
 #include <memory>
 #include <string>

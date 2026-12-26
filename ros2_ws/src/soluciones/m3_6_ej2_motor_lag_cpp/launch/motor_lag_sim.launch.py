@@ -23,7 +23,7 @@ Uso::
     ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/TwistStamped "{twist: {linear: {x: 0.2}}}"
 
 Documentación:
-    https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html
+    https://control.ros.org/lyrical/doc/ros2_control/controller_manager/doc/userdoc.html
 """
 
 from launch import LaunchDescription
@@ -57,7 +57,7 @@ def generate_launch_description() -> LaunchDescription:
     # (/controller_manager/robot_description): lo remapeamos al topic de
     # robot_state_publisher.
     # ERROR TÍPICO: pasarle robot_description como parámetro, como en versiones
-    # antiguas de ros2_control. En Rolling lo ignora y se queda esperando con
+    # antiguas de ros2_control. En Lyrical lo ignora y se queda esperando con
     # "Waiting for data on 'robot_description' topic".
     controller_manager = Node(
         package='controller_manager',
